@@ -4,7 +4,8 @@
 # The GitHub Actions upload key can run only this script: its authorized_keys line is
 #   restrict,command="/home/<user>/bin/seedhost-web-deploy" ssh-ed25519 AAAA... seedhost-web GitHub Actions
 # so whoever holds that key can publish a new site or put an earlier one back, and nothing else
-# (no shell, no file access, no port forwarding).
+# (no shell, no file access, no port forwarding). An upload may only hold static web files and one
+# top-level .htaccess without handler directives, so it can't make the host run code (PHP, CGI).
 #
 #   publish   read a .tgz of dist/ on stdin, back up public_html, then swap the new files in
 #   rollback  restore the newest backup; each further rollback goes one version further back
@@ -39,6 +40,18 @@ unpack() {
   for f in index.html download.html 404.html .htaccess; do
     [ -f "$tmp/site/$f" ] || fail "The new version has no $f"
   done
+  # Static files only: anything the host could run (php, phtml, cgi, shtml, .user.ini...) is refused,
+  # including double extensions such as page.php.html.
+  (cd "$tmp/site" && find . -type f ! -path ./.htaccess) >"$tmp/files"
+  : >"$tmp/refused"
+  grep -Eiv '^\./([a-z0-9_-]+/)*[a-z0-9_][a-z0-9_.-]*\.(html|css|js|json|xml|txt|svg|ico|png|jpe?g|gif|webp|avif|mp4|webm|woff2?|pdf|webmanifest)$' "$tmp/files" >>"$tmp/refused" || true
+  grep -Ei '\.(php[0-9]*|phtml|phar|cgi|pl|py|sh|shtml|asp|aspx|jsp)(\.|$)' "$tmp/files" >>"$tmp/refused" || true
+  if [ -s "$tmp/refused" ]; then
+    fail "Only static web files can be published, not: $(head -5 "$tmp/refused" | tr '\n' ' ')"
+  fi
+  if grep -Eiq '\b(AddHandler|SetHandler|RemoveHandler|Action|ScriptAlias|ForceType|Includes)\b|php|x-httpd|ExecCGI|Set(Input|Output)Filter|Add(Input|Output)Filter\b|auto_(pre|ap)pend' "$tmp/site/.htaccess"; then
+    fail ".htaccess may not change how files are run (handler, PHP, CGI or filter directives)"
+  fi
 }
 
 # Make public_html match $tmp/site: copy the new files over (assets first, so new pages never point at

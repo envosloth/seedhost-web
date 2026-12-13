@@ -96,8 +96,16 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy_key -p 21098 -o BatchMode=yes -o StrictHostKeyChecking=yes "$TARGET" publish < site.tgz
+          # The host's firewall sometimes drops a runner's first connection: retry connection failures (255) only.
+          for try in 1 2 3 4; do
+            status=0
+            ssh -i ~/.ssh/deploy_key -p 21098 -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
+              "$TARGET" publish < site.tgz || status=$?
+            [ "$status" -ne 255 ] && break
+            echo "Could not reach the host (try $try), waiting..."; sleep 30
+          done
           rm -f ~/.ssh/deploy_key
+          exit "$status"
       - name: Check the live site
         run: |
           sleep 2
@@ -124,8 +132,15 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy_key -p 21098 -o BatchMode=yes -o StrictHostKeyChecking=yes "$TARGET" rollback < /dev/null
+          for try in 1 2 3 4; do
+            status=0
+            ssh -i ~/.ssh/deploy_key -p 21098 -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
+              "$TARGET" rollback < /dev/null || status=$?
+            [ "$status" -ne 255 ] && break
+            echo "Could not reach the host (try $try), waiting..."; sleep 30
+          done
           rm -f ~/.ssh/deploy_key
+          exit "$status"
       - name: Check the site answers
         run: |
           sleep 2
