@@ -1,0 +1,19 @@
+# Build output (python build.py)
+/dist/
+/index.html
+/download.html
+/site.tgz
+
+# Local only: hosting account name, dependencies, old review copies
+/deploy.env
+/node_modules/
+/previous-v*/
+
+# Renders and drafts that are not part of the site
+/film/
+/app3.webp
+/poster.webp
+/demo.mp4
+/handoff.mp4
+/studio/*.mp4
+/studio/*.pcm

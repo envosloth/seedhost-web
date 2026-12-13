@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeedHost — Host a Minecraft server with friends</title>
+<meta name="description" content="Run a Minecraft server on your PC, share hosting with friends and manage mods and backups. Free, open-source desktop app for Windows and Linux x64.">
+<meta name="theme-color" content="#0b1111"><meta property="og:title" content="SeedHost — One world. Multiple hosts."><meta property="og:description" content="Take turns hosting the same Minecraft world on your own PCs. Free and open source."><meta property="og:type" content="website">
+<link rel="icon" href="@@seed.png@@">
+<style>@@site.css@@</style></head><body id="top">
+@@icons.svg@@
+<main><section class="hero"><div class="art"></div><div class="veil"></div>
+<header class="wrap"><a class="brand" href="#top"><img src="@@seed.png@@" alt="">SeedHost</a>
+<nav id="nav" aria-label="Main"><a href="#setup">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
+<div class="row actions"><a href="https://github.com/envosloth/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>GitHub</span></a><a class="btn small" href="download.html"><svg><use href="#down"/></svg>Download</a><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+<div class="wrap intro"><div><a class="tag" href="https://github.com/envosloth/seedhost/releases/tag/v0.9.5-beta"><span>v0.9.5-beta</span><i></i> What’s new <svg><use href="#out"/></svg></a>
+<h1>One world.<span>Multiple hosts.</span></h1>
+<p>Run a Minecraft server on your PC. When you stop, a friend can take over right where you left off.</p>
+<div class="ctas row"><a id="get" class="btn" href="download.html"><svg><use href="#down"/></svg>Download free</a></div>
+<div class="os row"><svg><use href="#pc"/></svg>Windows &amp; Linux x64<span class="dot">·</span><a href="https://github.com/envosloth/seedhost">Open source</a></div></div></div></section>
+<section id="features" class="wrap zone split"><div><div class="label">Inside SeedHost</div><h2>One place to run your server.</h2>
+<div class="tabs" aria-label="App features">
+<button class="row tab" aria-expanded="true" aria-controls="hosting"><svg><use href="#friends"/></svg><span>Shared hosting</span><b aria-hidden="true">+</b></button><div class="panel open" id="hosting"><div><p>See who’s hosting and when it’s your turn. The PC storing the group’s world needs to be online for handoffs.</p></div></div>
+<button class="row tab" aria-expanded="false" aria-controls="mods"><svg><use href="#box"/></svg><span>Mods and modpacks</span><b aria-hidden="true">+</b></button><div class="panel" id="mods" inert><div><p>Browse compatible mods on Modrinth and export a client pack so friends can join with the same setup.</p></div></div>
+<button class="row tab" aria-expanded="false" aria-controls="saves"><svg><use href="#backup"/></svg><span>World backups</span><b aria-hidden="true">+</b></button><div class="panel" id="saves" inert><div><p>Keep snapshots of your world, pin a favorite save and copy backups to another drive.</p></div></div></div></div>
+<figure><button class="shot" aria-label="Enlarge app screenshot"><img id="capture" width="1180" height="800" src="@@app2.webp@@" alt="Mossy Hollow hosted by Theo, showing CPU and memory graphs and Optimized status"><img class="ghost" alt="" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><figcaption>Seed Hosting desktop app · Sample world and stats</figcaption></figure></section>
+<section class="wrap zone split" id="setup"><div><div class="label">How it works</div><h2>From your PC to theirs.</h2></div><ol>
+<li><h3>Start with a world</h3><p>Install the same beta on each hosting PC. Use the setup guide to create a Java server or import a stopped server folder or ZIP. Test with a spare world first.</p></li>
+<li><h3>Invite a friend to host</h3><p>Choose Multi-host group and invite someone you trust. Keep the PC that stores the group world online. By default, that’s the PC that created the group.</p></li>
+<li><h3>Stop, sync and switch</h3><p>Stop the server and wait for the save to finish. Your friend presses Start to get the latest verified copy. Players reconnect once the server is ready.</p></li></ol></section>
+<section class="wrap zone split" id="faq"><div><div class="label">FAQ</div><h2>Before you play</h2></div><div>
+<details><summary>Is SeedHost really free?</summary><p>Yes. SeedHost is free, open-source software. Your computers supply the hardware, storage and internet connection. Minecraft isn’t included.</p></details>
+<details><summary>Do I need an always-on PC?</summary><p>Not to host a solo server. For group handoffs, the PC storing the group world needs to be reachable. To let both players’ PCs go offline between sessions, set up a spare PC with “Keep this group online.” SeedHost doesn’t provide cloud hosting.</p></details>
+<details><summary>Can we keep the same join address?</summary><p>Yes. In “Address + hand-offs,” a PC that stays on stores the world and forwards the group’s playit.gg address to the active host. In “Address + server,” that PC also runs Minecraft when nobody else is hosting. <a href="https://github.com/envosloth/seedhost/blob/v0.9.5-beta/docs/always-on.md">Read the setup guide</a>.</p></details>
+<details><summary>Does everyone need SeedHost?</summary><p>Only people who manage or host the server need the app. Other players join from Minecraft with the server address, a compatible game version and any required client mods.</p></details>
+<details><summary>Can I use an existing server?</summary><p>Yes. Back up your files independently, stop the server and import the server folder or ZIP. Keep the original safe while you test the beta. Only import server software and mods you trust.</p></details>
+<details><summary>Where can I get help?</summary><p>Check the <a href="https://github.com/envosloth/seedhost/releases/tag/v0.9.5-beta">release notes</a> or <a href="https://github.com/envosloth/seedhost/issues">report an issue on GitHub</a>. Include your OS and app version, but remove private addresses, invite codes and keys.</p></details>
+</div></section>
+</main><footer class="wrap bottom"><a class="brand" href="#top"><img src="@@seed.png@@" alt="">SeedHost</a><div class="row"><a href="download.html">Download</a><a href="https://github.com/envosloth/seedhost">GitHub</a><a href="https://github.com/envosloth/seedhost/issues">Get help</a></div><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></footer>
+<dialog id="zoom" aria-label="Desktop screenshot"><button class="close" aria-label="Close"><svg><use href="#x"/></svg></button><img alt=""></dialog>
+<noscript><p><a href="https://github.com/envosloth/seedhost/releases/tag/v0.9.5-beta">Windows and Linux downloads on GitHub</a></p></noscript>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const menu=value=>{$('#nav').classList.toggle('open',value);$('.menu').setAttribute('aria-expanded',String(value))};
+$('.menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('.menu').focus()}});
+all('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target!==d)return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()})});
+$('#zoom img').src=$('#capture').src;
+const shots=[[$('#capture').src,$('#capture').alt],['@@app1.webp@@','Lithium and Fabric API on the server, with Sodium and Iris Shaders in the client pack'],['@@app0.webp@@','World backups and retention settings']];
+const tabs=Array.from(all('.tab')),list=$('.tabs'),cap=$('#capture'),ghost=$('.shot .ghost'),calm=matchMedia('(prefers-reduced-motion: reduce)');let shown=0,turn=0;ghost.src=cap.src;
+async function swap(i){if(i===shown)return;shown=i;const mine=++turn,[src,alt]=shots[i],next=new Image();next.src=src;ghost.src=cap.src;await Promise.all([next.decode(),ghost.decode()].map(p=>p.catch(()=>{})));if(mine!==turn)return;
+ cap.src=src;cap.alt=alt;if(calm.matches)return;ghost.getAnimations().forEach(a=>a.cancel());ghost.animate([{opacity:1},{opacity:0}],{duration:750,easing:'cubic-bezier(.4,0,.2,1)'});cap.animate([{transform:'scale(1.018)'},{transform:'none'}],{duration:1300,easing:'cubic-bezier(.2,.7,.2,1)'})}
+function show(i){tabs.forEach((t,j)=>{const on=j===i,p=document.getElementById(t.getAttribute('aria-controls'));t.setAttribute('aria-expanded',String(on));p.classList.toggle('open',on);p.inert=!on});if(i!=null)swap(i)}
+tabs.forEach((b,i)=>b.onclick=()=>{list.classList.remove('auto');show(b.getAttribute('aria-expanded')==='true'?null:i)});
+// Cycle through the features until the visitor picks one. The progress line drives the timing, so pausing it pauses the cycle.
+list.addEventListener('animationend',e=>{if(e.animationName==='cycle'&&list.classList.contains('auto'))show((tabs.indexOf(e.target)+1)%tabs.length)});
+let seen=false,looking=false;const sync=()=>list.classList.toggle('paused',!seen||looking||document.hidden||!!document.querySelector('dialog[open]')||list.matches(':focus-within'));
+const shot=$('.shot');shot.addEventListener('pointermove',()=>{looking=true;sync()});shot.addEventListener('pointerleave',()=>{looking=false;sync()});
+['focusin','focusout'].forEach(n=>list.addEventListener(n,()=>setTimeout(sync)));document.addEventListener('visibilitychange',sync);all('dialog').forEach(d=>{new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['open']})});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;sync()},{threshold:.35}).observe($('#features'));
+function reserve(){const panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));list.style.minHeight=Math.ceil(tabs.reduce((h,t)=>h+t.offsetHeight,0)+Math.max(...panels.map(p=>p.firstElementChild.scrollHeight)))+'px'}
+reserve();document.fonts.ready.then(reserve);addEventListener('resize',reserve);
+if(!calm.matches){list.classList.add('auto','paused')}calm.addEventListener('change',()=>{if(calm.matches)list.classList.remove('auto')});
+$('.shot').onclick=()=>{const big=$('#zoom img');big.src=$('#capture').src;big.alt=$('#capture').alt;$('#zoom').showModal();$('#zoom').scrollLeft=0};
+</script><!-- Manrope license: @@LICENSE@@ --></body></html>

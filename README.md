@@ -1,0 +1,58 @@
+# seedhost.org
+
+Source for the SeedHost website, <https://seedhost.org>. The app itself lives in
+[envosloth/seedhost](https://github.com/envosloth/seedhost).
+
+## Making a change
+
+1. Make a branch, edit, and open a pull request against `main`.
+2. GitHub builds the site and runs the page checks on every pull request (**Build and check**).
+3. Once the owner approves and merges it, the site goes live on seedhost.org automatically (the owner
+   confirms each deploy), and the live site is checked again.
+
+Pull requests can't reach the web host: the upload key sits in the `production` environment, which only
+`main` can use, and that key can only publish a built site (see `server/seedhost-web-deploy.sh`).
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `home.html` | homepage, built to `/` |
+| `get.html` | download page, built to `/download` |
+| `missing.html` | "Page not found", built to `/404.html` |
+| `site.css`, `icons.svg` | shared styles and icons, pulled into pages with `@@site.css@@` |
+| `*.webp`, `*.png`, `*.mp4`, `manrope.woff2` | images, videos and the font, referenced as `@@name.ext@@` |
+| `htaccess.txt` | the host's `.htaccess`: HTTPS and clean-URL redirects, cache and security headers |
+| `build.py` | builds `dist/` (what goes live) and standalone `index.html` / `download.html` previews |
+| `check.cjs` | page checks (Playwright): layout at six widths, links, video, feature cycle, hosting rules |
+| `serve.cjs` | local web server that copies the host's rules |
+| `review.cjs` | screenshots both pages at five widths for a visual review |
+| `studio/` | scripts that render the download-page video, screenshots and the social card |
+| `server/seedhost-web-deploy.sh` | the script on the web host that publishes an upload or rolls back |
+| `deploy.sh` | owner-only manual publish from their PC |
+
+Rules for the pages (keep these when editing):
+
+- Every Download button goes to the download page. The homepage has no video.
+- The download page offers Windows and Linux x64. macOS stays "Coming soon" until a real build exists.
+- When a new SeedHost release comes out, update the download links in `get.html` and `REL` in `check.cjs` together.
+- Call the machine that keeps a group online "an always-on device".
+
+## Preview and check on your computer
+
+Needs Python 3 and Node 22 or newer.
+
+```bash
+pip install -r requirements.txt
+npm ci
+npx playwright install chromium        # on Linux: npx playwright install chrome, and set PW_CHANNEL=chrome
+python build.py                        # dist/ plus index.html and download.html you can open directly
+node check.cjs                         # checks the standalone pages
+node serve.cjs 8765 &                  # the hosted build at http://127.0.0.1:8765
+SITE=http://127.0.0.1:8765 node check.cjs   # same checks plus the hosting rules: ends with "Hosting rules OK"
+```
+
+## Rolling back
+
+Actions → **Site** → **Run workflow** → `rollback` puts the previous live version back (each further run
+goes one version further back). Also revert the bad commit on `main`, or the next merge publishes it again.

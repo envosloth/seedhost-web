@@ -1,0 +1,10225 @@
+{
+  "mods": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        149
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "start-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-action-hint": [
+        256,
+        125,
+        900,
+        17
+      ],
+      "server-tabs": [
+        256,
+        154,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        154,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        154,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        154,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        154,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        154,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        154,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        154,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        158,
+        90,
+        28
+      ],
+      "mods-panel": [
+        232,
+        195,
+        948,
+        605
+      ],
+      "h1": [
+        256,
+        215,
+        50,
+        26
+      ],
+      "mods-details": [
+        256,
+        257,
+        888,
+        765
+      ],
+      "installed-mods-heading": [
+        295,
+        291,
+        164,
+        22
+      ],
+      "mods-heading-title": [
+        295,
+        291,
+        99,
+        22
+      ],
+      "mods-summary": [
+        404,
+        291,
+        55,
+        22
+      ],
+      "installed-mod-query": [
+        805,
+        284,
+        300,
+        36
+      ],
+      "group-edit-hint": [
+        277,
+        320,
+        846,
+        18
+      ],
+      "h3": [
+        341,
+        545,
+        416,
+        21
+      ],
+      "server-mods-title": [
+        341,
+        354,
+        80,
+        21
+      ],
+      "server-mods-count": [
+        429,
+        354,
+        22,
+        21
+      ],
+      "server-mods-help": [
+        341,
+        377,
+        653,
+        18
+      ],
+      "add-server-mods": [
+        1006,
+        361,
+        99,
+        28
+      ],
+      "server-mods": [
+        295,
+        407,
+        810,
+        116
+      ],
+      "text-button mod-remove": [
+        1017,
+        680,
+        81,
+        28
+      ],
+      "client-mods-count": [
+        419,
+        545,
+        22,
+        21
+      ],
+      "add-client-mods": [
+        769,
+        551,
+        99,
+        28
+      ],
+      "export-client-pack": [
+        881,
+        551,
+        94,
+        28
+      ],
+      "export-client-mrpack": [
+        986,
+        551,
+        119,
+        28
+      ],
+      "client-mods": [
+        295,
+        598,
+        810,
+        116
+      ],
+      "mod-browser": [
+        277,
+        717,
+        846,
+        237
+      ],
+      "mod-browser-heading": [
+        295,
+        733,
+        102,
+        20
+      ],
+      "mod-browser-tag": [
+        999,
+        736,
+        106,
+        14
+      ],
+      "mod-browser-help": [
+        295,
+        759,
+        810,
+        18
+      ],
+      "mod-search-form": [
+        295,
+        791,
+        718,
+        41
+      ],
+      "mod-query": [
+        295,
+        791,
+        644,
+        41
+      ],
+      "search-mods": [
+        951,
+        797,
+        62,
+        28
+      ],
+      "mod-filters": [
+        1023,
+        797,
+        82,
+        28
+      ],
+      "mod-filters-button": [
+        1023,
+        797,
+        82,
+        28
+      ]
+    },
+    "loaded": 4,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Setup guide App settings M @Maya v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Start server Stopped mossy-hollow.example Online You have the latest version of this world. Press Start server to host it here. Overview Console Players Mods Backups Sharing Settings Refresh data Mods Installed mods 4 installed Find installed mods Shared with your hosting group. Server mods 2 Loaded on next start. Add .jar… L Lithium mc1.21.1-0.15.4-fabric No-compromises game logic optimization mod, useful for both single-player games and multi-player servers. lithium-fabric-0.15.4+mc1.21.1.jar 779 KB Modrinth Remove F Fabric API 0.116.19+1.21.1 Lightweight and modular API providing common hooks and intercompatibility measures utilized by mods using the Fabric toolchain. fabric-api-0.116.19+1.21.1.jar 2.3 MB Modrinth Remove Client pack 2 Player-side only; export for friends. Add .jar… Export .zip… Export .mrpack… S Sodium mc1.21.1-0.8.15-fabric A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter. sodium-fabric-0.8.15+mc1.21.1.jar 1.5 MB Modrinth Remove I Iris Shaders 1.8.14-beta.1+1.21.1-fabric A modern shader pack loader for Minecraft intended to be compatible with existing OptiFine shader packs iris-fabric-1.8.14-beta.1+mc1.21.1.jar 2.7 MB Modrinth Remove Browse Modrinth COMPATIBLE MODS Compatible with this world’s version. Search Modrinth mods Search Filters Showing mods for fabric 1.21.1 · saved target. Could not load Modrinth: Modrinth returned an invalid search result. Use Search to try again. Previous No results loaded Next Mods run code on every PC that loads them. Only add files you trust."
+  },
+  "backups": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        149
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "start-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-action-hint": [
+        256,
+        125,
+        900,
+        17
+      ],
+      "server-tabs": [
+        256,
+        154,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        154,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        154,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        154,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        154,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        154,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        154,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        154,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        158,
+        90,
+        28
+      ],
+      "backups-panel": [
+        232,
+        195,
+        948,
+        605
+      ],
+      "h1": [
+        256,
+        215,
+        73,
+        26
+      ],
+      "create-snapshot": [
+        256,
+        257,
+        132,
+        32
+      ],
+      "clean-up": [
+        404,
+        257,
+        139,
+        32
+      ],
+      "snapshot-history": [
+        256,
+        305,
+        888,
+        514
+      ],
+      "snapshot-history-title": [
+        277,
+        330,
+        49,
+        20
+      ],
+      "refresh-snapshots": [
+        1056,
+        326,
+        67,
+        28
+      ],
+      "backup-policy-bar": [
+        277,
+        366,
+        846,
+        119
+      ],
+      "backup-retention": [
+        375,
+        379,
+        190,
+        32
+      ],
+      "backup-mirror-path": [
+        292,
+        452,
+        693,
+        20
+      ],
+      "pick-backup-mirror": [
+        997,
+        438,
+        111,
+        28
+      ],
+      "snapshot-history-status": [
+        277,
+        493,
+        846,
+        18
+      ],
+      "snapshot-list": [
+        277,
+        523,
+        846,
+        275
+      ],
+      "button button-small": [
+        962,
+        736,
+        77,
+        28
+      ],
+      "button button-small button-quiet snapshot-delete": [
+        1045,
+        736,
+        61,
+        28
+      ],
+      "button button-small is-pinned": [
+        897,
+        645,
+        59,
+        28
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Setup guide App settings M @Maya v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Start server Stopped mossy-hollow.example Online You have the latest version of this world. Press Start server to host it here. Overview Console Players Mods Backups Sharing Settings Refresh data Backups Save backup Free up space Backups Refresh Keep backups Latest only (1) Last 2 backups Last 3 backups (max) Max 3 per world, pins included. Copy to another drive Not set Choose folder… Only the current host can restore. Latest backup 270.8 MB · 1290 files · Lakeside Pin Current Delete Backup 2 Pinned Manual 240.2 MB · 1148 files · Before End Unpin Restore… Delete Backup 1 Manual 209.5 MB · 1006 files · First base Pin Restore… Delete"
+  },
+  "host": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        124
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-tabs": [
+        256,
+        129,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        129,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        129,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        129,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        129,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        129,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        129,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        129,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        133,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        170,
+        948,
+        630
+      ],
+      "overview-facts": [
+        256,
+        190,
+        900,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        203,
+        125,
+        17
+      ],
+      "overview-players": [
+        273,
+        226,
+        125,
+        22
+      ],
+      "overview-version-label": [
+        431,
+        203,
+        208,
+        17
+      ],
+      "overview-version": [
+        431,
+        226,
+        208,
+        22
+      ],
+      "overview-backup-label": [
+        672,
+        203,
+        208,
+        17
+      ],
+      "overview-backup": [
+        672,
+        226,
+        208,
+        22
+      ],
+      "overview-port-label": [
+        913,
+        203,
+        84,
+        17
+      ],
+      "overview-port": [
+        913,
+        226,
+        84,
+        22
+      ],
+      "overview-mods-label": [
+        1030,
+        203,
+        109,
+        17
+      ],
+      "overview-mods": [
+        1030,
+        226,
+        109,
+        22
+      ],
+      "performance-card": [
+        256,
+        277,
+        900,
+        330
+      ],
+      "performance-title": [
+        277,
+        298,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        298,
+        80,
+        22
+      ],
+      "performance-updated": [
+        965,
+        300,
+        84,
+        18
+      ],
+      "overview-optimized-badge": [
+        1055,
+        298,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        326,
+        858,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        398,
+        183,
+        30
+      ],
+      "performance-cpu-detail": [
+        293,
+        434,
+        183,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        456,
+        183,
+        28
+      ],
+      "performance-memory": [
+        520,
+        398,
+        183,
+        30
+      ],
+      "performance-memory-detail": [
+        520,
+        434,
+        183,
+        16
+      ],
+      "performance-memory-spark": [
+        520,
+        456,
+        183,
+        28
+      ],
+      "performance-pc": [
+        747,
+        398,
+        192,
+        30
+      ],
+      "performance-uptime": [
+        983,
+        398,
+        136,
+        30
+      ],
+      "tick-health-bar": [
+        277,
+        511,
+        858,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        544,
+        67,
+        22
+      ],
+      "tick-health-detail": [
+        367,
+        546,
+        59,
+        18
+      ],
+      "probe-tps": [
+        1038,
+        530,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        644,
+        858,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        656,
+        723,
+        18
+      ],
+      "open-console": [
+        1048,
+        652,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        696,
+        858,
+        30
+      ],
+      "server-info": [
+        277,
+        726,
+        858,
+        117
+      ],
+      "server-directory": [
+        417,
+        738,
+        704,
+        18
+      ],
+      "store-directory": [
+        417,
+        763,
+        704,
+        18
+      ],
+      "snapshot-id": [
+        417,
+        788,
+        704,
+        18
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Running Setup guide App settings M @Maya v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Stop server Hosting mossy-hollow.example Online Overview Console Players Mods Backups Sharing Settings Refresh data Players online 2 / 20 Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Updated 0s ago Optimized Live samples from this PC. Server CPU 12.4% Whole PC: 23.7% Server memory 3 GiB of 6 GiB allowed Host PC memory 9.4 / 16 GiB Uptime 1h 30m Tick health Healthy 22.4 ms/tick Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "stopHover": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        124
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-tabs": [
+        256,
+        129,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        129,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        129,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        129,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        129,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        129,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        129,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        129,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        133,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        170,
+        948,
+        630
+      ],
+      "overview-facts": [
+        256,
+        190,
+        900,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        203,
+        125,
+        17
+      ],
+      "overview-players": [
+        273,
+        226,
+        125,
+        22
+      ],
+      "overview-version-label": [
+        431,
+        203,
+        208,
+        17
+      ],
+      "overview-version": [
+        431,
+        226,
+        208,
+        22
+      ],
+      "overview-backup-label": [
+        672,
+        203,
+        208,
+        17
+      ],
+      "overview-backup": [
+        672,
+        226,
+        208,
+        22
+      ],
+      "overview-port-label": [
+        913,
+        203,
+        84,
+        17
+      ],
+      "overview-port": [
+        913,
+        226,
+        84,
+        22
+      ],
+      "overview-mods-label": [
+        1030,
+        203,
+        109,
+        17
+      ],
+      "overview-mods": [
+        1030,
+        226,
+        109,
+        22
+      ],
+      "performance-card": [
+        256,
+        277,
+        900,
+        330
+      ],
+      "performance-title": [
+        277,
+        298,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        298,
+        80,
+        22
+      ],
+      "performance-updated": [
+        965,
+        300,
+        84,
+        18
+      ],
+      "overview-optimized-badge": [
+        1055,
+        298,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        326,
+        858,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        398,
+        183,
+        30
+      ],
+      "performance-cpu-detail": [
+        293,
+        434,
+        183,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        456,
+        183,
+        28
+      ],
+      "performance-memory": [
+        520,
+        398,
+        183,
+        30
+      ],
+      "performance-memory-detail": [
+        520,
+        434,
+        183,
+        16
+      ],
+      "performance-memory-spark": [
+        520,
+        456,
+        183,
+        28
+      ],
+      "performance-pc": [
+        747,
+        398,
+        192,
+        30
+      ],
+      "performance-uptime": [
+        983,
+        398,
+        136,
+        30
+      ],
+      "tick-health-bar": [
+        277,
+        511,
+        858,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        544,
+        67,
+        22
+      ],
+      "tick-health-detail": [
+        367,
+        546,
+        59,
+        18
+      ],
+      "probe-tps": [
+        1038,
+        530,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        644,
+        858,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        656,
+        723,
+        18
+      ],
+      "open-console": [
+        1048,
+        652,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        696,
+        858,
+        30
+      ],
+      "server-info": [
+        277,
+        726,
+        858,
+        117
+      ],
+      "server-directory": [
+        417,
+        738,
+        704,
+        18
+      ],
+      "store-directory": [
+        417,
+        763,
+        704,
+        18
+      ],
+      "snapshot-id": [
+        417,
+        788,
+        704,
+        18
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Running Setup guide App settings M @Maya v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Stop server Hosting mossy-hollow.example Online Overview Console Players Mods Backups Sharing Settings Refresh data Players online 2 / 20 Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Updated 0s ago Optimized Live samples from this PC. Server CPU 12.4% Whole PC: 23.7% Server memory 3 GiB of 6 GiB allowed Host PC memory 9.4 / 16 GiB Uptime 1h 30m Tick health Healthy 22.4 ms/tick Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "stopDown": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        124
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        443,
+        81,
+        133,
+        35
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-tabs": [
+        256,
+        129,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        129,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        129,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        129,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        129,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        129,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        129,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        129,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        133,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        170,
+        948,
+        630
+      ],
+      "overview-facts": [
+        256,
+        190,
+        900,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        203,
+        125,
+        17
+      ],
+      "overview-players": [
+        273,
+        226,
+        125,
+        22
+      ],
+      "overview-version-label": [
+        431,
+        203,
+        208,
+        17
+      ],
+      "overview-version": [
+        431,
+        226,
+        208,
+        22
+      ],
+      "overview-backup-label": [
+        672,
+        203,
+        208,
+        17
+      ],
+      "overview-backup": [
+        672,
+        226,
+        208,
+        22
+      ],
+      "overview-port-label": [
+        913,
+        203,
+        84,
+        17
+      ],
+      "overview-port": [
+        913,
+        226,
+        84,
+        22
+      ],
+      "overview-mods-label": [
+        1030,
+        203,
+        109,
+        17
+      ],
+      "overview-mods": [
+        1030,
+        226,
+        109,
+        22
+      ],
+      "performance-card": [
+        256,
+        277,
+        900,
+        330
+      ],
+      "performance-title": [
+        277,
+        298,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        298,
+        80,
+        22
+      ],
+      "performance-updated": [
+        965,
+        300,
+        84,
+        18
+      ],
+      "overview-optimized-badge": [
+        1055,
+        298,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        326,
+        858,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        398,
+        183,
+        30
+      ],
+      "performance-cpu-detail": [
+        293,
+        434,
+        183,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        456,
+        183,
+        28
+      ],
+      "performance-memory": [
+        520,
+        398,
+        183,
+        30
+      ],
+      "performance-memory-detail": [
+        520,
+        434,
+        183,
+        16
+      ],
+      "performance-memory-spark": [
+        520,
+        456,
+        183,
+        28
+      ],
+      "performance-pc": [
+        747,
+        398,
+        192,
+        30
+      ],
+      "performance-uptime": [
+        983,
+        398,
+        136,
+        30
+      ],
+      "tick-health-bar": [
+        277,
+        511,
+        858,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        544,
+        67,
+        22
+      ],
+      "tick-health-detail": [
+        367,
+        546,
+        59,
+        18
+      ],
+      "probe-tps": [
+        1038,
+        530,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        644,
+        858,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        656,
+        723,
+        18
+      ],
+      "open-console": [
+        1048,
+        652,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        696,
+        858,
+        30
+      ],
+      "server-info": [
+        277,
+        726,
+        858,
+        117
+      ],
+      "server-directory": [
+        417,
+        738,
+        704,
+        18
+      ],
+      "store-directory": [
+        417,
+        763,
+        704,
+        18
+      ],
+      "snapshot-id": [
+        417,
+        788,
+        704,
+        18
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Running Setup guide App settings M @Maya v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Stop server Hosting mossy-hollow.example Online Overview Console Players Mods Backups Sharing Settings Refresh data Players online 2 / 20 Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Updated 0s ago Optimized Live samples from this PC. Server CPU 12.4% Whole PC: 23.7% Server memory 3 GiB of 6 GiB allowed Host PC memory 9.4 / 16 GiB Uptime 1h 30m Tick health Healthy 22.4 ms/tick Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "stopClick": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        124
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        308,
+        86,
+        125,
+        26
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        439,
+        80,
+        141,
+        37
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-tabs": [
+        256,
+        129,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        129,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        129,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        129,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        129,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        129,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        129,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        129,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        133,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        170,
+        948,
+        630
+      ],
+      "overview-facts": [
+        256,
+        190,
+        900,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        203,
+        125,
+        17
+      ],
+      "overview-players": [
+        273,
+        226,
+        125,
+        22
+      ],
+      "overview-version-label": [
+        431,
+        203,
+        208,
+        17
+      ],
+      "overview-version": [
+        431,
+        226,
+        208,
+        22
+      ],
+      "overview-backup-label": [
+        672,
+        203,
+        208,
+        17
+      ],
+      "overview-backup": [
+        672,
+        226,
+        208,
+        22
+      ],
+      "overview-port-label": [
+        913,
+        203,
+        84,
+        17
+      ],
+      "overview-port": [
+        913,
+        226,
+        84,
+        22
+      ],
+      "overview-mods-label": [
+        1030,
+        203,
+        109,
+        17
+      ],
+      "overview-mods": [
+        1030,
+        226,
+        109,
+        22
+      ],
+      "performance-card": [
+        256,
+        277,
+        900,
+        330
+      ],
+      "performance-title": [
+        277,
+        298,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        298,
+        80,
+        22
+      ],
+      "performance-updated": [
+        965,
+        300,
+        84,
+        18
+      ],
+      "overview-optimized-badge": [
+        1055,
+        298,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        326,
+        858,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        398,
+        183,
+        30
+      ],
+      "performance-cpu-detail": [
+        293,
+        434,
+        183,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        456,
+        183,
+        28
+      ],
+      "performance-memory": [
+        520,
+        398,
+        183,
+        30
+      ],
+      "performance-memory-detail": [
+        520,
+        434,
+        183,
+        16
+      ],
+      "performance-memory-spark": [
+        520,
+        456,
+        183,
+        28
+      ],
+      "performance-pc": [
+        747,
+        398,
+        192,
+        30
+      ],
+      "performance-uptime": [
+        983,
+        398,
+        136,
+        30
+      ],
+      "tick-health-bar": [
+        277,
+        511,
+        858,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        544,
+        67,
+        22
+      ],
+      "tick-health-detail": [
+        367,
+        546,
+        59,
+        18
+      ],
+      "probe-tps": [
+        1038,
+        530,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        644,
+        858,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        656,
+        723,
+        18
+      ],
+      "open-console": [
+        1048,
+        652,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        696,
+        858,
+        30
+      ],
+      "server-info": [
+        277,
+        726,
+        858,
+        117
+      ],
+      "server-directory": [
+        417,
+        738,
+        704,
+        18
+      ],
+      "store-directory": [
+        417,
+        763,
+        704,
+        18
+      ],
+      "snapshot-id": [
+        417,
+        788,
+        704,
+        18
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Running Setup guide App settings M @Maya v0.9.5-beta Stopping server, saving and publishing the latest world… Java server · Fabric 1.21.1 Mossy Hollow Stopping… Hosting mossy-hollow.example Online Overview Console Players Mods Backups Sharing Settings Refresh data Players online 2 / 20 Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Updated 0s ago Optimized Live samples from this PC. Server CPU 12.4% Whole PC: 23.7% Server memory 3 GiB of 6 GiB allowed Host PC memory 9.4 / 16 GiB Uptime 1h 30m Tick health Healthy 22.4 ms/tick Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "talk": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        124
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-tabs": [
+        256,
+        129,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        129,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        129,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        129,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        129,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        129,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        129,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        129,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        133,
+        90,
+        28
+      ],
+      "console-panel": [
+        232,
+        170,
+        948,
+        630
+      ],
+      "console-section": [
+        256,
+        190,
+        900,
+        491
+      ],
+      "console-heading": [
+        256,
+        190,
+        698,
+        26
+      ],
+      "console-state": [
+        974,
+        218,
+        70,
+        22
+      ],
+      "follow-logs": [
+        1061,
+        222,
+        15,
+        15
+      ],
+      "console-filter": [
+        267,
+        261,
+        710,
+        30
+      ],
+      "console-copy": [
+        985,
+        262,
+        76,
+        28
+      ],
+      "console-clear": [
+        1069,
+        262,
+        76,
+        28
+      ],
+      "console-output": [
+        267,
+        299,
+        878,
+        296
+      ],
+      "console-lines": [
+        281,
+        311,
+        850,
+        59
+      ],
+      "command-form": [
+        267,
+        603,
+        878,
+        38
+      ],
+      "server-command": [
+        295,
+        608,
+        766,
+        28
+      ],
+      "send-command": [
+        1071,
+        608,
+        68,
+        28
+      ],
+      "console-help": [
+        256,
+        662,
+        900,
+        18
+      ],
+      "crash-reports-details": [
+        256,
+        711,
+        900,
+        50
+      ],
+      "crash-reports-refresh": [
+        275,
+        773,
+        109,
+        28
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Running Setup guide App settings M @Maya v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Stop server Hosting mossy-hollow.example Online Overview Console Players Mods Backups Sharing Settings Refresh data Console Live server output and commands. Running Follow output Filter console output Copy Clear [19:42:11] [Server thread/INFO]: Theo joined the game [19:42:17] [Server thread/INFO]: <Maya> I have to go. Can you host? [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. › Server console command Send ↵ Commands work while running. Crash reports & plain-English diagnostics Reads crash-reports/*.txt from this server folder"
+  },
+  "group": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        207
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "start-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-action-hint": [
+        256,
+        125,
+        900,
+        17
+      ],
+      "server-tabs": [
+        256,
+        154,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        154,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        154,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        154,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        154,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        154,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        154,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        154,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        158,
+        90,
+        28
+      ],
+      "sharing-subtabs": [
+        256,
+        206,
+        173,
+        34
+      ],
+      "peers-tab": [
+        259,
+        209,
+        81,
+        28
+      ],
+      "nav-friend-count": [
+        308,
+        214,
+        20,
+        18
+      ],
+      "tunnels-tab": [
+        342,
+        209,
+        84,
+        28
+      ],
+      "peers-panel": [
+        232,
+        253,
+        948,
+        547
+      ],
+      "h1": [
+        256,
+        97,
+        888,
+        26
+      ],
+      "multi-host-scope": [
+        256,
+        159,
+        888,
+        17
+      ],
+      "hosting-card": [
+        256,
+        200,
+        888,
+        821
+      ],
+      "hosting-heading": [
+        256,
+        205,
+        137,
+        22
+      ],
+      "friends-controls": [
+        256,
+        248,
+        888,
+        552
+      ],
+      "h3": [
+        256,
+        250,
+        232,
+        22
+      ],
+      "group-status": [
+        380,
+        254,
+        107,
+        17
+      ],
+      "refresh-friends": [
+        1048,
+        248,
+        96,
+        25
+      ],
+      "friend-feedback": [
+        256,
+        279,
+        888,
+        17
+      ],
+      "friend-last-checked": [
+        256,
+        302,
+        888,
+        17
+      ],
+      "friend-holder": [
+        256,
+        329,
+        888,
+        18
+      ],
+      "friend-list": [
+        256,
+        359,
+        888,
+        99
+      ],
+      "keep-online-card": [
+        256,
+        474,
+        888,
+        326
+      ],
+      "keep-online-title": [
+        273,
+        491,
+        154,
+        22
+      ],
+      "keep-online-switch-help": [
+        273,
+        517,
+        154,
+        18
+      ],
+      "keep-online-status": [
+        273,
+        547,
+        241,
+        20
+      ],
+      "keep-online-facts": [
+        273,
+        579,
+        854,
+        156
+      ],
+      "keep-online-by": [
+        286,
+        608,
+        195,
+        18
+      ],
+      "keep-online-mode-label": [
+        497,
+        608,
+        195,
+        18
+      ],
+      "keep-online-online": [
+        708,
+        608,
+        195,
+        18
+      ],
+      "keep-online-address": [
+        286,
+        648,
+        828,
+        34
+      ],
+      "keep-online-address-copy": [
+        1083,
+        651,
+        28,
+        28
+      ],
+      "keep-online-host": [
+        286,
+        704,
+        406,
+        18
+      ],
+      "keep-online-explain": [
+        273,
+        747,
+        463,
+        36
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Setup guide App settings M @Maya v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Start server Stopped mossy-hollow.example Online You have the latest version of this world. Press Start server to host it here. Overview Console Players Mods Backups Sharing Settings Refresh data Group 2 Addresses Group Host this world with friends. This is this world’s group. Invite via Friends page. Hosting with friends Group members Members confirmed Refresh members You’re in the group on Friends SMP. Members checked 1:27:53 PM. Hosting: nobody · the world is waiting with the group. You You Theo Can host Keep this group online Managed by Always-on device. Always-on device keeps this group online. Kept online by Always-on device Mode Address + hand-offs Status Online Group address mossy-hollow.example Hosting now Nobody right now The world stays on Always-on device between hosts, so you can press Start even when the last host’s PC is off. Start hosts it on your PC, and players use the same address. Invite to host Mossy Hollow @Theo Invite Add a friend by username Send request Sends a friend request only. Leave hosting group Leaving removes your copy of this world from this PC. The group keeps the world with every change you handed back, and other members and your account friendships stay. Stop the world first so it is handed back to the group. The group must be reachable to confirm you left. Leave group…"
+  },
+  "waiting": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        217
+      ],
+      "server-photo-trigger": [
+        256,
+        63,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        133,
+        45
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        80,
+        137,
+        28
+      ],
+      "server-status": [
+        255,
+        84,
+        1,
+        1
+      ],
+      "hosted-elsewhere": [
+        256,
+        119,
+        900,
+        66
+      ],
+      "hosted-elsewhere-title": [
+        303,
+        132,
+        711,
+        18
+      ],
+      "hosted-elsewhere-since": [
+        303,
+        154,
+        148,
+        17
+      ],
+      "hosted-elsewhere-address": [
+        514,
+        153,
+        137,
+        19
+      ],
+      "hosted-elsewhere-updated": [
+        1026,
+        144,
+        113,
+        17
+      ],
+      "header-address-bubble": [
+        933,
+        67,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        75,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        77,
+        33,
+        14
+      ],
+      "server-action-hint": [
+        256,
+        193,
+        900,
+        17
+      ],
+      "server-tabs": [
+        256,
+        222,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        222,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        222,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        222,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        222,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        222,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        222,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        222,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        226,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        263,
+        948,
+        537
+      ],
+      "overview-facts": [
+        256,
+        283,
+        888,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        296,
+        123,
+        17
+      ],
+      "overview-players": [
+        273,
+        319,
+        123,
+        22
+      ],
+      "overview-version-label": [
+        429,
+        296,
+        205,
+        17
+      ],
+      "overview-version": [
+        429,
+        319,
+        205,
+        22
+      ],
+      "overview-backup-label": [
+        667,
+        296,
+        205,
+        17
+      ],
+      "overview-backup": [
+        667,
+        319,
+        205,
+        22
+      ],
+      "overview-port-label": [
+        905,
+        296,
+        82,
+        17
+      ],
+      "overview-port": [
+        905,
+        319,
+        82,
+        22
+      ],
+      "overview-mods-label": [
+        1020,
+        296,
+        107,
+        17
+      ],
+      "overview-mods": [
+        1020,
+        319,
+        107,
+        22
+      ],
+      "performance-card": [
+        256,
+        370,
+        888,
+        330
+      ],
+      "performance-title": [
+        277,
+        391,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        391,
+        82,
+        22
+      ],
+      "performance-updated": [
+        953,
+        393,
+        84,
+        18
+      ],
+      "overview-optimized-badge": [
+        1043,
+        391,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        419,
+        846,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        491,
+        180,
+        30
+      ],
+      "performance-cpu-detail": [
+        293,
+        527,
+        180,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        549,
+        180,
+        28
+      ],
+      "performance-memory": [
+        517,
+        491,
+        180,
+        30
+      ],
+      "performance-memory-detail": [
+        517,
+        527,
+        180,
+        16
+      ],
+      "performance-memory-spark": [
+        517,
+        549,
+        180,
+        28
+      ],
+      "performance-pc": [
+        740,
+        491,
+        189,
+        30
+      ],
+      "performance-uptime": [
+        973,
+        491,
+        134,
+        30
+      ],
+      "tick-health-bar": [
+        277,
+        604,
+        846,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        637,
+        67,
+        22
+      ],
+      "tick-health-detail": [
+        367,
+        639,
+        108,
+        18
+      ],
+      "probe-tps": [
+        1026,
+        623,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        737,
+        846,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        749,
+        711,
+        18
+      ],
+      "open-console": [
+        1036,
+        745,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        789,
+        846,
+        30
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Setup guide App settings T @Theo v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Hosted by Maya Maya is hosting this server Since 11:29 AM (1 h 30 min) Address mossy-hollow.example Live · updated 1s ago mossy-hollow.example Online Maya is hosting right now; you can host after they stop. Overview Console Players Mods Backups Sharing Settings Refresh data Players online 2 / 20 Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On Maya’s PC Updated 1s ago Optimized Live stats from Maya’s PC. Server CPU 12.4% Whole PC: 23.7% Server memory 3 GiB of 6 GiB allowed Host PC memory 9.4 / 16 GiB Uptime 1h 30m Tick health Healthy 20.0 TPS · 14.6 ms/tick Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "saving": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        168
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "lifecycle-stepper": [
+        256,
+        129,
+        900,
+        32
+      ],
+      "server-tabs": [
+        256,
+        173,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        173,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        173,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        173,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        173,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        173,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        173,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        173,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        177,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        214,
+        948,
+        586
+      ],
+      "overview-facts": [
+        256,
+        234,
+        888,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        247,
+        123,
+        17
+      ],
+      "overview-players": [
+        273,
+        270,
+        123,
+        20
+      ],
+      "overview-version-label": [
+        429,
+        247,
+        205,
+        17
+      ],
+      "overview-version": [
+        429,
+        270,
+        205,
+        22
+      ],
+      "overview-backup-label": [
+        667,
+        247,
+        205,
+        17
+      ],
+      "overview-backup": [
+        667,
+        270,
+        205,
+        22
+      ],
+      "overview-port-label": [
+        905,
+        247,
+        82,
+        17
+      ],
+      "overview-port": [
+        905,
+        270,
+        82,
+        22
+      ],
+      "overview-mods-label": [
+        1020,
+        247,
+        107,
+        17
+      ],
+      "overview-mods": [
+        1020,
+        270,
+        107,
+        22
+      ],
+      "performance-card": [
+        256,
+        321,
+        888,
+        321
+      ],
+      "performance-title": [
+        277,
+        342,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        342,
+        80,
+        22
+      ],
+      "performance-updated": [
+        980,
+        344,
+        57,
+        18
+      ],
+      "overview-optimized-badge": [
+        1043,
+        342,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        370,
+        846,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        442,
+        180,
+        21
+      ],
+      "performance-cpu-detail": [
+        293,
+        469,
+        180,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        491,
+        180,
+        28
+      ],
+      "performance-memory": [
+        517,
+        442,
+        180,
+        21
+      ],
+      "performance-memory-detail": [
+        517,
+        469,
+        180,
+        16
+      ],
+      "performance-memory-spark": [
+        517,
+        491,
+        180,
+        28
+      ],
+      "performance-pc": [
+        740,
+        442,
+        189,
+        21
+      ],
+      "performance-uptime": [
+        973,
+        442,
+        134,
+        21
+      ],
+      "tick-health-bar": [
+        277,
+        546,
+        846,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        579,
+        73,
+        22
+      ],
+      "tick-health-detail": [
+        373,
+        581,
+        109,
+        18
+      ],
+      "probe-tps": [
+        1026,
+        565,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        679,
+        846,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        691,
+        711,
+        18
+      ],
+      "open-console": [
+        1036,
+        687,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        731,
+        846,
+        30
+      ],
+      "server-info": [
+        277,
+        761,
+        846,
+        117
+      ],
+      "server-directory": [
+        417,
+        773,
+        692,
+        18
+      ],
+      "store-directory": [
+        417,
+        798,
+        692,
+        18
+      ]
+    },
+    "loaded": 0,
+    "step": "Saving the world",
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Stopping Setup guide App settings M @Maya v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Stopping… Stopping mossy-hollow.example Online Saving the world → Safety copy → Sending to the group → Stopped Overview Console Players Mods Backups Sharing Settings Refresh data Players online Stopping… Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Stopping… Optimized Live samples from this PC. Server CPU Unavailable Server memory Unavailable Host PC memory Unavailable Uptime Unavailable Tick health Stopping The server is stopping. Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details",
+    "glyph": {
+      "x": 465.046875,
+      "y": 91,
+      "width": 16,
+      "height": 16
+    }
+  },
+  "copy": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        168
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        308,
+        86,
+        125,
+        26
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "lifecycle-stepper": [
+        256,
+        129,
+        900,
+        32
+      ],
+      "server-tabs": [
+        256,
+        173,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        173,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        173,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        173,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        173,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        173,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        173,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        173,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        177,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        214,
+        948,
+        586
+      ],
+      "overview-facts": [
+        256,
+        234,
+        888,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        247,
+        123,
+        17
+      ],
+      "overview-players": [
+        273,
+        270,
+        123,
+        20
+      ],
+      "overview-version-label": [
+        429,
+        247,
+        205,
+        17
+      ],
+      "overview-version": [
+        429,
+        270,
+        205,
+        22
+      ],
+      "overview-backup-label": [
+        667,
+        247,
+        205,
+        17
+      ],
+      "overview-backup": [
+        667,
+        270,
+        205,
+        22
+      ],
+      "overview-port-label": [
+        905,
+        247,
+        82,
+        17
+      ],
+      "overview-port": [
+        905,
+        270,
+        82,
+        22
+      ],
+      "overview-mods-label": [
+        1020,
+        247,
+        107,
+        17
+      ],
+      "overview-mods": [
+        1020,
+        270,
+        107,
+        22
+      ],
+      "performance-card": [
+        256,
+        321,
+        888,
+        321
+      ],
+      "performance-title": [
+        277,
+        342,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        342,
+        80,
+        22
+      ],
+      "performance-updated": [
+        980,
+        344,
+        57,
+        18
+      ],
+      "overview-optimized-badge": [
+        1043,
+        342,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        370,
+        846,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        442,
+        180,
+        21
+      ],
+      "performance-cpu-detail": [
+        293,
+        469,
+        180,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        491,
+        180,
+        28
+      ],
+      "performance-memory": [
+        517,
+        442,
+        180,
+        21
+      ],
+      "performance-memory-detail": [
+        517,
+        469,
+        180,
+        16
+      ],
+      "performance-memory-spark": [
+        517,
+        491,
+        180,
+        28
+      ],
+      "performance-pc": [
+        740,
+        442,
+        189,
+        21
+      ],
+      "performance-uptime": [
+        973,
+        442,
+        134,
+        21
+      ],
+      "tick-health-bar": [
+        277,
+        546,
+        846,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        579,
+        73,
+        22
+      ],
+      "tick-health-detail": [
+        373,
+        581,
+        109,
+        18
+      ],
+      "probe-tps": [
+        1026,
+        565,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        679,
+        846,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        691,
+        711,
+        18
+      ],
+      "open-console": [
+        1036,
+        687,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        731,
+        846,
+        30
+      ],
+      "server-info": [
+        277,
+        761,
+        846,
+        117
+      ],
+      "server-directory": [
+        417,
+        773,
+        692,
+        18
+      ],
+      "store-directory": [
+        417,
+        798,
+        692,
+        18
+      ]
+    },
+    "loaded": 0,
+    "step": "Safety copy",
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Stopping Setup guide App settings M @Maya v0.9.5-beta Making a safety copy of the world… Java server · Fabric 1.21.1 Mossy Hollow Stopping… Finishing Stop… mossy-hollow.example Online Saving the world → Safety copy → Sending to the group → Stopped Overview Console Players Mods Backups Sharing Settings Refresh data Players online Stopping… Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Stopping… Optimized Live samples from this PC. Server CPU Unavailable Server memory Unavailable Host PC memory Unavailable Uptime Unavailable Tick health Stopping The server is stopping. Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "sending": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        168
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        308,
+        86,
+        125,
+        26
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "lifecycle-stepper": [
+        256,
+        129,
+        900,
+        32
+      ],
+      "server-tabs": [
+        256,
+        173,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        173,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        173,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        173,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        173,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        173,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        173,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        173,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        177,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        214,
+        948,
+        586
+      ],
+      "overview-facts": [
+        256,
+        234,
+        888,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        247,
+        123,
+        17
+      ],
+      "overview-players": [
+        273,
+        270,
+        123,
+        20
+      ],
+      "overview-version-label": [
+        429,
+        247,
+        205,
+        17
+      ],
+      "overview-version": [
+        429,
+        270,
+        205,
+        22
+      ],
+      "overview-backup-label": [
+        667,
+        247,
+        205,
+        17
+      ],
+      "overview-backup": [
+        667,
+        270,
+        205,
+        22
+      ],
+      "overview-port-label": [
+        905,
+        247,
+        82,
+        17
+      ],
+      "overview-port": [
+        905,
+        270,
+        82,
+        22
+      ],
+      "overview-mods-label": [
+        1020,
+        247,
+        107,
+        17
+      ],
+      "overview-mods": [
+        1020,
+        270,
+        107,
+        22
+      ],
+      "performance-card": [
+        256,
+        321,
+        888,
+        321
+      ],
+      "performance-title": [
+        277,
+        342,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        342,
+        80,
+        22
+      ],
+      "performance-updated": [
+        980,
+        344,
+        57,
+        18
+      ],
+      "overview-optimized-badge": [
+        1043,
+        342,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        370,
+        846,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        442,
+        180,
+        21
+      ],
+      "performance-cpu-detail": [
+        293,
+        469,
+        180,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        491,
+        180,
+        28
+      ],
+      "performance-memory": [
+        517,
+        442,
+        180,
+        21
+      ],
+      "performance-memory-detail": [
+        517,
+        469,
+        180,
+        16
+      ],
+      "performance-memory-spark": [
+        517,
+        491,
+        180,
+        28
+      ],
+      "performance-pc": [
+        740,
+        442,
+        189,
+        21
+      ],
+      "performance-uptime": [
+        973,
+        442,
+        134,
+        21
+      ],
+      "tick-health-bar": [
+        277,
+        546,
+        846,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        579,
+        73,
+        22
+      ],
+      "tick-health-detail": [
+        373,
+        581,
+        109,
+        18
+      ],
+      "probe-tps": [
+        1026,
+        565,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        679,
+        846,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        691,
+        711,
+        18
+      ],
+      "open-console": [
+        1036,
+        687,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        731,
+        846,
+        30
+      ],
+      "server-info": [
+        277,
+        761,
+        846,
+        117
+      ],
+      "server-directory": [
+        417,
+        773,
+        692,
+        18
+      ],
+      "store-directory": [
+        417,
+        798,
+        692,
+        18
+      ]
+    },
+    "loaded": 0,
+    "step": "Sending to the group",
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Stopping Setup guide App settings M @Maya v0.9.5-beta Sending the world to the group… Java server · Fabric 1.21.1 Mossy Hollow Stopping… Finishing Stop… mossy-hollow.example Online Saving the world → Safety copy → Sending to the group → Stopped Overview Console Players Mods Backups Sharing Settings Refresh data Players online Stopping… Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Stopping… Optimized Live samples from this PC. Server CPU Unavailable Server memory Unavailable Host PC memory Unavailable Uptime Unavailable Tick health Stopping The server is stopping. Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details",
+    "glyph": {
+      "x": 465.046875,
+      "y": 91,
+      "width": 16,
+      "height": 16
+    }
+  },
+  "launch": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        168
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "lifecycle-stepper": [
+        256,
+        129,
+        900,
+        32
+      ],
+      "server-tabs": [
+        256,
+        173,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        173,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        173,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        173,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        173,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        173,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        173,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        173,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        177,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        214,
+        948,
+        586
+      ],
+      "overview-facts": [
+        256,
+        234,
+        900,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        247,
+        125,
+        17
+      ],
+      "overview-players": [
+        273,
+        270,
+        125,
+        20
+      ],
+      "overview-version-label": [
+        431,
+        247,
+        208,
+        17
+      ],
+      "overview-version": [
+        431,
+        270,
+        208,
+        22
+      ],
+      "overview-backup-label": [
+        672,
+        247,
+        208,
+        17
+      ],
+      "overview-backup": [
+        672,
+        270,
+        208,
+        22
+      ],
+      "overview-port-label": [
+        913,
+        247,
+        84,
+        17
+      ],
+      "overview-port": [
+        913,
+        270,
+        84,
+        22
+      ],
+      "overview-mods-label": [
+        1030,
+        247,
+        109,
+        17
+      ],
+      "overview-mods": [
+        1030,
+        270,
+        109,
+        22
+      ],
+      "performance-card": [
+        256,
+        321,
+        900,
+        321
+      ],
+      "performance-title": [
+        277,
+        342,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        342,
+        80,
+        22
+      ],
+      "performance-updated": [
+        999,
+        344,
+        50,
+        18
+      ],
+      "overview-optimized-badge": [
+        1055,
+        342,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        370,
+        858,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        442,
+        183,
+        21
+      ],
+      "performance-cpu-detail": [
+        293,
+        469,
+        183,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        491,
+        183,
+        28
+      ],
+      "performance-memory": [
+        520,
+        442,
+        183,
+        21
+      ],
+      "performance-memory-detail": [
+        520,
+        469,
+        183,
+        16
+      ],
+      "performance-memory-spark": [
+        520,
+        491,
+        183,
+        28
+      ],
+      "performance-pc": [
+        747,
+        442,
+        192,
+        21
+      ],
+      "performance-uptime": [
+        983,
+        442,
+        136,
+        21
+      ],
+      "tick-health-bar": [
+        277,
+        546,
+        858,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        579,
+        68,
+        22
+      ],
+      "tick-health-detail": [
+        368,
+        581,
+        228,
+        18
+      ],
+      "probe-tps": [
+        1038,
+        565,
+        82,
+        28
+      ],
+      "server-details": [
+        277,
+        679,
+        858,
+        30
+      ],
+      "server-info": [
+        277,
+        709,
+        858,
+        117
+      ],
+      "server-directory": [
+        417,
+        721,
+        704,
+        18
+      ],
+      "store-directory": [
+        417,
+        746,
+        704,
+        18
+      ],
+      "snapshot-id": [
+        417,
+        771,
+        704,
+        18
+      ],
+      "ownership-state": [
+        417,
+        796,
+        704,
+        18
+      ]
+    },
+    "loaded": 0,
+    "step": "Launch JVM",
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Starting Setup guide App settings T @Theo v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Starting… Starting mossy-hollow.example Online Preflight → Launch JVM → Loading world → Ready Overview Console Players Mods Backups Sharing Settings Refresh data Players online Starting… Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Starting… Optimized Live samples from this PC. Server CPU Unavailable Server memory Unavailable Host PC memory Unavailable Uptime Unavailable Tick health Starting Measured once the server has finished starting. Check TPS Technical details"
+  },
+  "done": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        149
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "start-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-action-hint": [
+        256,
+        125,
+        900,
+        17
+      ],
+      "server-tabs": [
+        256,
+        154,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        154,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        154,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        154,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        154,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        154,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        154,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        154,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        158,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        195,
+        948,
+        605
+      ],
+      "overview-facts": [
+        256,
+        215,
+        888,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        228,
+        123,
+        17
+      ],
+      "overview-players": [
+        273,
+        251,
+        123,
+        22
+      ],
+      "overview-version-label": [
+        429,
+        228,
+        205,
+        17
+      ],
+      "overview-version": [
+        429,
+        251,
+        205,
+        22
+      ],
+      "overview-backup-label": [
+        667,
+        228,
+        205,
+        17
+      ],
+      "overview-backup": [
+        667,
+        251,
+        205,
+        22
+      ],
+      "overview-port-label": [
+        905,
+        228,
+        82,
+        17
+      ],
+      "overview-port": [
+        905,
+        251,
+        82,
+        22
+      ],
+      "overview-mods-label": [
+        1020,
+        228,
+        107,
+        17
+      ],
+      "overview-mods": [
+        1020,
+        251,
+        107,
+        22
+      ],
+      "performance-card": [
+        256,
+        302,
+        888,
+        321
+      ],
+      "performance-title": [
+        277,
+        323,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        323,
+        80,
+        22
+      ],
+      "performance-updated": [
+        972,
+        325,
+        65,
+        18
+      ],
+      "overview-optimized-badge": [
+        1043,
+        323,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        351,
+        846,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        423,
+        180,
+        21
+      ],
+      "performance-cpu-detail": [
+        293,
+        450,
+        180,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        472,
+        180,
+        28
+      ],
+      "performance-memory": [
+        517,
+        423,
+        180,
+        21
+      ],
+      "performance-memory-detail": [
+        517,
+        450,
+        180,
+        16
+      ],
+      "performance-memory-spark": [
+        517,
+        472,
+        180,
+        28
+      ],
+      "performance-pc": [
+        740,
+        423,
+        189,
+        21
+      ],
+      "performance-uptime": [
+        973,
+        423,
+        134,
+        21
+      ],
+      "tick-health-bar": [
+        277,
+        527,
+        846,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        560,
+        62,
+        22
+      ],
+      "tick-health-detail": [
+        362,
+        562,
+        220,
+        18
+      ],
+      "probe-tps": [
+        1026,
+        546,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        660,
+        846,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        672,
+        711,
+        18
+      ],
+      "open-console": [
+        1036,
+        668,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        712,
+        846,
+        30
+      ],
+      "server-info": [
+        277,
+        742,
+        846,
+        117
+      ],
+      "server-directory": [
+        417,
+        754,
+        692,
+        18
+      ],
+      "store-directory": [
+        417,
+        779,
+        692,
+        18
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Setup guide App settings M @Maya v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Start server Stopped mossy-hollow.example Online You have the latest version of this world. Press Start server to host it here. Overview Console Players Mods Backups Sharing Settings Refresh data Players online Offline Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Not running Optimized Live samples from this PC. Server CPU Unavailable Server memory Unavailable Host PC memory Unavailable Uptime Unavailable Tick health Offline Start the server to measure TPS and tick time. Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "ready": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        149
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "start-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-action-hint": [
+        256,
+        125,
+        900,
+        17
+      ],
+      "server-tabs": [
+        256,
+        154,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        154,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        154,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        154,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        154,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        154,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        154,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        154,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        158,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        195,
+        948,
+        605
+      ],
+      "overview-facts": [
+        256,
+        215,
+        888,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        228,
+        123,
+        17
+      ],
+      "overview-players": [
+        273,
+        251,
+        123,
+        22
+      ],
+      "overview-version-label": [
+        429,
+        228,
+        205,
+        17
+      ],
+      "overview-version": [
+        429,
+        251,
+        205,
+        22
+      ],
+      "overview-backup-label": [
+        667,
+        228,
+        205,
+        17
+      ],
+      "overview-backup": [
+        667,
+        251,
+        205,
+        22
+      ],
+      "overview-port-label": [
+        905,
+        228,
+        82,
+        17
+      ],
+      "overview-port": [
+        905,
+        251,
+        82,
+        22
+      ],
+      "overview-mods-label": [
+        1020,
+        228,
+        107,
+        17
+      ],
+      "overview-mods": [
+        1020,
+        251,
+        107,
+        22
+      ],
+      "performance-card": [
+        256,
+        302,
+        888,
+        321
+      ],
+      "performance-title": [
+        277,
+        323,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        323,
+        80,
+        22
+      ],
+      "performance-updated": [
+        972,
+        325,
+        65,
+        18
+      ],
+      "overview-optimized-badge": [
+        1043,
+        323,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        351,
+        846,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        423,
+        180,
+        21
+      ],
+      "performance-cpu-detail": [
+        293,
+        450,
+        180,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        472,
+        180,
+        28
+      ],
+      "performance-memory": [
+        517,
+        423,
+        180,
+        21
+      ],
+      "performance-memory-detail": [
+        517,
+        450,
+        180,
+        16
+      ],
+      "performance-memory-spark": [
+        517,
+        472,
+        180,
+        28
+      ],
+      "performance-pc": [
+        740,
+        423,
+        189,
+        21
+      ],
+      "performance-uptime": [
+        973,
+        423,
+        134,
+        21
+      ],
+      "tick-health-bar": [
+        277,
+        527,
+        846,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        560,
+        62,
+        22
+      ],
+      "tick-health-detail": [
+        362,
+        562,
+        220,
+        18
+      ],
+      "probe-tps": [
+        1026,
+        546,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        660,
+        846,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        672,
+        711,
+        18
+      ],
+      "open-console": [
+        1036,
+        668,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        712,
+        846,
+        30
+      ],
+      "server-info": [
+        277,
+        742,
+        846,
+        117
+      ],
+      "server-directory": [
+        417,
+        754,
+        692,
+        18
+      ],
+      "store-directory": [
+        417,
+        779,
+        692,
+        18
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Setup guide App settings T @Theo v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Start server Stopped mossy-hollow.example Online Press Start server to sync the latest world from the group and host it here. Overview Console Players Mods Backups Sharing Settings Refresh data Players online Offline Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Not running Optimized Live samples from this PC. Server CPU Unavailable Server memory Unavailable Host PC memory Unavailable Uptime Unavailable Tick health Offline Start the server to measure TPS and tick time. Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "startHover": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        149
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "start-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-action-hint": [
+        256,
+        125,
+        900,
+        17
+      ],
+      "server-tabs": [
+        256,
+        154,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        154,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        154,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        154,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        154,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        154,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        154,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        154,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        158,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        195,
+        948,
+        605
+      ],
+      "overview-facts": [
+        256,
+        215,
+        888,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        228,
+        123,
+        17
+      ],
+      "overview-players": [
+        273,
+        251,
+        123,
+        22
+      ],
+      "overview-version-label": [
+        429,
+        228,
+        205,
+        17
+      ],
+      "overview-version": [
+        429,
+        251,
+        205,
+        22
+      ],
+      "overview-backup-label": [
+        667,
+        228,
+        205,
+        17
+      ],
+      "overview-backup": [
+        667,
+        251,
+        205,
+        22
+      ],
+      "overview-port-label": [
+        905,
+        228,
+        82,
+        17
+      ],
+      "overview-port": [
+        905,
+        251,
+        82,
+        22
+      ],
+      "overview-mods-label": [
+        1020,
+        228,
+        107,
+        17
+      ],
+      "overview-mods": [
+        1020,
+        251,
+        107,
+        22
+      ],
+      "performance-card": [
+        256,
+        302,
+        888,
+        321
+      ],
+      "performance-title": [
+        277,
+        323,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        323,
+        80,
+        22
+      ],
+      "performance-updated": [
+        972,
+        325,
+        65,
+        18
+      ],
+      "overview-optimized-badge": [
+        1043,
+        323,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        351,
+        846,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        423,
+        180,
+        21
+      ],
+      "performance-cpu-detail": [
+        293,
+        450,
+        180,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        472,
+        180,
+        28
+      ],
+      "performance-memory": [
+        517,
+        423,
+        180,
+        21
+      ],
+      "performance-memory-detail": [
+        517,
+        450,
+        180,
+        16
+      ],
+      "performance-memory-spark": [
+        517,
+        472,
+        180,
+        28
+      ],
+      "performance-pc": [
+        740,
+        423,
+        189,
+        21
+      ],
+      "performance-uptime": [
+        973,
+        423,
+        134,
+        21
+      ],
+      "tick-health-bar": [
+        277,
+        527,
+        846,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        560,
+        62,
+        22
+      ],
+      "tick-health-detail": [
+        362,
+        562,
+        220,
+        18
+      ],
+      "probe-tps": [
+        1026,
+        546,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        660,
+        846,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        672,
+        711,
+        18
+      ],
+      "open-console": [
+        1036,
+        668,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        712,
+        846,
+        30
+      ],
+      "server-info": [
+        277,
+        742,
+        846,
+        117
+      ],
+      "server-directory": [
+        417,
+        754,
+        692,
+        18
+      ],
+      "store-directory": [
+        417,
+        779,
+        692,
+        18
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Setup guide App settings T @Theo v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Start server Stopped mossy-hollow.example Online Press Start server to sync the latest world from the group and host it here. Overview Console Players Mods Backups Sharing Settings Refresh data Players online Offline Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Not running Optimized Live samples from this PC. Server CPU Unavailable Server memory Unavailable Host PC memory Unavailable Uptime Unavailable Tick health Offline Start the server to measure TPS and tick time. Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "startDown": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        149
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "start-server": [
+        443,
+        81,
+        133,
+        35
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-action-hint": [
+        256,
+        125,
+        900,
+        17
+      ],
+      "server-tabs": [
+        256,
+        154,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        154,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        154,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        154,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        154,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        154,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        154,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        154,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        158,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        195,
+        948,
+        605
+      ],
+      "overview-facts": [
+        256,
+        215,
+        888,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        228,
+        123,
+        17
+      ],
+      "overview-players": [
+        273,
+        251,
+        123,
+        22
+      ],
+      "overview-version-label": [
+        429,
+        228,
+        205,
+        17
+      ],
+      "overview-version": [
+        429,
+        251,
+        205,
+        22
+      ],
+      "overview-backup-label": [
+        667,
+        228,
+        205,
+        17
+      ],
+      "overview-backup": [
+        667,
+        251,
+        205,
+        22
+      ],
+      "overview-port-label": [
+        905,
+        228,
+        82,
+        17
+      ],
+      "overview-port": [
+        905,
+        251,
+        82,
+        22
+      ],
+      "overview-mods-label": [
+        1020,
+        228,
+        107,
+        17
+      ],
+      "overview-mods": [
+        1020,
+        251,
+        107,
+        22
+      ],
+      "performance-card": [
+        256,
+        302,
+        888,
+        321
+      ],
+      "performance-title": [
+        277,
+        323,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        323,
+        80,
+        22
+      ],
+      "performance-updated": [
+        972,
+        325,
+        65,
+        18
+      ],
+      "overview-optimized-badge": [
+        1043,
+        323,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        351,
+        846,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        423,
+        180,
+        21
+      ],
+      "performance-cpu-detail": [
+        293,
+        450,
+        180,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        472,
+        180,
+        28
+      ],
+      "performance-memory": [
+        517,
+        423,
+        180,
+        21
+      ],
+      "performance-memory-detail": [
+        517,
+        450,
+        180,
+        16
+      ],
+      "performance-memory-spark": [
+        517,
+        472,
+        180,
+        28
+      ],
+      "performance-pc": [
+        740,
+        423,
+        189,
+        21
+      ],
+      "performance-uptime": [
+        973,
+        423,
+        134,
+        21
+      ],
+      "tick-health-bar": [
+        277,
+        527,
+        846,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        560,
+        62,
+        22
+      ],
+      "tick-health-detail": [
+        362,
+        562,
+        220,
+        18
+      ],
+      "probe-tps": [
+        1026,
+        546,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        660,
+        846,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        672,
+        711,
+        18
+      ],
+      "open-console": [
+        1036,
+        668,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        712,
+        846,
+        30
+      ],
+      "server-info": [
+        277,
+        742,
+        846,
+        117
+      ],
+      "server-directory": [
+        417,
+        754,
+        692,
+        18
+      ],
+      "store-directory": [
+        417,
+        779,
+        692,
+        18
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Setup guide App settings T @Theo v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Start server Stopped mossy-hollow.example Online Press Start server to sync the latest world from the group and host it here. Overview Console Players Mods Backups Sharing Settings Refresh data Players online Offline Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Not running Optimized Live samples from this PC. Server CPU Unavailable Server memory Unavailable Host PC memory Unavailable Uptime Unavailable Tick health Offline Start the server to measure TPS and tick time. Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "startClick": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        124
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        308,
+        86,
+        125,
+        26
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "start-server": [
+        439,
+        80,
+        141,
+        37
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-tabs": [
+        256,
+        129,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        129,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        129,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        129,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        129,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        129,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        129,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        129,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        133,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        170,
+        948,
+        630
+      ],
+      "overview-facts": [
+        256,
+        190,
+        900,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        203,
+        125,
+        17
+      ],
+      "overview-players": [
+        273,
+        226,
+        125,
+        22
+      ],
+      "overview-version-label": [
+        431,
+        203,
+        208,
+        17
+      ],
+      "overview-version": [
+        431,
+        226,
+        208,
+        22
+      ],
+      "overview-backup-label": [
+        672,
+        203,
+        208,
+        17
+      ],
+      "overview-backup": [
+        672,
+        226,
+        208,
+        22
+      ],
+      "overview-port-label": [
+        913,
+        203,
+        84,
+        17
+      ],
+      "overview-port": [
+        913,
+        226,
+        84,
+        22
+      ],
+      "overview-mods-label": [
+        1030,
+        203,
+        109,
+        17
+      ],
+      "overview-mods": [
+        1030,
+        226,
+        109,
+        22
+      ],
+      "performance-card": [
+        256,
+        277,
+        900,
+        321
+      ],
+      "performance-title": [
+        277,
+        298,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        298,
+        80,
+        22
+      ],
+      "performance-updated": [
+        984,
+        300,
+        65,
+        18
+      ],
+      "overview-optimized-badge": [
+        1055,
+        298,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        326,
+        858,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        398,
+        183,
+        21
+      ],
+      "performance-cpu-detail": [
+        293,
+        425,
+        183,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        447,
+        183,
+        28
+      ],
+      "performance-memory": [
+        520,
+        398,
+        183,
+        21
+      ],
+      "performance-memory-detail": [
+        520,
+        425,
+        183,
+        16
+      ],
+      "performance-memory-spark": [
+        520,
+        447,
+        183,
+        28
+      ],
+      "performance-pc": [
+        747,
+        398,
+        192,
+        21
+      ],
+      "performance-uptime": [
+        983,
+        398,
+        136,
+        21
+      ],
+      "tick-health-bar": [
+        277,
+        502,
+        858,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        535,
+        62,
+        22
+      ],
+      "tick-health-detail": [
+        362,
+        537,
+        220,
+        18
+      ],
+      "probe-tps": [
+        1038,
+        521,
+        82,
+        28
+      ],
+      "server-details": [
+        277,
+        635,
+        858,
+        30
+      ],
+      "server-info": [
+        277,
+        665,
+        858,
+        117
+      ],
+      "server-directory": [
+        417,
+        677,
+        704,
+        18
+      ],
+      "store-directory": [
+        417,
+        702,
+        704,
+        18
+      ],
+      "snapshot-id": [
+        417,
+        727,
+        704,
+        18
+      ],
+      "ownership-state": [
+        417,
+        752,
+        704,
+        18
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Setup guide App settings T @Theo v0.9.5-beta Syncing / acquiring / starting server… Java server · Fabric 1.21.1 Mossy Hollow Starting… Stopped mossy-hollow.example Online Overview Console Players Mods Backups Sharing Settings Refresh data Players online Offline Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Not running Optimized Live samples from this PC. Server CPU Unavailable Server memory Unavailable Host PC memory Unavailable Uptime Unavailable Tick health Offline Start the server to measure TPS and tick time. Check TPS Technical details"
+  },
+  "boot": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        168
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "lifecycle-stepper": [
+        256,
+        129,
+        900,
+        32
+      ],
+      "server-tabs": [
+        256,
+        173,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        173,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        173,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        173,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        173,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        173,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        173,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        173,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        177,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        214,
+        948,
+        586
+      ],
+      "overview-facts": [
+        256,
+        234,
+        888,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        247,
+        123,
+        17
+      ],
+      "overview-players": [
+        273,
+        270,
+        123,
+        20
+      ],
+      "overview-version-label": [
+        429,
+        247,
+        205,
+        17
+      ],
+      "overview-version": [
+        429,
+        270,
+        205,
+        22
+      ],
+      "overview-backup-label": [
+        667,
+        247,
+        205,
+        17
+      ],
+      "overview-backup": [
+        667,
+        270,
+        205,
+        22
+      ],
+      "overview-port-label": [
+        905,
+        247,
+        82,
+        17
+      ],
+      "overview-port": [
+        905,
+        270,
+        82,
+        22
+      ],
+      "overview-mods-label": [
+        1020,
+        247,
+        107,
+        17
+      ],
+      "overview-mods": [
+        1020,
+        270,
+        107,
+        22
+      ],
+      "performance-card": [
+        256,
+        321,
+        888,
+        321
+      ],
+      "performance-title": [
+        277,
+        342,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        342,
+        80,
+        22
+      ],
+      "performance-updated": [
+        987,
+        344,
+        50,
+        18
+      ],
+      "overview-optimized-badge": [
+        1043,
+        342,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        370,
+        846,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        442,
+        180,
+        21
+      ],
+      "performance-cpu-detail": [
+        293,
+        469,
+        180,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        491,
+        180,
+        28
+      ],
+      "performance-memory": [
+        517,
+        442,
+        180,
+        21
+      ],
+      "performance-memory-detail": [
+        517,
+        469,
+        180,
+        16
+      ],
+      "performance-memory-spark": [
+        517,
+        491,
+        180,
+        28
+      ],
+      "performance-pc": [
+        740,
+        442,
+        189,
+        21
+      ],
+      "performance-uptime": [
+        973,
+        442,
+        134,
+        21
+      ],
+      "tick-health-bar": [
+        277,
+        546,
+        846,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        579,
+        68,
+        22
+      ],
+      "tick-health-detail": [
+        368,
+        581,
+        228,
+        18
+      ],
+      "probe-tps": [
+        1026,
+        565,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        679,
+        846,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        691,
+        711,
+        18
+      ],
+      "open-console": [
+        1036,
+        687,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        731,
+        846,
+        30
+      ],
+      "server-info": [
+        277,
+        761,
+        846,
+        117
+      ],
+      "server-directory": [
+        417,
+        773,
+        692,
+        18
+      ],
+      "store-directory": [
+        417,
+        798,
+        692,
+        18
+      ]
+    },
+    "loaded": 0,
+    "step": "Loading world",
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Starting Setup guide App settings T @Theo v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Starting… Starting mossy-hollow.example Online Preflight → Launch JVM → Loading world → Ready Overview Console Players Mods Backups Sharing Settings Refresh data Players online Starting… Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Starting… Optimized Live samples from this PC. Server CPU Unavailable Server memory Unavailable Host PC memory Unavailable Uptime Unavailable Tick health Starting Measured once the server has finished starting. Check TPS ›_ Preparing level \"world\" Open console Technical details",
+    "glyph": {
+      "x": 468.390625,
+      "y": 91,
+      "width": 16,
+      "height": 16
+    }
+  },
+  "live": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        124
+      ],
+      "server-photo-trigger": [
+        256,
+        68,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        269,
+        55
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        85,
+        137,
+        28
+      ],
+      "server-toolbar": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "power-switch": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "stop-server": [
+        441,
+        81,
+        136,
+        36
+      ],
+      "server-status": [
+        255,
+        89,
+        1,
+        1
+      ],
+      "header-address-bubble": [
+        933,
+        72,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        80,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        82,
+        33,
+        14
+      ],
+      "server-tabs": [
+        256,
+        129,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        129,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        129,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        129,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        129,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        129,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        129,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        129,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        133,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        170,
+        948,
+        630
+      ],
+      "overview-facts": [
+        256,
+        190,
+        900,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        203,
+        125,
+        17
+      ],
+      "overview-players": [
+        273,
+        226,
+        125,
+        22
+      ],
+      "overview-version-label": [
+        431,
+        203,
+        208,
+        17
+      ],
+      "overview-version": [
+        431,
+        226,
+        208,
+        22
+      ],
+      "overview-backup-label": [
+        672,
+        203,
+        208,
+        17
+      ],
+      "overview-backup": [
+        672,
+        226,
+        208,
+        22
+      ],
+      "overview-port-label": [
+        913,
+        203,
+        84,
+        17
+      ],
+      "overview-port": [
+        913,
+        226,
+        84,
+        22
+      ],
+      "overview-mods-label": [
+        1030,
+        203,
+        109,
+        17
+      ],
+      "overview-mods": [
+        1030,
+        226,
+        109,
+        22
+      ],
+      "performance-card": [
+        256,
+        277,
+        900,
+        330
+      ],
+      "performance-title": [
+        277,
+        298,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        298,
+        80,
+        22
+      ],
+      "performance-updated": [
+        965,
+        300,
+        84,
+        18
+      ],
+      "overview-optimized-badge": [
+        1055,
+        298,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        326,
+        858,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        398,
+        183,
+        30
+      ],
+      "performance-cpu-detail": [
+        293,
+        434,
+        183,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        456,
+        183,
+        28
+      ],
+      "performance-memory": [
+        520,
+        398,
+        183,
+        30
+      ],
+      "performance-memory-detail": [
+        520,
+        434,
+        183,
+        16
+      ],
+      "performance-memory-spark": [
+        520,
+        456,
+        183,
+        28
+      ],
+      "performance-pc": [
+        747,
+        398,
+        192,
+        30
+      ],
+      "performance-uptime": [
+        983,
+        398,
+        136,
+        30
+      ],
+      "tick-health-bar": [
+        277,
+        511,
+        858,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        544,
+        67,
+        22
+      ],
+      "tick-health-detail": [
+        367,
+        546,
+        59,
+        18
+      ],
+      "probe-tps": [
+        1038,
+        530,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        644,
+        858,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        656,
+        723,
+        18
+      ],
+      "open-console": [
+        1048,
+        652,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        696,
+        858,
+        30
+      ],
+      "server-info": [
+        277,
+        726,
+        858,
+        117
+      ],
+      "server-directory": [
+        417,
+        738,
+        704,
+        18
+      ],
+      "store-directory": [
+        417,
+        763,
+        704,
+        18
+      ],
+      "snapshot-id": [
+        417,
+        788,
+        704,
+        18
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Running Setup guide App settings T @Theo v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Stop server Hosting mossy-hollow.example Online Overview Console Players Mods Backups Sharing Settings Refresh data Players online 2 / 20 Version Fabric · 1.21.1 Last backup 2h ago · 271 MB Port 25570 Server mods 2 Performance On this PC Updated 0s ago Optimized Live samples from this PC. Server CPU 12.4% Whole PC: 23.7% Server memory 3 GiB of 6 GiB allowed Host PC memory 9.4 / 16 GiB Uptime 2m 0s Tick health Healthy 22.4 ms/tick Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  },
+  "after": {
+    "boxes": {
+      "app-channel": [
+        137,
+        15,
+        43,
+        16
+      ],
+      "command-open": [
+        8,
+        50,
+        215,
+        32
+      ],
+      "home-tab": [
+        8,
+        94,
+        215,
+        32
+      ],
+      "friends-tab": [
+        8,
+        127,
+        215,
+        32
+      ],
+      "nav-requests-count": [
+        194,
+        133,
+        20,
+        20
+      ],
+      "rail-heading": [
+        16,
+        184,
+        38,
+        14
+      ],
+      "rail-add-server": [
+        197,
+        179,
+        24,
+        24
+      ],
+      "rail-servers": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "rail-server": [
+        8,
+        209,
+        215,
+        32
+      ],
+      "nav-setup": [
+        8,
+        650,
+        215,
+        32
+      ],
+      "settings-tab": [
+        8,
+        684,
+        215,
+        32
+      ],
+      "profile-open": [
+        8,
+        724,
+        131,
+        36
+      ],
+      "profile-avatar": [
+        15,
+        728,
+        28,
+        28
+      ],
+      "profile-name": [
+        58,
+        734,
+        54,
+        16
+      ],
+      "device-led": [
+        121,
+        739,
+        7,
+        7
+      ],
+      "notifications-open": [
+        145,
+        724,
+        36,
+        36
+      ],
+      "quit-app": [
+        187,
+        724,
+        36,
+        36
+      ],
+      "app-version": [
+        12,
+        772,
+        179,
+        17
+      ],
+      "sidebar-collapse": [
+        197,
+        768,
+        24,
+        24
+      ],
+      "workspace": [
+        232,
+        0,
+        948,
+        800
+      ],
+      "activity-message": [
+        256,
+        15,
+        780,
+        17
+      ],
+      "window-minimize": [
+        1048,
+        7,
+        40,
+        32
+      ],
+      "window-maximize": [
+        1090,
+        7,
+        40,
+        32
+      ],
+      "window-close": [
+        1132,
+        7,
+        40,
+        32
+      ],
+      "server-workspace-header": [
+        232,
+        46,
+        948,
+        217
+      ],
+      "server-photo-trigger": [
+        256,
+        63,
+        44,
+        44
+      ],
+      "server-title": [
+        308,
+        62,
+        133,
+        45
+      ],
+      "server-heading": [
+        308,
+        62,
+        132,
+        17
+      ],
+      "server-name": [
+        302,
+        80,
+        137,
+        28
+      ],
+      "server-status": [
+        255,
+        84,
+        1,
+        1
+      ],
+      "hosted-elsewhere": [
+        256,
+        119,
+        900,
+        66
+      ],
+      "hosted-elsewhere-title": [
+        303,
+        132,
+        711,
+        18
+      ],
+      "hosted-elsewhere-since": [
+        303,
+        154,
+        121,
+        17
+      ],
+      "hosted-elsewhere-address": [
+        486,
+        153,
+        137,
+        19
+      ],
+      "hosted-elsewhere-updated": [
+        1026,
+        144,
+        113,
+        17
+      ],
+      "header-address-bubble": [
+        933,
+        67,
+        223,
+        36
+      ],
+      "header-address-value": [
+        956,
+        75,
+        132,
+        19
+      ],
+      "header-address-status": [
+        1094,
+        77,
+        33,
+        14
+      ],
+      "server-action-hint": [
+        256,
+        193,
+        900,
+        17
+      ],
+      "server-tabs": [
+        256,
+        222,
+        499,
+        40
+      ],
+      "operate-tab": [
+        256,
+        222,
+        79,
+        40
+      ],
+      "console-tab": [
+        337,
+        222,
+        71,
+        40
+      ],
+      "players-tab": [
+        410,
+        222,
+        66,
+        40
+      ],
+      "mods-tab": [
+        478,
+        222,
+        57,
+        40
+      ],
+      "backups-tab": [
+        537,
+        222,
+        73,
+        40
+      ],
+      "sharing-tab": [
+        612,
+        222,
+        69,
+        40
+      ],
+      "world-settings-tab": [
+        683,
+        222,
+        72,
+        40
+      ],
+      "dashboard-refresh": [
+        1066,
+        226,
+        90,
+        28
+      ],
+      "operate-panel": [
+        232,
+        263,
+        948,
+        537
+      ],
+      "overview-facts": [
+        256,
+        283,
+        888,
+        71
+      ],
+      "overview-players-label": [
+        273,
+        296,
+        123,
+        17
+      ],
+      "overview-players": [
+        273,
+        319,
+        123,
+        22
+      ],
+      "overview-version-label": [
+        429,
+        296,
+        205,
+        17
+      ],
+      "overview-version": [
+        429,
+        319,
+        205,
+        22
+      ],
+      "overview-backup-label": [
+        667,
+        296,
+        205,
+        17
+      ],
+      "overview-backup": [
+        667,
+        319,
+        205,
+        22
+      ],
+      "overview-port-label": [
+        905,
+        296,
+        82,
+        17
+      ],
+      "overview-port": [
+        905,
+        319,
+        82,
+        22
+      ],
+      "overview-mods-label": [
+        1020,
+        296,
+        107,
+        17
+      ],
+      "overview-mods": [
+        1020,
+        319,
+        107,
+        22
+      ],
+      "performance-card": [
+        256,
+        370,
+        888,
+        330
+      ],
+      "performance-title": [
+        277,
+        391,
+        86,
+        22
+      ],
+      "performance-host": [
+        371,
+        391,
+        79,
+        22
+      ],
+      "performance-updated": [
+        953,
+        393,
+        84,
+        18
+      ],
+      "overview-optimized-badge": [
+        1043,
+        391,
+        80,
+        22
+      ],
+      "performance-help": [
+        277,
+        419,
+        846,
+        18
+      ],
+      "performance-cpu": [
+        293,
+        491,
+        180,
+        30
+      ],
+      "performance-cpu-detail": [
+        293,
+        527,
+        180,
+        16
+      ],
+      "performance-cpu-spark": [
+        293,
+        549,
+        180,
+        28
+      ],
+      "performance-memory": [
+        517,
+        491,
+        180,
+        30
+      ],
+      "performance-memory-detail": [
+        517,
+        527,
+        180,
+        16
+      ],
+      "performance-memory-spark": [
+        517,
+        549,
+        180,
+        28
+      ],
+      "performance-pc": [
+        740,
+        491,
+        189,
+        30
+      ],
+      "performance-uptime": [
+        973,
+        491,
+        134,
+        30
+      ],
+      "tick-health-bar": [
+        277,
+        604,
+        846,
+        67
+      ],
+      "tick-health-badge": [
+        292,
+        637,
+        67,
+        22
+      ],
+      "tick-health-detail": [
+        367,
+        639,
+        108,
+        18
+      ],
+      "probe-tps": [
+        1026,
+        623,
+        82,
+        28
+      ],
+      "console-peek": [
+        277,
+        737,
+        846,
+        42
+      ],
+      "console-peek-line": [
+        315,
+        749,
+        711,
+        18
+      ],
+      "open-console": [
+        1036,
+        745,
+        79,
+        26
+      ],
+      "server-details": [
+        277,
+        789,
+        846,
+        30
+      ]
+    },
+    "loaded": 0,
+    "copy": "Skip to page content Seed Hosting BETA Search or jump… Ctrl K NAVIGATE Home Friends 1 Worlds Mossy Hollow Setup guide App settings M @Maya v0.9.5-beta Ready Java server · Fabric 1.21.1 Mossy Hollow Hosted by Theo Theo is hosting this server Since 12:59 PM (2 min) Address mossy-hollow.example Live · updated 1s ago mossy-hollow.example Online Theo is hosting right now; you can host after they stop. Overview Console Players Mods Backups Sharing Settings Refresh data Players online 2 / 20 Version Fabric · 1.21.1 Last backup 2m ago · 271 MB Port 25570 Server mods 2 Performance On Theo’s PC Updated 1s ago Optimized Live stats from Theo’s PC. Server CPU 12.4% Whole PC: 23.7% Server memory 3 GiB of 6 GiB allowed Host PC memory 9.4 / 16 GiB Uptime 2m 1s Tick health Healthy 20.0 TPS · 14.6 ms/tick Check TPS ›_ [19:42:23] [Server thread/INFO]: <Theo> Yeah, I’ve got it. Open console Technical details"
+  }
+}

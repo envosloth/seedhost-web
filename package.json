@@ -1,0 +1,14 @@
+{
+  "name": "seedhost-web",
+  "private": true,
+  "description": "The SeedHost website, https://seedhost.org",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "python build.py",
+    "check": "node check.cjs",
+    "serve": "node serve.cjs 8765"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

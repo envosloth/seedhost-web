@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download SeedHost — Windows and Linux</title>
+<meta name="description" content="Download SeedHost for Windows x64 or Linux x64. Free, open-source Minecraft server manager for taking turns hosting one world with friends. macOS coming soon.">
+<meta name="theme-color" content="#0b1111"><meta property="og:title" content="Download SeedHost"><meta property="og:description" content="Free for Windows and Linux x64. Take turns hosting the same Minecraft world on your own PCs."><meta property="og:type" content="website">
+<link rel="icon" href="@@seed.png@@">
+<style>@@site.css@@
+/* ---- Download page ---- */
+.dl{position:relative;isolation:isolate;overflow:hidden;min-height:min(max(640px,100svh),900px);display:flex;flex-direction:column;border-bottom:1px solid var(--rule)}
+.dl header{min-height:84px}
+/* The wide cut keeps the app in the right half, so the box stays exactly 16:9 and is never cropped sideways. */
+.bgfilm{position:absolute;right:0;top:50%;width:min(100%,1720px);aspect-ratio:16/9;transform:translateY(-50%);z-index:-1;pointer-events:none}
+.bgfilm video{width:100%;height:100%;object-fit:contain;display:block;background:var(--bg)}
+.bgfilm:after{content:'';position:absolute;inset:-1px;background:linear-gradient(90deg,var(--bg) 0%,#0b100fc0 26%,transparent 43%),linear-gradient(0deg,var(--bg) 0%,transparent 12%),linear-gradient(180deg,var(--bg) 0%,transparent 12%)}
+.dlgrid{flex:1;display:flex;align-items:center;padding:28px 0 92px}
+.pitch{width:min(470px,100%)}
+.pitch h1{font-size:clamp(44px,4.6vw,68px);margin:12px 0 14px;line-height:1.04;letter-spacing:-.045em}
+.pitch>p{color:#d3deda;font-size:17px;line-height:1.55;max-width:25em;text-wrap:pretty}
+.platforms{display:grid;gap:10px;margin-top:30px}
+.osc{position:relative;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:14px 14px 14px 16px;border:1px solid #2c3a35;border-radius:14px;background:#0d1614d9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.osc>svg{width:44px;height:44px;padding:11px;border-radius:11px;background:#16221f;color:#cfe0da}
+.osc h2{font-size:17px;letter-spacing:-.02em;margin:0;line-height:1.25}
+.osc .meta{display:block;color:var(--dim);font:12.5px/1.5 var(--mono);margin-top:2px}
+.osc .btn{min-height:44px;padding:0 16px;font-size:14px;border-radius:9px}
+.osc .btn svg{width:17px}
+.osc.mine{border-color:#4de09466;background:#0f1d18e6;box-shadow:0 0 0 1px #4de09424,0 18px 50px #0007}
+.osc.mine>svg{background:#173126;color:var(--mint)}
+.osc .you{display:none;position:absolute;top:-9px;left:66px;padding:1px 8px;border-radius:20px;background:var(--mint);color:#052015;font:700 10.5px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.osc.mine .you{display:block}
+.osc:not(.mine) .btn{color:#f2f8f5;background:#ffffff12;border:1px solid #ffffff21}
+.osc:not(.mine) .btn:hover{background:#ffffff22;color:#fff}
+.osc.soon h2{color:#c9d4d0}
+.osc.soon .follow{color:var(--mint);font-size:14px;font-weight:700;min-height:44px;padding:0 6px;gap:6px}
+.osc.soon .follow svg{width:15px}
+.fine{margin-top:20px;gap:20px;font-size:13.5px;color:var(--dim);flex-wrap:wrap}
+.fine a{min-height:32px}.fine a:hover{color:var(--mint)}
+.filmui{position:absolute;right:max(5vw,24px);bottom:30px;display:flex;align-items:center;gap:10px;z-index:2}
+#film-toggle{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0b1413cc;border:1px solid #ffffff24;color:#e8f1ed}
+#film-toggle:hover{border-color:var(--mint);color:var(--mint)}
+#film-toggle svg{width:16px;height:16px}
+#film-toggle .i-play,#film-toggle[aria-pressed=true] .i-pause{display:none}
+#film-toggle[aria-pressed=true] .i-play{display:block}
+.install{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,48px)}
+.install>div:first-child{grid-column:1/-1}
+.install h2{margin:0}
+.install h3{font-size:18px;letter-spacing:-.02em;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.install h3 svg{width:22px;height:22px;color:var(--mint)}
+.install ol,.install ul{margin:0;padding-left:20px;color:var(--dim);font-size:15px;line-height:1.6}
+.install ol{list-style:decimal}.install ul{list-style:disc}
+.install li{position:static;counter-increment:none;padding:0 0 0 3px;margin-bottom:8px}.install li:before{content:none}
+.install li::marker{color:#6f807a}
+.install code{font:13.5px var(--mono);color:#e6efeb;background:#ffffff0d;padding:1px 6px;border-radius:5px}
+.install .note{margin-top:12px;font-size:13.5px;color:#93a59f;border-left:2px solid #f2b84b80;padding-left:11px}
+@media(max-width:1219px){
+ .dl{min-height:0}.dlgrid{display:contents}.pitch{display:contents}
+ .dl>header{order:0}.pitch>.label{order:1}.pitch>h1{order:2}.pitch>p{order:3}.bgfilm{order:4}.platforms{order:5}.fine{order:6}
+ .pitch>.label,.pitch>h1,.pitch>p,.platforms,.fine{width:90%;margin-left:5%;margin-right:auto}
+ .pitch>p{max-width:min(90%,32em)}
+ .pitch>.label{margin-top:22px;margin-bottom:0}.pitch>h1{margin-top:12px}
+ .bgfilm{position:relative;inset:auto;top:auto;right:auto;transform:none;width:min(100%,calc(46svh*16/9));aspect-ratio:16/9;margin:6px auto 0;z-index:0}
+ .bgfilm:after{background:linear-gradient(180deg,var(--bg) 0%,transparent 4%,transparent 96%,var(--bg) 100%),linear-gradient(90deg,var(--bg) 0%,transparent 3%,transparent 97%,var(--bg) 100%)}
+ .filmui{order:4;position:relative;right:auto;bottom:auto;margin:6px auto 0;width:90%;justify-content:flex-end;z-index:1}
+ .platforms{margin-top:22px}.fine{margin-bottom:52px}
+ .install{grid-template-columns:1fr}
+}
+@media(min-width:700px) and (max-width:1219px){.platforms{grid-template-columns:repeat(3,1fr)}.osc{grid-template-columns:40px 1fr;align-content:start}.osc>svg{width:40px;height:40px;padding:10px}.osc .btn,.osc.soon .follow{grid-column:1/-1;width:100%}.osc.soon .follow{justify-content:center;min-height:44px;border:1px solid #4de09433;border-radius:9px}.osc .you{left:16px}.install{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){
+ .osc{grid-template-columns:38px 1fr;gap:12px;padding:14px}
+ .osc>svg{width:38px;height:38px;padding:9px}
+ .osc .btn,.osc.soon .follow{grid-column:1/-1;width:100%}
+ .osc.soon .follow{justify-content:flex-start;padding:0}
+ .osc .you{left:62px}
+}
+</style></head><body id="top">
+@@icons.svg@@
+<svg class="lib" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="os-win" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></symbol>
+<symbol id="os-linux" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 10 3 2.5L7 15m5 0h5"/></symbol>
+<symbol id="os-mac" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.8"/><path d="M2 19h20"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></symbol>
+</defs></svg>
+<section class="dl" aria-labelledby="dl-title">
+<div class="bgfilm"><video muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" data-wide="@@loop.mp4@@" data-narrow="@@loop-m.mp4@@" data-wide-poster="@@loop.webp@@" data-narrow-poster="@@loop-m.webp@@"></video></div>
+<header class="wrap"><a class="brand" href="index.html"><img src="@@seed.png@@" alt="">SeedHost</a>
+<nav id="nav" aria-label="Main"><a href="index.html#setup">How it works</a><a href="index.html#features">Features</a><a href="index.html#faq">FAQ</a></nav>
+<div class="row actions"><a href="https://github.com/envosloth/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>GitHub</span></a><button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+<div class="wrap dlgrid"><div class="pitch">
+<div class="label">v0.9.5-beta · Free and open source</div>
+<h1 id="dl-title">Download SeedHost</h1>
+<p>Pick your system. Everyone who hosts the world needs the same version.</p>
+<div class="platforms">
+<article class="osc" id="win"><svg><use href="#os-win"/></svg><div><h2>Windows</h2><span class="meta">x64 · ZIP · 154 MB</span></div><a class="btn" href="https://github.com/envosloth/seedhost/releases/download/v0.9.5-beta/SeedHost-0.9.5-beta-win32-x64.zip"><svg><use href="#down"/></svg>Download</a><span class="you">Your system</span></article>
+<article class="osc" id="linux"><svg><use href="#os-linux"/></svg><div><h2>Linux</h2><span class="meta">x64 · tar.gz · 121 MB</span></div><a class="btn" href="https://github.com/envosloth/seedhost/releases/download/v0.9.5-beta/SeedHost-0.9.5-beta-linux-x64.tar.gz"><svg><use href="#down"/></svg>Download</a><span class="you">Your system</span></article>
+<article class="osc soon" id="mac"><svg><use href="#os-mac"/></svg><div><h2>macOS</h2><span class="meta">Coming soon</span></div><a class="follow" href="https://github.com/envosloth/seedhost/releases">Follow on GitHub<svg><use href="#out"/></svg></a><span class="you">Your system</span></article>
+</div>
+<div class="fine row"><a href="https://github.com/envosloth/seedhost/releases/download/v0.9.5-beta/SHA256SUMS.txt">SHA-256 checksums</a><a href="https://github.com/envosloth/seedhost/releases/tag/v0.9.5-beta">Release notes</a><a href="https://github.com/envosloth/seedhost/releases">All releases</a></div>
+</div></div>
+<div class="filmui"><button id="film-toggle" aria-pressed="false" aria-label="Pause background video"><svg class="i-pause"><use href="#i-pause"/></svg><svg class="i-play"><use href="#i-play"/></svg></button></div>
+<p id="transcript" class="transcript">Background video, shown in the SeedHost desktop app with sample profiles and shortened wait times. Step 1, on Maya’s PC: Maya stops the server she’s been hosting, Mossy Hollow. Step 2: SeedHost saves the world and sends it to the group. Step 3, on Theo’s PC: Theo presses Start; his PC gets the latest world and starts it. Step 4: Theo is hosting and friends join his PC. Maya’s app shows Theo as the host, and the address stays the same, so everyone just rejoins.</p>
+</section>
+<section class="wrap zone install" id="install">
+<div><div class="label">After you download</div><h2>Up and running in a minute.</h2></div>
+<div><h3><svg><use href="#os-win"/></svg>Windows</h3><ol><li>Extract the ZIP to a folder you keep.</li><li>Run <code>SeedHost.exe</code>.</li></ol><p class="note">The beta isn’t code-signed yet. If Windows shows a SmartScreen warning, choose More info, then Run anyway.</p></div>
+<div><h3><svg><use href="#os-linux"/></svg>Linux</h3><ol><li>Extract the tar.gz.</li><li>Run <code>./seedhost-launch.sh</code>, or <code>./install-launcher.sh</code> to add it to your app menu.</li></ol><p class="note">Needs a desktop keyring such as GNOME Keyring. SeedHost won’t store keys in plain text.</p></div>
+<div><h3><svg><use href="#friends"/></svg>Hosting with friends</h3><ul><li>Install the same version on every PC that hosts.</li><li>Keep your own backups of worlds you care about.</li><li>For handoffs, keep the device that stores the group world online.</li><li>Update later from Settings → App → Updates.</li></ul></div>
+</section>
+<footer class="wrap bottom"><a class="brand" href="index.html"><img src="@@seed.png@@" alt="">SeedHost</a><div class="row"><a href="index.html">Home</a><a href="https://github.com/envosloth/seedhost">GitHub</a><a href="https://github.com/envosloth/seedhost/issues">Get help</a></div><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></footer>
+<script>
+const $=s=>document.querySelector(s);
+const menu=value=>{$('#nav').classList.toggle('open',value);$('.menu').setAttribute('aria-expanded',String(value))};
+$('.menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('.menu').focus()}});
+// Recommend the visitor's own system and list it first.
+const ua=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
+const os=/win/i.test(ua)?'win':/mac|iphone|ipad/i.test(ua)?'mac':/linux|x11|cros/i.test(ua)&&!/android/i.test(navigator.userAgent)?'linux':null;
+if(os){const card=$('#'+os);card.classList.add('mine');card.parentNode.prepend(card)}
+// Background film: muted loop with its captions built in, paused off-screen, never autoplays under reduced motion.
+const film=$('.bgfilm video'),toggle=$('#film-toggle'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+let wanted=!calm.matches,visible=true;
+const narrow=matchMedia('(max-width:1219px)');
+function pick(){const cut=narrow.matches?'narrow':'wide';if(film.dataset.cut===cut)return;const at=film.currentTime||0;film.dataset.cut=cut;film.poster=film.dataset[cut+'Poster'];film.src=film.dataset[cut];if(at)film.addEventListener('loadedmetadata',()=>{film.currentTime=at},{once:true});run()}
+const state=()=>{const off=film.paused;toggle.setAttribute('aria-pressed',String(off));toggle.setAttribute('aria-label',off?'Play background video':'Pause background video')};
+const run=()=>{if(wanted&&visible&&!document.hidden)film.play().catch(()=>{wanted=false;state()});else film.pause()};
+film.addEventListener('play',state);film.addEventListener('pause',state);
+toggle.onclick=()=>{wanted=film.paused;run();state()};
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()},{threshold:.15}).observe($('.dl'));
+document.addEventListener('visibilitychange',run);
+calm.addEventListener('change',()=>{if(calm.matches){wanted=false;film.pause()}});
+film.autoplay=wanted;pick();state();run();narrow.addEventListener('change',pick);
+</script><!-- Manrope license: @@LICENSE@@ --></body></html>

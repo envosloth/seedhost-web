@@ -1,0 +1,88 @@
+const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
+// SITE=<base url> runs the same checks against the hosted build (local serve.cjs or https://seedhost.org).
+// PW_CHANNEL=chrome runs Google Chrome instead of Playwright's Chromium (needed on Linux, which can't play the H.264 videos).
+const SITE=process.env.SITE,home=SITE?SITE+'/':pathToFileURL(__dirname+'/index.html').href,get=SITE?SITE+'/download':pathToFileURL(__dirname+'/download.html').href,DL=SITE?'/download':'download.html',REL='https://github.com/envosloth/seedhost/releases/download/v0.9.5-beta/';
+const MINE={win32:'win',linux:'linux',darwin:'mac'}[process.platform];
+const opened=p=>p.evaluate(()=>Array.from(document.querySelectorAll('.tab')).findIndex(t=>t.getAttribute('aria-expanded')==='true'));
+(async()=>{const b=await chromium.launch(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{});const err=[];const page=async o=>{const p=await b.newPage(o);p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400)err.push(r.status()+' '+r.url())});p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText))err.push('failed '+r.url())});p.setDefaultTimeout(4000);return p};try{
+// ---------- Download page ----------
+assert.ok(SITE||fs.existsSync(__dirname+'/download.html'),'download.html missing');
+{const p=await page({viewport:{width:1440,height:900}});await p.goto(get);
+ for(const f of ['SeedHost-0.9.5-beta-win32-x64.zip','SeedHost-0.9.5-beta-linux-x64.tar.gz','SHA256SUMS.txt'])assert.equal(await p.locator(`a[href="${REL+f}"]`).count()>=1,true,'missing '+f);
+ const mac=p.locator('#mac');assert.match(await mac.innerText(),/coming soon/i);assert.equal(await mac.locator(`a[href^="${REL}"]`).count(),0,'macOS must not offer a download');assert.equal(await mac.locator('a[href^="https://github.com/envosloth/seedhost"]').count(),1,'macOS needs a GitHub follow link');
+ if(MINE)assert.equal(await p.locator(`#${MINE}.mine`).count(),1,`this computer's system (${MINE}) should be recommended`);
+ // Background film: muted, looping, inline, no controls, starts on its own.
+ const v=p.locator('.bgfilm video');assert.equal(await v.count(),1);
+ assert.ok(await v.evaluate(v=>v.muted&&v.loop&&v.autoplay&&v.playsInline&&!v.controls&&v.getAttribute('aria-hidden')==='true'),'background video attributes');
+ await p.waitForFunction(()=>{const v=document.querySelector('.bgfilm video');return v.currentTime>0.2&&!v.paused});
+ assert.equal(await p.locator('#demo, #walk, [data-demo]').count(),0);
+ // Captions live inside the video now; no overlay bubble.
+ assert.equal(await p.locator('#beat').count(),0,'caption bubble should be gone');
+ await p.waitForFunction(()=>document.querySelector('.bgfilm video').readyState>=1);
+ assert.match(await v.evaluate(v=>v.currentSrc),/video\/mp4|\.mp4$/);assert.equal(await v.evaluate(v=>v.dataset.cut),'wide');
+ // Pause control.
+ const pause=p.locator('#film-toggle');await pause.click();assert.equal(await pause.getAttribute('aria-pressed'),'true');assert.ok(await v.evaluate(v=>v.paused));await pause.click();await p.waitForFunction(()=>!document.querySelector('.bgfilm video').paused);
+ assert.ok(await p.locator('#transcript').count(),'film needs a text alternative');
+ await p.close();console.log('Download page OK')}
+{const p=await page({viewport:{width:1280,height:900},reducedMotion:'reduce'});await p.goto(get);await p.waitForTimeout(700);
+ assert.ok(await p.locator('.bgfilm video').evaluate(v=>v.paused&&v.currentTime===0),'reduced motion must not autoplay');assert.equal(await p.locator('#film-toggle').getAttribute('aria-pressed'),'true');await p.close()}
+for(const width of [1440,1024,780,560,390,320]){const p=await page({viewport:{width,height:900}});await p.goto(get);await p.evaluate(()=>document.fonts.ready);
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,'download overflow '+width);
+ assert.ok(await p.locator('h1').isVisible());for(const id of ['#win','#linux','#mac'])assert.ok(await p.locator(id).isVisible(),id+' hidden at '+width);
+ assert.ok(await p.locator('.bgfilm').isVisible(),'film hidden at '+width);
+ // Never cropped: the box matches the video's own shape and stays inside the page horizontally.
+ await p.waitForFunction(()=>document.querySelector('.bgfilm video').readyState>=1);
+ const fit=await p.evaluate(()=>{const v=document.querySelector('.bgfilm video'),r=v.getBoundingClientRect();return {ratio:r.width/r.height,own:v.videoWidth/v.videoHeight,left:r.left,right:r.right,cut:v.dataset.cut}});
+ assert.ok(Math.abs(fit.ratio-fit.own)<.01,`video box ${fit.ratio} vs ${fit.own} at ${width}`);assert.ok(fit.left>=-1&&fit.right<=width+1,'video spills sideways at '+width);
+ assert.equal(fit.cut,width>=1220?'wide':'narrow');
+ assert.ok(await p.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)));
+ await p.close()}
+console.log('Download widths OK');
+// ---------- Home page ----------
+{const p=await page({reducedMotion:'reduce'});await p.goto(home);
+ assert.equal(await p.locator('#demo, #walk, #downloads, [data-demo]').count(),0,'video and download dialog moved to download.html');
+ assert.equal(await p.locator('video').count(),0);
+ assert.ok(await p.locator(`a[href="${DL}"]`).count()>=3,'header, hero and footer should link to the download page');
+ for(const width of [1440,1024,780,560,390,320]){
+  await p.setViewportSize({width,height:900});await p.evaluate(()=>document.fonts.ready);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,'overflow '+width);
+  assert.ok(await p.locator('h1').isVisible(),'hero missing');
+  const item=p.locator('.tab').first();await item.click();assert.equal(await item.getAttribute('aria-expanded'),'false','open feature must collapse');await item.click();assert.equal(await item.getAttribute('aria-expanded'),'true');
+  await p.locator('#faq summary').first().click();assert.ok(await p.locator('#faq details[open]').count());await p.locator('#faq summary').first().click();
+  assert.ok(await p.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)&&Array.from(document.querySelectorAll('a[href^="#"]')).every(a=>document.getElementById(a.hash.slice(1)))));
+  console.log(width,'OK');await p.reload()}
+ await p.locator('#get').click();await p.waitForURL(/\/download(\.html)?$/);await p.close()}
+{// Inside SeedHost cycles on its own, crossfades, pauses while inspected, and stops once the visitor takes over.
+ const m=await page({viewport:{width:1280,height:900}});await m.goto(home);
+ await m.locator('.tabs').evaluate(l=>l.style.setProperty('--cycle','1200ms'));await m.locator('#features').scrollIntoViewIfNeeded();
+ const first=await m.locator('#capture').getAttribute('src');assert.equal(await opened(m),0);
+ await m.waitForFunction(()=>document.querySelectorAll('.tab')[1].getAttribute('aria-expanded')==='true');
+ await m.waitForFunction(s=>document.querySelector('#capture').getAttribute('src')!==s&&document.querySelector('#capture').alt.startsWith('Lithium'),first,{timeout:1500});
+ assert.ok(await m.locator('.shot .ghost').count(),'crossfade layer missing');
+ await m.waitForFunction(()=>document.querySelectorAll('.tab')[2].getAttribute('aria-expanded')==='true');
+ await m.waitForFunction(()=>document.querySelectorAll('.tab')[0].getAttribute('aria-expanded')==='true');
+ assert.equal(await m.locator('.tabs [id][inert]').count(),2,'closed panels must leave the accessibility tree');
+ const box=await m.locator('.shot').boundingBox();await m.mouse.move(box.x+box.width/2,box.y+box.height/2);await m.mouse.move(box.x+box.width/2+5,box.y+box.height/2);
+ const held=await opened(m);await m.waitForTimeout(2600);assert.equal(await opened(m),held,'must pause while the screenshot is inspected');
+ await m.mouse.move(5,5);await m.waitForFunction(h=>Array.from(document.querySelectorAll('.tab')).findIndex(t=>t.getAttribute('aria-expanded')==='true')!==h,held);
+ await m.locator('.tab').nth(2).click();assert.equal(await opened(m),2);await m.waitForTimeout(2600);assert.equal(await opened(m),2,'a visitor click stops the cycle');
+ await m.waitForFunction(()=>document.querySelector('#capture').alt.startsWith('World backups'));
+ await m.close();console.log('Feature cycle OK')}
+{// On phones the screenshot sits under the list; cycling must not push it around.
+ const m=await page({viewport:{width:390,height:844}});await m.goto(home);await m.evaluate(()=>document.fonts.ready);
+ await m.locator('.tabs').evaluate(l=>l.style.setProperty('--cycle','900ms'));await m.locator('#features').scrollIntoViewIfNeeded();
+ const tops=new Set(),seen=new Set();const t0=Date.now();while(Date.now()-t0<4200){tops.add(Math.round(await m.locator('figure').evaluate(f=>f.getBoundingClientRect().top+scrollY)));seen.add(await opened(m));await m.waitForTimeout(60)}
+ assert.equal(seen.size,3,'mobile cycle should reach every feature');assert.equal(tops.size,1,'screenshot moved while cycling: '+[...tops]);
+ await m.close();console.log('Mobile cycle steady')}
+if(SITE){// Hosting rules: clean URL, redirects, 404 page, cacheable assets, nothing embedded.
+ const head=async(u,o)=>fetch(SITE+u,{redirect:'manual',...o});
+ for(const [u,to] of [['/download.html','/download'],['/index.html','/']]){const r=await head(u);assert.equal(r.status,301,u);assert.ok(new URL(r.headers.get('location'),SITE).pathname===to,u+' -> '+r.headers.get('location'))}
+ const miss=await head('/no-such-page');assert.equal(miss.status,404);assert.match(await miss.text(),/Page not found/);
+ for(const u of ['/robots.txt','/sitemap.xml','/favicon.ico'])assert.equal((await head(u)).status,200,u);
+ for(const u of ['/','/download']){const r=await head(u),html=await r.text();assert.equal(r.status,200,u);assert.ok(!/data:/.test(html),'embedded asset in '+u);assert.ok(html.length<40000,u+' is '+html.length+' bytes');
+  assert.match(html,new RegExp(`<link rel="canonical" href="https://seedhost.org${u==='/'?'/':'/download'}">`));assert.match(r.headers.get('cache-control')||'',/no-cache/,u+' cache');
+  const assets=[...new Set(html.match(/\/assets\/[a-z0-9.-]+/g))];assert.ok(assets.length>=4,u);
+  for(const a of assets){const r=await head(a,{method:'HEAD'});assert.equal(r.status,200,a);assert.match(r.headers.get('cache-control')||'',/max-age=31536000/,a+' cache')}}
+ const v=await head((await (await head('/download')).text()).match(/data-wide="([^"]+)"/)[1],{headers:{Range:'bytes=0-99'}});assert.equal(v.status,206,'video needs byte ranges');assert.equal(v.headers.get('content-type'),'video/mp4');
+ console.log('Hosting rules OK')}
+assert.deepEqual(err,[])}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,135 @@
+name: Site
+
+# Pull requests: build the site and run the page checks.
+# main: the same, then publish to https://seedhost.org once the owner approves the deploy
+# (the "production" environment holds the upload key and only main can use it).
+# Run workflow by hand: "publish" republishes main, "rollback" puts the previous live version back.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "publish = build and publish main again; rollback = put the previous live version back"
+        type: choice
+        options: [publish, rollback]
+        default: publish
+
+permissions:
+  contents: read
+
+env:
+  # Google Chrome plays the H.264 videos; Playwright's own Chromium can't on Linux.
+  PW_CHANNEL: chrome
+
+jobs:
+  check:
+    name: Build and check
+    if: github.event_name != 'workflow_dispatch' || inputs.action == 'publish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - name: Build
+        run: python build.py
+      - name: Check the standalone pages
+        run: node check.cjs
+      - name: Check the hosted build with the host's rules
+        run: |
+          node serve.cjs 8799 > /dev/null &
+          sleep 1
+          SITE=http://127.0.0.1:8799 node check.cjs
+      - name: Pack the site
+        if: github.event_name != 'pull_request'
+        run: tar -C dist -czf site.tgz .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request'
+        with:
+          name: site
+          path: site.tgz
+          retention-days: 30
+
+  deploy:
+    name: Publish to seedhost.org
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://seedhost.org
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chrome
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+      - name: Upload
+        env:
+          SSH_KEY: ${{ secrets.SEEDHOST_WEB_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SEEDHOST_WEB_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.SEEDHOST_WEB_TARGET }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -p 21098 -o BatchMode=yes -o StrictHostKeyChecking=yes "$TARGET" publish < site.tgz
+          rm -f ~/.ssh/deploy_key
+      - name: Check the live site
+        run: |
+          sleep 2
+          SITE=https://seedhost.org node check.cjs
+
+  rollback:
+    name: Put the previous version back
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'rollback' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://seedhost.org
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - name: Roll back
+        env:
+          SSH_KEY: ${{ secrets.SEEDHOST_WEB_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SEEDHOST_WEB_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.SEEDHOST_WEB_TARGET }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -p 21098 -o BatchMode=yes -o StrictHostKeyChecking=yes "$TARGET" rollback < /dev/null
+          rm -f ~/.ssh/deploy_key
+      - name: Check the site answers
+        run: |
+          sleep 2
+          for u in / /download; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://seedhost.org$u")
+            echo "$u $code"; [ "$code" = 200 ]
+          done
