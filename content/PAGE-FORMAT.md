@@ -52,7 +52,9 @@ Site pages that exist (only link to these):
 `/guides/keep-minecraft-server-online`, `/guides/take-turns-hosting-minecraft-server`,
 `/guides/modded-minecraft-server-with-friends`, `/guides/minecraft-java-bedrock-crossplay`,
 `/guides/minecraft-server-backups`, `/compare/aternos-alternative`, `/compare/realms-alternative`,
-`/compare/e4mc-essential-alternative`.
+`/compare/e4mc-essential-alternative`, `/guides/playit-gg-minecraft-server`,
+`/guides/transfer-minecraft-server-to-another-pc`, `/guides/play-minecraft-lan-over-internet`,
+`/guides/fabric-server-setup`, `/compare/minecraft-server-managers`.
 
 ## What makes a page rank (and what gets it buried)
 

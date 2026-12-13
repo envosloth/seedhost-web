@@ -6,7 +6,7 @@ lede: A modded server comes down to one rule: everyone runs the same loader, the
 kind: guide
 updated: 2026-12-13
 primary: how to host a modded minecraft server with friends
-related: /guides/take-turns-hosting-minecraft-server, /guides/minecraft-server-backups, /download
+related: /guides/fabric-server-setup, /guides/take-turns-hosting-minecraft-server, /guides/minecraft-server-backups, /download
 -->
 <aside class="quick">
 <p>The short version:</p>
@@ -63,7 +63,7 @@ related: /guides/take-turns-hosting-minecraft-server, /guides/minecraft-server-b
 <h2 id="setup-in-seedhost">Setting it up in SeedHost</h2>
 <ol class="steps">
 <li><a href="/download">Download SeedHost</a> for Windows x64 or Linux x64 and run it. You don't need Java up front: the setup guide downloads Mojang's official runtime if you don't have a compatible one.</li>
-<li>In the setup guide, create a <strong>Fabric</strong> server and pick the Minecraft version your mods support.</li>
+<li>In the setup guide, create a <strong>Fabric</strong> server and pick the Minecraft version your mods support. (To do it by hand instead, see <a href="/guides/fabric-server-setup">setting up a Fabric server</a>.)</li>
 <li>Open <strong>Mods</strong> and browse Modrinth. Search, install, and let the dependency step pull in what each mod needs. Fabric API is the usual one.</li>
 <li>Check where files landed. Server mods go to <code>mods/</code>, client-only mods to a separate client pack, and both-sides mods to both.</li>
 <li>Press <strong>Export client pack</strong> and send the file to your friends.</li>

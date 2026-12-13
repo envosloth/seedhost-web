@@ -6,7 +6,7 @@ lede: You do not need router access or a public IP to play Minecraft with friend
 kind: guide
 updated: 2026-12-13
 primary: minecraft server without port forwarding
-related: /guides/host-minecraft-server-with-friends, /compare/e4mc-essential-alternative, /guides/keep-minecraft-server-online, /download
+related: /guides/host-minecraft-server-with-friends, /guides/playit-gg-minecraft-server, /guides/play-minecraft-lan-over-internet, /download
 -->
 <p>Port forwarding is the part of self-hosting that makes people give up and rent a server instead. You need the router password, you need to find the right screen, and often the ISP has put you behind something you cannot forward through at all.</p>
 
@@ -66,7 +66,7 @@ related: /guides/host-minecraft-server-with-friends, /compare/e4mc-essential-alt
 
 <h2 id="seedhost-setup">Setting it up with SeedHost</h2>
 
-<p>SeedHost uses playit.gg, a tunnel service built for game servers. The app downloads playit's official agent into its own folder, checks it against a pinned version and SHA-256 hash, and runs it. Nothing is installed system-wide, no admin rights are needed, and your router, firewall and startup entries stay exactly as they were.</p>
+<p>SeedHost uses playit.gg, a tunnel service built for game servers (to set it up by hand or fix a tunnel that won't connect, see <a href="/guides/playit-gg-minecraft-server">the playit.gg guide</a>). The app downloads playit's official agent into its own folder, checks it against a pinned version and SHA-256 hash, and runs it. Nothing is installed system-wide, no admin rights are needed, and your router, firewall and startup entries stay exactly as they were.</p>
 
 <ol class="steps">
 <li>
@@ -118,7 +118,7 @@ related: /guides/host-minecraft-server-with-friends, /compare/e4mc-essential-alt
 
 <details><summary>Why can't I port forward on my router?</summary><p>The usual reasons are CGNAT from your ISP, a locked-down ISP router, or two routers in a row (your own behind the ISP's). If your router's WAN address is in a private range like 10.x or 100.64.x, you are behind someone else's NAT and forwarding will not work.</p></details>
 
-<details><summary>How do I play Minecraft LAN over the internet?</summary><p>Open to LAN only works on your local network. To play that way across the internet you need something that carries the connection: a tunnel, a VPN, or a LAN mod such as e4mc or Essential that shares the world with a code. A normal server with a public address is the more reliable version of the same idea.</p></details>
+<details><summary>How do I play Minecraft LAN over the internet?</summary><p>Open to LAN only works on your local network. To play that way across the internet you need something that carries the connection: a tunnel, a VPN, or a LAN mod such as e4mc or Essential that shares the world with a code. A normal server with a public address is the more reliable version of the same idea. <a href="/guides/play-minecraft-lan-over-internet">Playing Minecraft LAN over the internet</a> compares the options.</p></details>
 
 <details><summary>Is a free Minecraft server without port forwarding possible?</summary><p>Yes, with limits. You can run the server on your own PC and use a free tunnel, which costs electricity but no subscription. Free tunnel tiers are rate limited and have no uptime guarantee, so a group that plays a lot may eventually want a paid host.</p></details>
 

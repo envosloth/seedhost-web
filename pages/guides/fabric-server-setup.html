@@ -1,0 +1,93 @@
+<!--meta
+title: Fabric Server Setup: Installer, Fabric API and Mods
+description: Fabric server setup step by step: the official server launcher, Fabric API, which mods go on the server, a Linux command-line install, and a one-click route.
+h1: How to set up a Fabric server
+lede: Download the Fabric server launcher from fabricmc.net for your Minecraft version, put it in an empty folder, run it with Java, accept the EULA, then add Fabric API and your server-side mods to the mods folder.
+kind: guide
+updated: 2026-12-13
+primary: fabric server setup
+related: /guides/modded-minecraft-server-with-friends, /guides/playit-gg-minecraft-server, /guides/minecraft-server-backups, /download
+-->
+<aside class="quick">
+<p>The short version:</p>
+<ul>
+<li>Install the Java version your Minecraft release needs (Java 25 for 26.x, Java 21 for 1.20.5 to 1.21.11).</li>
+<li>On fabricmc.net, pick the Minecraft and loader versions and download the Executable Server jar.</li>
+<li>Run it once, set <code>eula=true</code> in <code>eula.txt</code>, and run it again.</li>
+<li>Put Fabric API and your server mods in <code>mods/</code>. Client-only mods stay on players' PCs.</li>
+<li>Every player needs the same Minecraft version and Fabric on their own launcher.</li>
+</ul>
+</aside>
+
+<h2 id="before-you-start">Before you start: Java and versions</h2>
+<p>Pick your Minecraft version first, based on the mods you want. Fabric mods are built for specific game versions, and the newest release often has fewer mods for a few weeks.</p>
+<p>Then install the Java that version needs. Mojang's version files list Java 25 for Minecraft 26.1 to 26.4, Java 21 for 1.20.5 to 1.21.11, and Java 17 for 1.18 to 1.20.4.<sup>[1]</sup> Fabric's wiki gives the same advice for older releases: Java 21 from 1.20.5, Java 17 for 1.18.2 to 1.20.4.<sup>[2]</sup> Check with <code>java -version</code> in a terminal before you go further.</p>
+
+<h2 id="official-installer">The official route: Fabric's server launcher</h2>
+<p>Fabric's server download page has three menus, for the Minecraft version, the Fabric Loader version and the installer version, and an <strong>Executable Server (.jar)</strong> button. That jar is a small launcher that starts a Fabric server with the versions you picked, and Fabric says there's no need to run an installer with this method.<sup>[3]</sup> On first run it downloads any missing Fabric Loader and Minecraft files, then starts the server.<sup>[4]</sup></p>
+<ol class="steps">
+<li>Make an empty folder for the server, such as <code>fabric-server</code>.</li>
+<li>Go to <a href="https://fabricmc.net/use/server/">fabricmc.net/use/server</a>, choose your Minecraft version, leave the loader and installer on their latest versions unless a mod says otherwise, and press <strong>Executable Server (.jar)</strong>. Save the jar into your folder.</li>
+<li>Open a terminal in that folder and run the launch command the page shows. For Minecraft 26.4 it was <code>java -Xmx2G -jar fabric-server-mc.26.4-loader.0.20.1-launcher.1.1.2.jar nogui</code>, which gives the server 2 GB of memory.<sup>[3]</sup> Raise <code>-Xmx</code> for bigger modpacks.</li>
+<li>The first run stops after creating <code>eula.txt</code>. Read the Minecraft EULA, change <code>eula=false</code> to <code>eula=true</code>, and run the command again.</li>
+<li>When the console prints <code>Done</code>, join on <code>localhost</code> from a Fabric client with the same Minecraft version. Type <code>stop</code> to shut it down cleanly.</li>
+</ol>
+<p>If you'd rather run an installer, the same page links one for older versions and manual installs.<sup>[3]</sup> Fabric also notes the launcher jar works as a drop-in replacement for a vanilla server jar in hosts, admin panels and start scripts.<sup>[4]</sup></p>
+
+<h3>Fabric server setup on Linux</h3>
+<p>On a Linux machine with no desktop, such as a VPS, the steps are the same from a shell. The download page gives a ready-made command; for 26.4 it was <code>curl -OJ https://meta.fabricmc.net/v2/versions/loader/26.4/0.20.1/1.1.2/server/jar</code>.<sup>[3]</sup> Run it inside the server folder, then start the server with the launch command. Fabric's wiki describes the same flow for headless servers.<sup>[2]</sup> Run the server under its own user rather than root, and use <code>tmux</code> or a systemd service if it should keep running after you log out.</p>
+
+<h2 id="fabric-api">Fabric API, and how to install mods on a Fabric server</h2>
+<p>Fabric API is a separate mod that most Fabric mods depend on. Fabric's download page says most mods require it in the <code>mods</code> folder,<sup>[3]</sup> and it needs Fabric Loader like any other Fabric mod.<sup>[5]</sup> Download the build that matches your Minecraft version and put it in <code>mods/</code> along with everything else.</p>
+<p>To install mods on a Fabric server:</p>
+<ol class="steps">
+<li>Stop the server.</li>
+<li>Download each mod's jar for your exact Minecraft version and for Fabric, not Forge or NeoForge. Fabric's docs point to Modrinth and CurseForge as the trustworthy places to get them.<sup>[6]</sup></li>
+<li>Check each mod's page for required dependencies and download those too.</li>
+<li>Put the jars in the server's <code>mods</code> folder and start the server. If it crashes, the log names the mod and the missing dependency or version mismatch.</li>
+</ol>
+
+<h2 id="client-vs-server">Client mods vs server mods</h2>
+<p>Modrinth lists for each project whether it runs on the client, the server or both. Sodium, for example, is marked as required on the client and unsupported on the server.<sup>[7]</sup> Lithium is optional on both sides, so the server can run it without players installing it.<sup>[8]</sup> Fabric API is also optional on both sides by itself,<sup>[5]</sup> but whenever a mod on the server depends on it, it has to be there.</p>
+<ul>
+<li>Server-only mods, such as optimization or admin tools, go in the server's <code>mods</code> folder. Players don't need them.</li>
+<li>Client-only mods, such as Sodium, shaders or minimaps, go on each player's launcher. Don't put them on the server.</li>
+<li>Mods that add blocks, items or mobs go on both, in the same version.</li>
+</ul>
+<p>Players need Fabric on their own launcher plus every both-sides mod. Sorting this out for a group, and sharing the client mods, is the subject of <a href="/guides/modded-minecraft-server-with-friends">hosting a modded server with friends</a>.</p>
+
+<h2 id="with-seedhost">The one-click route with SeedHost</h2>
+<p>SeedHost is a free, open source desktop app for Windows x64 and Linux x64 that runs a Minecraft Java server on your PC. Its setup guide creates an official Fabric server for you.</p>
+<ol class="steps">
+<li>Install SeedHost from <a href="/download">the download page</a> and open the setup guide. Choose <strong>Create a new world</strong>.</li>
+<li>Pick <strong>Fabric</strong> and a Minecraft version. The latest release is selected; older ones are under <strong>Show older versions</strong>. Memory is a menu, with 2 GB recommended.</li>
+<li>Press <strong>Create my world</strong>. Doing so is your agreement to the Minecraft EULA, which is stated beside the button. If you don't have a compatible Java, the app downloads Mojang's official runtime into its own folder. It doesn't install Java system-wide.</li>
+<li>Open the Mods tab and press <strong>Browse Modrinth</strong>. Search, install, and let it resolve dependencies, which is usually how Fabric API arrives. Downloads are checked against Modrinth's SHA-512 hashes, and declared conflicts are reported first.</li>
+<li>Server mods land in <code>mods/</code>. Client-only mods go into a separate client pack, and <strong>Export client pack</strong> gives your friends exactly those files.</li>
+<li>Start the server. Signing in once with playit.gg gives it a public address, covered in <a href="/guides/playit-gg-minecraft-server">the playit.gg guide</a>.</li>
+</ol>
+<figure><img src="@@app1.webp@@" alt="SeedHost Mods tab with Lithium and Fabric API as server mods and Sodium and Iris Shaders in the client pack" width="1180" height="800"><figcaption>Server mods and the client pack, kept apart in the Mods tab (sample world).</figcaption></figure>
+<p>Later, <strong>Update all</strong> takes a world backup first and reports which updates failed. <strong>Optimize server</strong> sets memory flags and <code>server.properties</code> for your hardware, adds performance mods, and can be undone exactly.</p>
+
+<h2 id="limits">Honest limits</h2>
+<p>SeedHost's setup guide creates Vanilla and Fabric servers only, and it uses a Fabric Loader version it has checked, so it can trail the newest loader on fabricmc.net. Quilt, Forge, NeoForge and Paper servers come in through Import. It's a desktop app: the Linux build needs a desktop session with a secret store such as gnome-keyring, so a headless VPS is better served by the command-line steps above.</p>
+<p>It's beta software with no macOS build yet. Mods can run any code, so only install jars you trust, and keep your own backup before adding a large modpack.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Where is the Fabric server installer?</summary><p>On fabricmc.net/use/server. Pick your versions and press Executable Server (.jar) for the launcher, which needs no installer. The same page links the installer for older versions and manual installs.</p></details>
+<details><summary>How do I install mods on a Fabric server?</summary><p>Stop the server, download each mod's Fabric build for your exact Minecraft version plus its dependencies (usually Fabric API), put the jars in the <code>mods</code> folder, and start it again.</p></details>
+<details><summary>Do I need Fabric API on my server?</summary><p>Almost always. Most Fabric mods depend on it, and the server won't start a mod whose required dependency is missing. Use the Fabric API build for your Minecraft version.</p></details>
+<details><summary>Do players need Fabric to join a Fabric server?</summary><p>If the server only runs server-side mods, a vanilla client can usually join. Once the server has mods that add content, every player needs Fabric and those mods in matching versions.</p></details>
+<details><summary>How much RAM does a Fabric server need?</summary><p>Fabric's own launch command uses 2 GB, which suits a small group with a few mods. Large modpacks need more. Leave enough memory for the operating system and for your own game if you play on the same PC.</p></details>
+<details><summary>Can I set up a Fabric server on Linux?</summary><p>Yes. Install the right Java, download the server launcher with the curl command from fabricmc.net, and run the java command it shows. Use a separate user and tmux or systemd to keep it running.</p></details>
+
+<ol class="sources">
+<li><a href="https://piston-meta.mojang.com/mc/game/version_manifest_v2.json">Mojang version manifest and per-release version files (javaVersion field)</a>, checked 12 Dec 2026</li>
+<li><a href="https://wiki.fabricmc.net/player:tutorials:install_server">Fabric Wiki: Installing a Fabric Server without a GUI</a>, checked 12 Dec 2026</li>
+<li><a href="https://fabricmc.net/use/server/">Fabric: Download Minecraft Server Launcher</a>, checked 12 Dec 2026</li>
+<li><a href="https://wiki.fabricmc.net/install">Fabric Wiki: Installing Fabric</a>, checked 12 Dec 2026</li>
+<li><a href="https://modrinth.com/mod/fabric-api">Fabric API on Modrinth</a>, checked 12 Dec 2026</li>
+<li><a href="https://docs.fabricmc.net/players/finding-mods">Fabric Docs: Finding Trustworthy Mods</a>, checked 12 Dec 2026</li>
+<li><a href="https://modrinth.com/mod/sodium">Sodium on Modrinth</a>, checked 12 Dec 2026</li>
+<li><a href="https://modrinth.com/mod/lithium">Lithium on Modrinth</a>, checked 12 Dec 2026</li>
+</ol>

@@ -1,0 +1,95 @@
+<!--meta
+title: Minecraft Server Manager: 6 Options Compared (2026)
+description: Minecraft server managers compared: Crafty Controller, MCSManager, Pterodactyl, PufferPanel, AMP and SeedHost, by licence, price, platforms and fit.
+h1: Minecraft server managers compared: web panels and desktop apps
+lede: A Minecraft server manager starts, stops and configures your servers from a GUI instead of a terminal. Web panels like Crafty Controller, MCSManager, Pterodactyl, PufferPanel and AMP suit a dedicated machine or a community server. A desktop app like SeedHost suits friends hosting from their own PCs.
+kind: compare
+updated: 2026-12-13
+primary: minecraft server manager
+related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-minecraft-server, /compare/aternos-alternative, /download
+-->
+<p>Running a server from a terminal works until you want backups, a second server, a friend who can restart it, or anything you'd rather click than type. That's what a server manager is for. They split into two kinds, and the split decides most of the choice.</p>
+<p>Web panels run as a service on a machine, often a spare PC, a home server or a rented VPS, and you manage everything from a browser. A desktop app runs on the PC you sit at, like any other program. This page compares five well-known panels with SeedHost, the desktop app this site is about. All facts on other products come from their own pages, checked in December 2026.</p>
+
+<aside class="quick">
+<p><strong>Short answer</strong></p>
+<ul>
+<li>Dedicated box, several servers, or other people who need logins: a web panel. Crafty Controller is the most Minecraft-focused of the free ones.</li>
+<li>Many machines or a hosting business: Pterodactyl or MCSManager, or AMP if you want a paid product with a support channel.</li>
+<li>A group of friends hosting from their own Windows or Linux PCs, taking turns with one world: SeedHost.</li>
+</ul>
+</aside>
+
+<h2 id="at-a-glance">The six at a glance</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th> </th><th>Licence and price</th><th>How it runs</th><th>Runs on</th><th>Minecraft server types</th></tr></thead>
+<tbody>
+<tr><td>Crafty Controller</td><td class="yes">GPLv3, free<sup>[1]</sup></td><td>Self-hosted web panel<sup>[1]</sup></td><td>Windows, Linux, macOS, Docker<sup>[1]</sup></td><td class="yes">Any server that uses a jar, plus Bedrock server executables<sup>[1]</sup></td></tr>
+<tr><td>MCSManager</td><td class="yes">Apache 2.0, free<sup>[3]</sup></td><td>Web panel plus a daemon per machine<sup>[3]</sup></td><td>Windows, Linux; Docker install available<sup>[3]</sup></td><td class="yes">Minecraft and Steam game servers from templates or Docker images<sup>[3]</sup></td></tr>
+<tr><td>Pterodactyl</td><td class="yes">MIT, free<sup>[5]</sup></td><td>Web panel; each server in its own Docker container<sup>[4]</sup></td><td class="meh">Linux only for the server daemon (Wings)<sup>[6]</sup></td><td class="yes">Anything with an Egg, a recipe from a community library<sup>[4]</sup></td></tr>
+<tr><td>PufferPanel</td><td class="yes">Apache 2.0, free<sup>[9]</sup></td><td>Web panel<sup>[8]</sup></td><td class="meh">Listed Ubuntu, Debian and Raspbian versions, or Docker<sup>[8]</sup></td><td class="yes">Minecraft, Forge, NeoForge, Sponge and more<sup>[7]</sup></td></tr>
+<tr><td>AMP (CubeCoders)</td><td class="meh">Paid; lifetime licences listed at $20 and $40 USD<sup>[10]</sup></td><td>Self-hosted web panel<sup>[10]</sup></td><td>Windows, Linux<sup>[10]</sup></td><td class="yes">Minecraft Java and Bedrock, and dozens of other games<sup>[10]</sup></td></tr>
+<tr><td>SeedHost</td><td class="yes">MIT, free</td><td>Desktop app on the hosting PC</td><td class="meh">Windows x64, Linux x64 (no macOS yet)</td><td class="meh">Creates Vanilla and Fabric; imports Paper, Purpur, Fabric, Quilt, Forge, NeoForge</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="web-panels">The web panels, one by one</h2>
+<h3>Crafty Controller</h3>
+<p>Crafty is a free, open source Minecraft launcher and manager under GPLv3. Its interface runs as a self-hosted web server that devices on your local network can reach by default, and you can port forward it for access from outside. It covers creating and running servers, player management, commands, server settings, a file editor and backups.<sup>[1]</sup></p>
+<p>On Windows there's a portable build you start by double-clicking <code>Crafty.exe</code>, which its docs recommend for beginners, and a Windows service version for machines that should run it without anyone signed in.<sup>[2]</sup> Crafty's FAQ says it runs any Minecraft server that uses a jar file, though some are harder to set up.<sup>[1]</sup> Of the free panels here it's the most Minecraft-centred, and the one closest to "a GUI for my Minecraft server" on a home machine.</p>
+
+<h3>MCSManager</h3>
+<p>MCSManager is a web panel for Minecraft, Steam-based and other game servers, licensed Apache 2.0. It's distributed: one web panel can manage several machines, each running a daemon, and it has a multi-user permission system so users only see the instances assigned to them. Servers can run in Docker containers or directly as processes.<sup>[3]</sup></p>
+<p>Windows gets a ready-to-run package you start with <code>start.bat</code>; Linux has a one-line install script for Ubuntu, CentOS, Debian and Arch, and there's a Docker Compose setup. It needs Node.js 22.23.4 or newer.<sup>[3]</sup></p>
+
+<h3>Pterodactyl</h3>
+<p>Pterodactyl is a free, open source game server panel under the MIT licence.<sup>[5]</sup> Every server runs in its own Docker container, with a live console, files, backups and schedules, and its site pitches it for playing with friends as much as for running a hosting company. Games are defined by Eggs, portable recipes you install from a community library or write yourself.<sup>[4]</sup></p>
+<p>It's also the most demanding to install. The server daemon, Wings, needs a Linux system that can run Docker, and its docs say plainly that it will not run on Windows.<sup>[6]</sup> The panel's own install guide warns that if you expect to install it without an understanding of basic Linux system administration, you should stop.<sup>[11]</sup></p>
+
+<h3>PufferPanel</h3>
+<p>PufferPanel is an open source panel under Apache 2.0,<sup>[9]</sup> built to be easy to use and install, and it lists Minecraft, Forge, NeoForge, Sponge, Source dedicated servers, BungeeCord and PocketMine among supported servers.<sup>[7]</sup> Its install guide asks for a VPS or dedicated server with root or sudo access, lists supported Ubuntu, Debian and Raspbian versions on AMD64 and ARM64, and uses port 8080 for the web panel and 5657 for SFTP. A Docker image is the other route.<sup>[8]</sup></p>
+<p>Its FAQ is unusually frank: there's no billing module, and the team supports PufferPanel for personal use only, not for companies selling servers.<sup>[12]</sup> For a hobby box, that's fine.</p>
+
+<h3>AMP by CubeCoders</h3>
+<p>AMP (Application Management Panel) is a self-hosted web panel for game servers on Windows and Linux, and it handles Minecraft Java and Bedrock alongside dozens of other games. It's the paid option here. CubeCoders lists one-time lifetime licences of $20 USD for Professional (15 app instances) and $40 USD for Advanced (50 instances, with priority support), and a subscription Enterprise edition for commercial resellers. You don't need a licence to install it and try it first.<sup>[10]</sup></p>
+
+<h2 id="seedhost">Where SeedHost differs</h2>
+<p>SeedHost isn't a web panel. It's a desktop app you install on the PC that will run the server, on Windows x64 or Linux x64. There's no browser login, no service to keep running and no Docker. You open it like any other program.</p>
+<p>The setup guide creates a Vanilla or Fabric server and downloads Mojang's official Java runtime if you need one. You can import an existing server folder, a <code>.zip</code>, or a <code>.mrpack</code> modpack, and keep several worlds on one PC. It has a console, a performance monitor, a Players tab, scheduled restarts, SHA-256 snapshot backups, and a built-in Modrinth browser that splits server mods from a client pack you can export for friends. A one-time sign-in with playit.gg gives each world a public address <a href="/guides/minecraft-server-without-port-forwarding">without port forwarding</a>. The full list is on <a href="/features">the features page</a>.</p>
+<p>The part none of the panels do is hosting that moves between friends' PCs. In a Multi-host group, one PC hosts at a time, the app shows who is hosting, and when the host stops, the next friend presses Start and gets the latest verified copy of the world. <a href="/guides/take-turns-hosting-minecraft-server">Taking turns hosting a server</a> explains the handoff.</p>
+
+<figure><img src="@@app2.webp@@" alt="SeedHost overview of a running Fabric server with CPU and memory graphs and tick health" width="1180" height="800"><figcaption>SeedHost's overview for a running Fabric server (sample world).</figcaption></figure>
+
+<h2 id="where-panels-win">Where a web panel is the better pick</h2>
+<p>If you have a dedicated machine, a web panel is the right tool, and SeedHost isn't trying to replace one. Panels run as background services on a box with no screen, you manage them from any browser, and several people can log in with their own permissions. That's what you want for a community server, a server that should run while you're away, or several servers on a home lab.</p>
+<p>SeedHost's Linux build needs a desktop session, so it doesn't fit a headless VPS. It has no web access and no per-user roles beyond the hosting group, and it runs Java servers only (Bedrock players can join through <a href="/guides/minecraft-java-bedrock-crossplay">Geyser</a> on Paper, Purpur, Fabric and NeoForge). It's also beta software. If any of those matter, pick a panel.</p>
+
+<aside class="verdict">
+<p><strong>Pick Crafty Controller or PufferPanel</strong> for a free GUI on one home server or VPS that mostly runs Minecraft.</p>
+<p><strong>Pick Pterodactyl or MCSManager</strong> for several machines, many users, or containers per server, and AMP if you'd rather pay once for a product that offers priority support on its Advanced edition.</p>
+<p><strong>Pick SeedHost</strong> if there's no dedicated box and the server runs on whoever's PC is on tonight. <a href="/download">Download it here</a>.</p>
+</aside>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>What is the best Minecraft server manager?</summary><p>It depends on where the server runs. For a dedicated home server or VPS, a free web panel such as Crafty Controller is a good start. For friends hosting from their own PCs, a desktop app like SeedHost is less to set up.</p></details>
+<details><summary>Is there an open source Minecraft server manager?</summary><p>Several. Crafty Controller (GPLv3), MCSManager (Apache 2.0), Pterodactyl (MIT), PufferPanel (Apache 2.0) and SeedHost (MIT) are all open source. AMP is paid.</p></details>
+<details><summary>Is there a Minecraft server GUI for Windows?</summary><p>Yes. Crafty Controller has a portable Windows build, MCSManager ships a Windows package, AMP runs on Windows, and SeedHost is a Windows and Linux desktop app. Pterodactyl's daemon doesn't run on Windows.</p></details>
+<details><summary>What's a good Minecraft server manager for Linux?</summary><p>All six run on Linux. Pterodactyl and PufferPanel are aimed at Linux servers and VPSs; Crafty and MCSManager have Linux install scripts; SeedHost runs on Linux desktops rather than headless machines.</p></details>
+<details><summary>Can I run a Minecraft server manager in Docker?</summary><p>Crafty, MCSManager and PufferPanel all document a Docker install, and Pterodactyl runs each game server in its own Docker container.</p></details>
+
+<ol class="sources">
+<li><a href="https://craftycontrol.com/">Crafty Controller homepage and FAQ</a>, checked 12 Dec 2026</li>
+<li><a href="https://docs.craftycontrol.com/pages/getting-started/installation/windows/">Crafty Docs: Windows Installation Guide</a>, checked 12 Dec 2026</li>
+<li><a href="https://github.com/MCSManager/MCSManager">MCSManager on GitHub (README and licence)</a>, checked 12 Dec 2026</li>
+<li><a href="https://pterodactyl.io/">Pterodactyl homepage</a>, checked 12 Dec 2026</li>
+<li><a href="https://github.com/pterodactyl/panel/blob/1.0-develop/LICENSE.md">Pterodactyl panel licence (MIT)</a>, checked 12 Dec 2026</li>
+<li><a href="https://docs.pterodactyl.io/wings/installing">Pterodactyl Docs: Installing Wings</a>, checked 12 Dec 2026</li>
+<li><a href="https://pufferpanel.com/">PufferPanel homepage</a>, checked 12 Dec 2026</li>
+<li><a href="https://docs.pufferpanel.com/en/3.x/installing.html">PufferPanel Docs: Installing PufferPanel</a>, checked 12 Dec 2026</li>
+<li><a href="https://github.com/pufferpanel/pufferpanel">PufferPanel on GitHub (Apache 2.0 licence)</a>, checked 12 Dec 2026</li>
+<li><a href="https://cubecoders.com/AMP">CubeCoders: AMP</a>, checked 12 Dec 2026</li>
+<li><a href="https://docs.pterodactyl.io/panel/getting-started">Pterodactyl Docs: Panel Getting Started</a>, checked 12 Dec 2026</li>
+<li><a href="https://docs.pufferpanel.com/en/3.x/faq.html">PufferPanel Docs: Frequently Asked Questions</a>, checked 12 Dec 2026</li>
+</ol>

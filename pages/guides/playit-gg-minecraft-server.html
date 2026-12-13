@@ -1,0 +1,110 @@
+<!--meta
+title: playit.gg Minecraft Server: Setup and Fixes (Free)
+description: Set up a playit.gg Minecraft server step by step, fix it when friends can't connect, add Bedrock players, and see what the free plan includes.
+h1: How to set up a playit.gg Minecraft server
+lede: playit.gg gives a Minecraft server on your own PC a public address without port forwarding. You run its agent next to the server, create a Minecraft Java tunnel to your local port, and friends join with the address it gives you.
+kind: guide
+updated: 2026-12-13
+primary: playit.gg minecraft server
+related: /guides/minecraft-server-without-port-forwarding, /guides/minecraft-java-bedrock-crossplay, /guides/host-minecraft-server-with-friends, /download
+-->
+<aside class="quick">
+<p>The short version:</p>
+<ul>
+<li>Get your server working locally first. If you can't join on <code>127.0.0.1:25565</code>, playit can't fix that.</li>
+<li>Install the playit agent on the PC that runs the server and link it to your account.</li>
+<li>Create a Minecraft Java tunnel pointing at your server's local port, usually 25565.</li>
+<li>Send friends the address. They paste it into Multiplayer and install nothing.</li>
+<li>The PC, the server and the agent all have to be running for anyone to join.</li>
+</ul>
+</aside>
+
+<h2 id="what-playit-is">What playit.gg actually does</h2>
+<p>playit.gg is a tunnel service for game servers. The agent on your PC connects out to playit's network, and players connect to a playit address that gets passed back down that connection to your server. Players connect to playit, not to your home network, so your router stays untouched and your home IP stays out of sight.<sup>[1]</sup></p>
+<p>playit doesn't host anything. It makes a server on your own computer public, which is why its pricing page says the computer, the game server and the agent all need to be running for players to join.<sup>[2]</sup> If you want the general picture of tunnels compared with VPNs and port forwarding, <a href="/guides/minecraft-server-without-port-forwarding">running a Minecraft server without port forwarding</a> covers it.</p>
+
+<h2 id="setup-by-hand">Setting it up by hand</h2>
+<p>playit describes the whole thing as three steps: install the agent on the PC that runs your server, pick your game and the local port the server uses, then share the address.<sup>[1]</sup> In practice it looks like this.</p>
+<ol class="steps">
+<li>Start your Minecraft server and join it yourself with Direct Connect on <code>127.0.0.1:25565</code>. playit's own server guide uses this as the check before going public.<sup>[3]</sup> If it fails here, the problem is the server, not the tunnel.</li>
+<li>Download the playit program for your system from playit.gg. On Ubuntu and Debian you can also install it with <code>apt</code> from playit's package repository.<sup>[4]</sup></li>
+<li>Run it and approve it in your browser when it asks, signing in or making a free account. That links this agent to your playit account.</li>
+<li>With the agent running, open Tunnels in your playit account and create a new tunnel.<sup>[5]</sup> Pick Minecraft Java as the game and enter the local port your server uses,<sup>[1]</sup> which is the <code>server-port</code> value in <code>server.properties</code>.</li>
+<li>Copy the address playit assigns. It looks like <code>name.joinmc.link</code> or <code>name.tun.ply.gg</code>. Friends add it under Multiplayer, Add Server.</li>
+<li>Leave the agent running. If it stops, or the PC goes to sleep, nobody can join until it's back.<sup>[2]</sup></li>
+</ol>
+<p>The free plan includes a static address that doesn't change,<sup>[2]</sup> so friends can keep the same server entry in their list between sessions.</p>
+
+<h2 id="what-seedhost-automates">What SeedHost does for you</h2>
+<p>SeedHost is a free, open source desktop app that runs a Minecraft Java server on your PC, and it uses playit.gg for the public address. It does the steps above in one sign-in.</p>
+<ul>
+<li>It downloads playit's official agent at a pinned version, checks its SHA-256 hash, and keeps it in its own folder. Nothing is installed system-wide and it doesn't need admin rights.</li>
+<li>In the setup guide's Public address step you press <strong>Sign in with playit.gg</strong>, sign in or create a free account in the window that opens, and press Approve. You do this once per PC.</li>
+<li>Every world then gets its own tunnel and address, created for you, with the right local port.</li>
+<li>Before calling the address ready, the app sends a real Minecraft status ping through it. If a tunnel or agent was deleted in your playit account, it notices and offers to replace it.</li>
+<li>With <strong>Let Bedrock players join</strong> on, the same agent also carries a UDP tunnel for Bedrock, and the app shows the Bedrock address and port separately.</li>
+</ul>
+<p>It never changes your router, firewall or startup entries, and Minecraft's <code>online-mode</code> stays on. You can get it from <a href="/download">the download page</a> for Windows x64 or Linux x64.</p>
+
+<figure><img src="@@shot-library.webp@@" alt="SeedHost home screen listing a running world with its public join address" width="1180" height="800"><figcaption>The world list shows each running world with the address friends type in (sample world).</figcaption></figure>
+
+<h2 id="not-working">playit.gg Minecraft server not working: what to check</h2>
+<p>Most "can't connect" reports come down to one of these. Work through them in order.</p>
+<h3>The agent is offline</h3>
+<p>The tunnel only works while the agent runs on the server PC. If the PC went to sleep, the agent window was closed, or the agent never got claimed to your account, nobody gets through. Check that the agent is running on the server PC and listed in your playit account before you look anywhere else.</p>
+<h3>The tunnel points at the wrong port</h3>
+<p>The tunnel's local port has to match <code>server-port</code> in <code>server.properties</code>. If you run two servers, or changed the port, the tunnel may be pointing at a server that isn't running. The same goes for the local address if the agent runs on a different machine from the server.</p>
+<h3>The wrong tunnel type</h3>
+<p>Java players need a Minecraft Java tunnel. A Bedrock tunnel only carries Bedrock players, and playit's Geyser guide says to create a second tunnel with the Minecraft Java type if Java players need to join too.<sup>[5]</sup></p>
+<h3>"Unknown host" on the friend's side</h3>
+<p>playit says this error usually means the player's ISP DNS server can't resolve the address, and the fix is to switch that computer to a different DNS server.<sup>[6]</sup> A quick test is to ping the address from a command prompt. If the name doesn't resolve, or you get <code>Request timed out.</code>, DNS is the problem. playit also notes that some ISPs, naming Xfinity, Cox and Spectrum, filter traffic through safebrowse.io, which can block the address.<sup>[7]</sup></p>
+<h3>Players get kicked with timeouts</h3>
+<p>That is usually your upload speed, not the tunnel. playit recommends a wired connection over Wi-Fi and, if it keeps happening, lowering <code>view-distance</code> in <code>server.properties</code> so the server sends less data per player.<sup>[8]</sup></p>
+<h3>High ping for some friends</h3>
+<p>Free tunnels use playit's global anycast routing, which playit says is not always optimal. Its example is a player in North America being routed through Singapore. Choosing a region for a tunnel is a Premium feature.<sup>[9]</sup></p>
+
+<h2 id="bedrock">Bedrock players through playit</h2>
+<p>A Java server can let Bedrock players in with Geyser and Floodgate. playit's current Geyser guide uses a tunnel of the type Minecraft Bedrock (NetherNet), and it warns not to pick the plain Minecraft Bedrock type. Geyser's <code>port</code> stays <code>19132</code> and its <code>address</code> <code>0.0.0.0</code>, and players enter the tunnel address with port <code>19132</code>. The guide needs playit program version 1.1.0 or newer.<sup>[5]</sup></p>
+<p>Two details that catch people: Bedrock players need both the address and the port, and a whitelisted server needs Floodgate's <code>fwhitelist add</code> command for Bedrock gamertags.<sup>[5]</sup> If you'd rather not edit Geyser's config by hand, <a href="/guides/minecraft-java-bedrock-crossplay">the crossplay guide</a> shows the switch SeedHost uses instead.</p>
+
+<h2 id="free-plan-limits">What the free plan includes</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th> </th><th>Free</th><th>Premium</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td class="yes">$0, no credit card</td><td>Paid, monthly or yearly</td></tr>
+<tr><td>Minecraft Java and Bedrock tunnels</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+<tr><td>Public ports for tunnels</td><td class="meh">4</td><td>16</td></tr>
+<tr><td>Agents (computers running playit)</td><td class="meh">2</td><td>10</td></tr>
+<tr><td>Static address</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+<tr><td>Choose a nearby datacenter</td><td class="no">No</td><td class="yes">Yes</td></tr>
+<tr><td>Raw TCP, HTTPS and SSH tunnels</td><td class="no">No</td><td class="yes">Yes</td></tr>
+</tbody>
+</table>
+</div>
+<p>All rows are from playit's pricing page.<sup>[2]</sup> For a group of friends on one or two worlds, the free plan is usually enough. The limits that bite first are the two agents, if several PCs in your group each want their own, and routing, if your friends live far apart.</p>
+
+<h2 id="limits">Honest limits, and when to pay for a host instead</h2>
+<p>A tunnel solves reachability. It doesn't solve uptime. Your PC has to be on and awake, and your home upload speed sets how many players the server can feed. playit is also a third-party service with its own account and terms, and SeedHost can't promise it stays up.</p>
+<p>A rented Minecraft host is the better pick when the server has to be online while every PC in your group is off, when you're running a public server for strangers, or when your home connection can't keep up. If the problem is only that the host's PC isn't always on, there's a middle path: friends can <a href="/guides/take-turns-hosting-minecraft-server">take turns hosting the same world</a>, or one spare PC can keep it online.</p>
+<p>SeedHost itself is beta software for Windows and Linux x64, with no macOS build yet, and it runs Java servers only. Keep your own backup of any world you care about.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Is playit.gg free for Minecraft?</summary><p>Yes. The free plan has no time limit, needs no credit card, and includes Minecraft Java and Bedrock tunnels, 4 public ports, 2 agents and a static address. Premium adds more ports and agents and a choice of datacenter.</p></details>
+<details><summary>Why is my playit.gg Minecraft server not working?</summary><p>Check in this order: the agent is running and claimed, the server is running, the tunnel's local port matches <code>server-port</code>, and the tunnel type is Minecraft Java. If only one friend can't join and sees "Unknown host", their DNS is the usual cause.</p></details>
+<details><summary>Does playit.gg work with Minecraft Bedrock?</summary><p>Yes. For Geyser on a Java server, playit's guide uses a Minecraft Bedrock (NetherNet) tunnel and port 19132. Java players need their own Minecraft Java tunnel alongside it.</p></details>
+<details><summary>Do my friends need to install playit?</summary><p>No. Only the PC running the server needs the agent. Friends paste the address into Minecraft like any other server.</p></details>
+<details><summary>Is playit.gg safe to use?</summary><p>It avoids opening a port on your router and keeps your home IP from players. Anyone who has the address can still try to join, so keep <code>online-mode</code> on and use a whitelist for a private world.</p></details>
+<details><summary>Do I have to keep my PC on with playit?</summary><p>Yes. playit makes a server on your own computer public, so the computer, the server and the agent all need to be running while people play.</p></details>
+
+<ol class="sources">
+<li><a href="https://playit.gg/">playit.gg homepage</a>, checked 12 Dec 2026</li>
+<li><a href="https://playit.gg/pricing">playit.gg pricing</a>, checked 12 Dec 2026</li>
+<li><a href="https://playit.gg/support/how-to-setup-a-mc-server/">playit.gg: How to setup a Minecraft Java Server</a>, checked 12 Dec 2026</li>
+<li><a href="https://playit.gg/support/run-on-linux/">playit.gg: How to run playit.gg on Linux</a>, checked 12 Dec 2026</li>
+<li><a href="https://playit.gg/support/use-geyser-with-playit/">playit.gg: Setting up Geyser with playit</a>, checked 12 Dec 2026</li>
+<li><a href="https://playit.gg/support/minecraft-java-unknown-host/">playit.gg: Fixing "Unknown host" in Minecraft Java</a>, checked 12 Dec 2026</li>
+<li><a href="https://playit.gg/support/is-playit-blocked/">playit.gg: Is playit blocked on my network?</a>, checked 12 Dec 2026</li>
+<li><a href="https://playit.gg/support/minecraft-timeout/">playit.gg: Fixing timeout errors with Minecraft</a>, checked 12 Dec 2026</li>
+<li><a href="https://playit.gg/support/playit-premium/">playit.gg: Playit Premium</a>, checked 12 Dec 2026</li>
+</ol>
