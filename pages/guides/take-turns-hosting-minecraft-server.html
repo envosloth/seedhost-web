@@ -1,0 +1,80 @@
+<!--meta
+title: Take Turns Hosting a Minecraft Server with Friends
+description: Share one Minecraft Java world between friends and take turns hosting it on your own PCs. How the manual way works, where it breaks, and how a handoff runs.
+h1: How to take turns hosting a Minecraft server
+lede: Friends can share one Minecraft world without renting a server. One person hosts it on their PC, everyone plays, and hosting moves when they stop. The hard part is moving the world without losing progress.
+kind: guide
+updated: 2026-12-13
+primary: take turns hosting a minecraft server
+related: /guides/host-minecraft-server-with-friends, /guides/keep-minecraft-server-online, /guides/minecraft-server-backups, /download
+-->
+<aside class="quick">
+<p>The short version:</p>
+<ul>
+<li>One PC runs the server at a time. Everyone else joins it.</li>
+<li>When that host stops, the world has to reach whoever hosts next.</li>
+<li>Copying the folder by hand works until two copies drift apart.</li>
+<li>SeedHost does the copying and refuses to let two PCs host the same world.</li>
+<li>Free, open source, Windows and Linux x64. <a href="/download">Download SeedHost</a>.</li>
+</ul>
+</aside>
+
+<h2 id="the-manual-way">The manual way: zip the world and pass it around</h2>
+<p>Most groups start here because it costs nothing and needs no extra software. A Minecraft world is a folder, so you treat it like any other folder: stop the server, zip it, send it, unzip, start.</p>
+<p>In practice it looks like this.</p>
+<ol class="steps">
+<li>Stop the server with the <code>stop</code> command and wait for the process to exit. Don't close the window while it is still saving.</li>
+<li>Open the server folder and find the world directories: <code>world</code>, and usually <code>world_nether</code> and <code>world_the_end</code>.</li>
+<li>Zip them with today's date in the file name so the copies stay sorted.</li>
+<li>Upload the zip to a cloud drive and send the link.</li>
+<li>The next host downloads it, unzips it into their own server folder, and starts their server.</li>
+</ol>
+<p>Some groups skip the zip and put the world folder inside a syncing cloud folder so files upload as they change. It feels easier until someone plays while the upload is halfway done.</p>
+<p>The usual reason to do all this is to move a world to a friend's PC for a week and then move it back. When both of you host regularly, that hand-made routine is where the problems start.</p>
+
+<h2 id="where-it-breaks">Where that breaks</h2>
+<p>Copying the folder is rarely the problem. Knowing which copy is current is.</p>
+<p><strong>Two people host at once.</strong> Maya plays on her copy on Friday night. Theo plays on his copy the same night. Both worlds move forward and Saturday you have two of them, with no clean way to merge. Whichever copy you keep, the other evening's work is gone.</p>
+<p><strong>Someone uploads an old zip.</strong> The world that wins is the last upload, not the last play session. That is how a base built on Tuesday disappears on Thursday.</p>
+<p><strong>A copy taken mid-save is not a copy.</strong> Region files are written in pieces. Zip the folder while the server is running and you get a world that loads fine until one chunk comes back empty. This is the corruption people post about.</p>
+<p><strong>Mods and versions drift.</strong> After a handoff, the new host needs the same game version and the same mods, not just the world folder. A friend who updated to a newer Minecraft release quietly splits the group.</p>
+<p><strong>The address changes every swap.</strong> Each host needs their own way in, whether that is a port forward, a tunnel or a VPN, and your friends get a new address to type each time.</p>
+
+<h2 id="how-groups-work">How a hosting group works</h2>
+<p>A hosting group is one world plus a list of PCs allowed to host it. You create the group on your PC and invite friends by username, or hand out a single-use invite code. Anyone who wants a turn hosting installs SeedHost, on the same version as everyone else.</p>
+<p>From then on the app keeps the record of which PC holds the world. When someone else is hosting, Start is unavailable and the window says who has it, so nobody starts a second copy by accident.</p>
+
+<figure><img src="@@shot-waiting.webp@@" alt="SeedHost showing a banner that Maya is hosting this server, with Start unavailable" width="1180" height="800"><figcaption>Another member's PC while Maya hosts. You can see who has the world, and you can't start a second copy. (Sample world.)</figcaption></figure>
+
+<h2 id="the-handoff">What the handoff looks like</h2>
+<p>The host presses Stop. The server saves and shuts down, and the app sends the world back to the group with a progress line. The next friend presses Start, gets that copy, and the server boots on their PC.</p>
+
+<figure><img src="@@shot-sending.webp@@" alt="SeedHost showing Sending the world to the group during a stop, with handoff progress" width="1180" height="800"><figcaption>"Sending the world to the group..." after Stop. The next host gets this copy, checked, when they press Start. (Sample world.)</figcaption></figure>
+
+<p>The copy travels over an encrypted connection that both PCs verify, and the files are checked against SHA-256 hashes. If the arriving copy does not match, it isn't used. You don't have to compare folder sizes or trust that an upload finished.</p>
+
+<h2 id="what-players-see">What your friends see</h2>
+<p>Players are dropped when the server stops and join again once it is running on the new PC. The address only stays the same if the group uses one shared address, which the next section covers. Otherwise each host's own address is what people type.</p>
+<p>Friends who only play don't install anything. They need Minecraft Java Edition, the current address, the right game version, and any client mods the server expects.</p>
+
+<h2 id="the-catch">The catch: the group's world sits on one PC</h2>
+<p>Between sessions the world is stored on one PC in the group, by default the PC that created it. That PC has to be online when hosting changes hands, even when it isn't hosting. If it is off, the friend who wants to host gets told the group's PC can't be reached and waits.</p>
+<p>The fix is <strong>Keep this group online</strong>, a switch on a PC that stays on. That PC stores the world between hosts and holds one group address that always points at whoever is hosting. In the second mode it also runs the server itself when nobody else is. If the switch is on another member's PC, the group owner approves the move.</p>
+<p>You don't need special hardware. A desktop or laptop you leave running works, as long as it runs Windows or Linux x64. There is more on the trade-offs in <a href="/guides/keep-minecraft-server-online">keeping a Minecraft server online</a>.</p>
+
+<h2 id="when-it-does-not-fit">When taking turns is the wrong fit</h2>
+<p>SeedHost doesn't sell hosting, so the world is always on a computer someone owns. If you want the server up while every PC in the group is off, and nobody has a machine to leave on, a rented host or Realms is the simpler answer.</p>
+<p>Taking turns suits small groups who play in the evening and don't mind one person's PC doing the work. You keep the world, there's no monthly bill, and nobody has to learn port forwarding. If that's your group, <a href="/download">download SeedHost</a> and start with <a href="/guides/host-minecraft-server-with-friends">hosting a server with friends</a>. Keep a separate copy of any world you care about, since the app is beta software.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Can you share Minecraft worlds with friends?</summary><p>Yes. A Java world is a folder, and it runs on any PC with the same Minecraft version and mods. The awkward part is deciding whose copy is current, which is what a hosting group handles.</p></details>
+
+<details><summary>How do I transfer a Minecraft server to another computer?</summary><p>Stop the server, copy the whole server folder rather than only the world, then start the same server jar on the new PC. If you move only the world folders, the new PC still needs the server software, the mods and <code>server.properties</code>.</p></details>
+
+<details><summary>Can two people host the same world at the same time?</summary><p>Not safely. Two running copies both write changes, and the worlds drift apart. SeedHost keeps an ownership record so only one PC can host, and it shows you which one that is.</p></details>
+
+<details><summary>Do my friends need SeedHost to play?</summary><p>No. Only people who take a turn hosting install it. Everyone else needs Minecraft Java Edition and the address.</p></details>
+
+<details><summary>What happens when the host closes the game?</summary><p>The server stops with them unless someone else is hosting. The world goes back to the group, and players reconnect when the next person presses Start.</p></details>
+
+<details><summary>Does this work for Bedrock Edition?</summary><p>SeedHost runs Java servers. Bedrock players can join one through Geyser and Floodgate, which the app sets up with a switch. See <a href="/guides/minecraft-java-bedrock-crossplay">Java and Bedrock crossplay</a>.</p></details>

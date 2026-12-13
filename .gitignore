@@ -17,3 +17,4 @@
 /handoff.mp4
 /studio/*.mp4
 /studio/*.pcm
+__pycache__/

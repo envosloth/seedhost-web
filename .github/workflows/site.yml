@@ -110,6 +110,8 @@ jobs:
         run: |
           sleep 2
           SITE=https://seedhost.org node check.cjs
+      - name: Tell search engines what changed (IndexNow)
+        run: python3 tools/indexnow.py
 
   rollback:
     name: Put the previous version back

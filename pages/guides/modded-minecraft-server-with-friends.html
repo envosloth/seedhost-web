@@ -1,0 +1,100 @@
+<!--meta
+title: How to Host a Modded Minecraft Server with Friends
+description: How to host a modded Minecraft server with friends: pick a loader, split server and client mods, share a client pack, and keep every version in step.
+h1: How to host a modded Minecraft server with friends
+lede: A modded server comes down to one rule: everyone runs the same loader, the same game version, and the same client-side mods. Get that right and the rest is setup.
+kind: guide
+updated: 2026-12-13
+primary: how to host a modded minecraft server with friends
+related: /guides/take-turns-hosting-minecraft-server, /guides/minecraft-server-backups, /download
+-->
+<aside class="quick">
+<p>The short version:</p>
+<ul>
+<li>Pick the loader your mods are built for. You can't mix Fabric, Forge and NeoForge mods.</li>
+<li>Server mods go in <code>mods/</code>. Client mods go on each player's launcher.</li>
+<li>Everyone needs the same Minecraft version and the same client mods.</li>
+<li>Send a client pack, or send the pack file you started from.</li>
+<li>SeedHost creates a Fabric server, installs from Modrinth, and exports the client pack.</li>
+</ul>
+</aside>
+
+<h2 id="pick-a-loader">Pick a loader before anything else</h2>
+<p>Every mod is built for one loader and a range of Minecraft versions. A Fabric jar won't load on a Forge server, and a mod built for 1.20.1 won't run on 1.21. Decide the loader first, then build around it.</p>
+<ul>
+<li><strong>Fabric</strong> is small and tends to update quickly when Minecraft releases a new version. Most performance and quality-of-life mods ship Fabric builds.</li>
+<li><strong>Forge</strong> has the longest history and most of the big kitchen-sink packs from older versions.</li>
+<li><strong>NeoForge</strong> is the Forge fork that split off in 2023. Newer Forge-side mods, especially on 1.21 and later, often ship NeoForge builds first.</li>
+<li><strong>Quilt</strong> is a Fabric fork that runs many Fabric mods, with a smaller ecosystem of its own.</li>
+</ul>
+<p>If you have no strong preference, Fabric is a reasonable default for a server you build yourself, because the performance mods people recommend all have Fabric builds.</p>
+
+<h2 id="server-and-client">Server mods and client mods are different jobs</h2>
+<p>Every project on Modrinth lists which side it runs on, and on a server that distinction matters more than people expect.</p>
+<ul>
+<li><strong>Server-side</strong> mods run in the server process. Lithium (tick optimization), chunk pre-generators, claim and economy mods live here. Players don't install them.</li>
+<li><strong>Client-side</strong> mods change what the player sees or how their game runs: Sodium for rendering, Iris for shaders, minimaps, HUD tweaks. The server neither knows nor cares.</li>
+<li><strong>Both sides</strong> is for mods that add content, such as new blocks or mobs. The server needs those blocks defined and the client needs the models and textures.</li>
+</ul>
+<p>Putting Sodium in a server's <code>mods</code> folder doesn't make the server faster. It's a renderer, and a headless server has nothing to render.</p>
+
+<h2 id="matching-versions">Everyone needs matching versions</h2>
+<p>Once a server has mods, a client without them shows a red X next to the server, or connects and dies during login with a message about an incompatible mod list. Nothing is wrong with the server. The client just isn't the same game any more.</p>
+<p>There are two workable ways to keep people in step.</p>
+<ol>
+<li><strong>Send the client pack.</strong> That's a zip of the client mods for your exact loader and Minecraft version. Players unzip it into their launcher's mods folder. It only contains player-side mods, so nobody gets a server mod they can't run.</li>
+<li><strong>Send the pack file.</strong> If you started from a Modrinth modpack, everyone imports the same <code>.mrpack</code> and the launcher builds an identical instance.</li>
+</ol>
+<p>Either way, write the Minecraft version down and don't move it mid-season. "Latest release" is how a group ends up split across two versions after one person clicks update.</p>
+
+<h2 id="performance-mods">Performance mods, server side and client side</h2>
+<p>Server performance is about tick time. Three things move it: less work (fewer loaded chunks and entities), better code (mods like Lithium), and enough memory with sane JVM flags. Turning <code>view-distance</code> and <code>simulation-distance</code> down in <code>server.properties</code> often does more than another mod.</p>
+<p>Client performance is a separate problem. Sodium raises frames per second on the player's machine and does nothing for the server's ticks. If your friends stutter while the server's tick health looks fine, the bottleneck is on their end.</p>
+<p>A common split for a Fabric server: Lithium and Fabric API on the server, Sodium and Iris in the client pack. That gives the server cleaner ticks and the players a smoother picture.</p>
+
+<figure><img src="@@app1.webp@@" alt="SeedHost Mods tab showing Lithium and Fabric API in server mods, and Sodium and Iris Shaders in the client pack" width="1180" height="800"><figcaption>Server mods on one side, client pack on the other. Export client pack hands players only the player-side files. (Sample world.)</figcaption></figure>
+
+<h2 id="import-a-modpack">Importing a modpack instead of building one</h2>
+<p>Assembling a pack mod by mod is fine for five mods and miserable for two hundred. If someone already built the pack you want, import it.</p>
+<p>Modrinth modpacks come as <code>.mrpack</code> files. SeedHost imports one, or a zipped server folder if you already run a modded server somewhere else, and copies it into its own managed folder. Your original download or folder is left exactly as it was.</p>
+<p>Importing a pack doesn't mean everyone else needs the same import. Players still install the pack in their own launcher, and the server still has to be on the same version.</p>
+<p>If two of you take turns hosting the world, everyone who hosts needs the same server mods as well as the same world. <a href="/guides/take-turns-hosting-minecraft-server">Taking turns hosting a Minecraft server</a> covers how the world moves between PCs without the mods getting out of step.</p>
+
+<h2 id="setup-in-seedhost">Setting it up in SeedHost</h2>
+<ol class="steps">
+<li><a href="/download">Download SeedHost</a> for Windows x64 or Linux x64 and run it. You don't need Java up front: the setup guide downloads Mojang's official runtime if you don't have a compatible one.</li>
+<li>In the setup guide, create a <strong>Fabric</strong> server and pick the Minecraft version your mods support.</li>
+<li>Open <strong>Mods</strong> and browse Modrinth. Search, install, and let the dependency step pull in what each mod needs. Fabric API is the usual one.</li>
+<li>Check where files landed. Server mods go to <code>mods/</code>, client-only mods to a separate client pack, and both-sides mods to both.</li>
+<li>Press <strong>Export client pack</strong> and send the file to your friends.</li>
+<li>Run <strong>Optimize server</strong> once the pack works. It sets JVM memory flags for your hardware, tunes <code>server.properties</code>, adds performance mods, and offers a Vanilla to Fabric switch. Undo puts every byte back.</li>
+</ol>
+<p>Downloads are checked against the SHA-512 hash Modrinth publishes, and declared conflicts are reported before anything is installed. Later, <strong>Update all</strong> takes a world backup first and reports what failed rather than skipping it quietly.</p>
+
+<h2 id="friend-cannot-join">When a friend can't join</h2>
+<p>Check these in order. It is nearly always one of them.</p>
+<ul>
+<li>The exact Minecraft version, down to the patch number.</li>
+<li>The same loader. A Fabric client can't join a NeoForge server.</li>
+<li>Client mods installed, and none left over from a different pack.</li>
+<li>The server is running, and the address in their list is the current one.</li>
+<li>Their launcher isn't adding its own mods on top of yours.</li>
+</ul>
+
+<h2 id="limits">Honest limits</h2>
+<p>SeedHost is beta, and beta testing doesn't prove every modpack works. <a href="/guides/minecraft-server-backups">Back up the world</a> before you drop a two-hundred-mod pack on it.</p>
+<p>The setup guide creates Vanilla and Fabric servers itself. Forge, NeoForge, Quilt, Paper and Purpur servers come from importing an existing folder. Mod browsing detects the loader on a best-effort basis, and mod jars you import from elsewhere aren't classified for you, so you place those yourself.</p>
+<p>Windows and Linux x64 only, with no macOS build yet. Mods can run arbitrary code, so only install jars you trust.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Do all players need the same mods on a modded server?</summary><p>They need the same client-side mods and the same Minecraft version. Server-only mods can stay on the server, which is why a client pack that only holds player-side files is enough.</p></details>
+
+<details><summary>Can a friend on Forge join my Fabric server?</summary><p>No. The loader is part of the game the client runs. Everyone has to be on the same loader and version, so pick the one your must-have mods support.</p></details>
+
+<details><summary>What is a server-side mod?</summary><p>A mod that runs in the server process and changes server behavior, like tick optimization or chunk pre-generation. Players don't install it and usually can't tell it's there.</p></details>
+
+<details><summary>How much RAM does a modded Minecraft server need?</summary><p>More than vanilla, and it depends on the pack. A light Fabric setup runs in a few gigabytes, while a large pack wants several times that. SeedHost's Performance tab shows memory use and tick health, and Optimize server sizes the JVM flags to the RAM on your PC.</p></details>
+
+<details><summary>How do I give my friends the client mods?</summary><p>Export the client pack from the Mods tab and send the file. It contains the player-side mods for your loader and version, and nothing that only belongs on the server.</p></details>
+
+<details><summary>Can I add mods to a world I already started?</summary><p>Usually, yes, as long as the mod doesn't need a new world generation setting. Take a backup first, add mods to a stopped server, and have every player install the matching client mods before they reconnect.</p></details>

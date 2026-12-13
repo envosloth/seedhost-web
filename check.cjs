@@ -84,5 +84,24 @@ if(SITE){// Hosting rules: clean URL, redirects, 404 page, cacheable assets, not
   const assets=[...new Set(html.match(/\/assets\/[a-z0-9.-]+/g))];assert.ok(assets.length>=4,u);
   for(const a of assets){const r=await head(a,{method:'HEAD'});assert.equal(r.status,200,a);assert.match(r.headers.get('cache-control')||'',/max-age=31536000/,a+' cache')}}
  const v=await head((await (await head('/download')).text()).match(/data-wide="([^"]+)"/)[1],{headers:{Range:'bytes=0-99'}});assert.equal(v.status,206,'video needs byte ranges');assert.equal(v.headers.get('content-type'),'video/mp4');
+ // Every page in the sitemap: canonical, title, description, one h1, valid structured data, working internal links.
+ const sm=await (await head('/sitemap.xml')).text(),urls=[...sm.matchAll(/<loc>https:\/\/seedhost\.org([^<]*)<\/loc>/g)].map(m=>m[1]);
+ assert.ok(urls.length>=4,'sitemap lists only '+urls.length+' pages');const links=new Set();
+ for(const u of urls){const r=await head(u),html=await r.text();assert.equal(r.status,200,u);
+  assert.ok(html.includes(`<link rel="canonical" href="https://seedhost.org${u}">`),u+' canonical');
+  const title=(html.match(/<title>([^<]*)<\/title>/)||[])[1]||'';assert.ok(title.length>=20&&title.length<=65,u+' title is '+title.length+' chars');
+  const desc=(html.match(/<meta name="description" content="([^"]*)"/)||[])[1]||'';assert.ok(desc.length>=100&&desc.length<=170,u+' description is '+desc.length+' chars');
+  assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,u+' needs exactly one h1');
+  const data=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];assert.ok(data.length,u+' has no structured data');for(const m of data)JSON.parse(m[1]);
+  assert.ok(!/data:/.test(html),'embedded asset in '+u);assert.ok(html.length<70000,u+' is '+html.length+' bytes');assert.match(r.headers.get('cache-control')||'',/no-cache/,u+' cache');
+  for(const m of html.matchAll(/href="(\/[^"#?]*)/g))links.add(m[1])}
+ for(const l of links){const r=await head(l,{method:'HEAD'});assert.equal(r.status,200,'broken link '+l)}
+ for(const [u,to] of [['/guides','/guides/'],['/download/','/download'],['/guides/index.html','/guides/'],['/features.html','/features']]){const r=await head(u);assert.equal(r.status,301,u);assert.equal(new URL(r.headers.get('location'),SITE).pathname,to,u)}
+ for(const u of ['/llms.txt','/4e78e659520d9471f87377fe65610b67.txt'])assert.equal((await head(u)).status,200,u);
+ // Content pages: no sideways scrolling, every image loads, and the phone menu opens.
+ for(const u of urls.filter(u=>u!=='/'&&u!=='/download'))for(const width of [1440,390]){const p=await page({viewport:{width,height:900}});await p.goto(SITE+u);await p.evaluate(()=>document.fonts.ready);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,u+' overflow at '+width);assert.ok(await p.evaluate(()=>Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)),u+' images');
+  if(width===390){await p.click('.menu');assert.ok(await p.locator('#nav a[href="/guides/"]').isVisible(),u+' menu')}await p.close()}
+ console.log('Content pages OK:',urls.length,'pages,',links.size,'internal links');
  console.log('Hosting rules OK')}
 assert.deepEqual(err,[])}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})
