@@ -7,6 +7,7 @@ AddType video/mp4 .mp4
 AddType image/webp .webp
 AddType font/woff2 .woff2
 AddType image/x-icon .ico
+AddCharset utf-8 .html .txt .xml
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -15,12 +16,20 @@ RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://seedhost.org%{REQUEST_URI} [R=301,L]
-# Clean URLs: /download serves download.html; the old .html addresses redirect there.
-RewriteCond %{THE_REQUEST} \s/+download\.html[?\s]
-RewriteRule ^ /download [R=301,L]
-RewriteCond %{THE_REQUEST} \s/+index\.html[?\s]
-RewriteRule ^ / [R=301,L]
-RewriteRule ^download/?$ download.html [L]
+# Clean URLs: /download serves download.html and /guides/x serves guides/x.html.
+# Old .html addresses redirect to the clean form (folder/index.html to folder/); /404.html stays as it is.
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[?\s]
+RewriteRule ^ /%1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+)\.html[?\s]
+RewriteCond %1 !^404$
+RewriteRule ^ /%1 [R=301,L]
+# A trailing slash on a page that is not a folder: /download/ goes to /download.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>

@@ -1,0 +1,99 @@
+<!--meta
+title: Minecraft Java and Bedrock Crossplay Server Setup
+description: Set up Minecraft Java and Bedrock crossplay on one server with Geyser and Floodgate: what each piece does, which types work, and what doesn't translate.
+h1: How to run a Minecraft server for Java and Bedrock players
+lede: Java and Bedrock are separate games on the network side, so a Java server can't accept Bedrock players on its own. Geyser translates between them and Floodgate handles the accounts.
+kind: guide
+updated: 2026-12-13
+primary: minecraft java and bedrock crossplay server
+related: /guides/take-turns-hosting-minecraft-server, /guides/host-minecraft-server-with-friends, /download
+-->
+<aside class="quick">
+<p>The short version:</p>
+<ul>
+<li>Java talks TCP on port 25565. Bedrock talks UDP on 19132.</li>
+<li>Geyser is a plugin or mod that lets Bedrock clients talk to a Java server.</li>
+<li>Floodgate lets Bedrock players join without owning Java Edition.</li>
+<li>Crossplay works by translating, so new versions and modded content lag behind.</li>
+<li>SeedHost turns both on with one switch on Paper, Purpur, Fabric or NeoForge.</li>
+</ul>
+</aside>
+
+<h2 id="why-they-cannot-join">Why a Java server ignores Bedrock players</h2>
+<p>The two editions share a name and a block list, and almost nothing else once you get to the network.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Edition</th><th>Transport</th><th>Default port</th><th>Accounts</th></tr></thead>
+<tbody>
+<tr><td>Java Edition</td><td>TCP</td><td>25565</td><td>Microsoft account with Java Edition</td></tr>
+<tr><td>Bedrock Edition</td><td>UDP</td><td>19132</td><td>Xbox Live</td></tr>
+</tbody>
+</table>
+</div>
+<p>Different transport and different ports mean a Java server listening on TCP 25565 never even sees a Bedrock client knocking on UDP 19132. The account systems are the second wall: a Bedrock player on a phone or a Switch doesn't have a Java account to log in with.</p>
+
+<h2 id="geyser-and-floodgate">What Geyser and Floodgate do</h2>
+<p>Geyser is a plugin on Paper and Purpur, and a mod on Fabric and NeoForge. It listens for Bedrock connections and translates them into the Java protocol. To your server, a Bedrock player looks like an ordinary client. To the player, your server looks like a normal Bedrock server in the list.</p>
+<p>Floodgate is the companion piece for accounts. Without it, Geyser has to log each Bedrock player in through a real Java account, which most of them don't have. Floodgate lets them join with their Xbox identity instead. Java <code>online-mode</code> stays on for everyone else, and the whitelist keeps working.</p>
+<p>Both are free and open source, made by the GeyserMC team, and both are separate from Minecraft itself.</p>
+
+<h2 id="what-does-not-translate">What doesn't translate</h2>
+<p>Geyser does real work, but it is a translator, not a second copy of the game.</p>
+<ul>
+<li><strong>New Minecraft versions.</strong> Geyser has to be updated for each release, so expect a gap after a big update. Your server may be able to run a version that Geyser can't speak yet.</li>
+<li><strong>Modded content.</strong> A Java mod that adds blocks, items or custom screens has nothing on the Bedrock side to draw them with. Vanilla content translates. Custom content often shows up missing, as a placeholder, or not at all.</li>
+<li><strong>Mechanics.</strong> Bedrock and Java already differ on redstone, combat timing and some mob behavior. A farm built for Java may not behave the same for a Bedrock player.</li>
+<li><strong>Small things.</strong> Skins, capes, some HUD elements and a handful of commands behave differently or not at all.</li>
+</ul>
+<p>None of that makes crossplay useless. It means you test the things your group actually does before you commit a season to it.</p>
+
+<h2 id="which-server-types">Which server types can do it</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Server type</th><th>Bedrock players</th><th>What gets installed</th></tr></thead>
+<tbody>
+<tr><td>Paper, Purpur</td><td class="yes">Yes</td><td>Geyser and Floodgate in <code>plugins/</code></td></tr>
+<tr><td>Fabric</td><td class="meh">Yes, newest versions</td><td>Geyser, Floodgate and Fabric API in <code>mods/</code></td></tr>
+<tr><td>NeoForge</td><td class="meh">Yes, newest versions</td><td>Geyser and Floodgate in <code>mods/</code></td></tr>
+<tr><td>Vanilla, Forge, Quilt</td><td class="no">No</td><td>Nothing. The switch is disabled.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Vanilla can't load plugins or mods, so there is nothing to install Geyser into. Forge and Quilt are left out too: SeedHost only installs Geyser on the four types above.</p>
+<p>SeedHost's setup guide creates Vanilla or Fabric servers. A Paper, Purpur or NeoForge server comes from importing one you already run, and the import keeps your original folder untouched.</p>
+<p>On Fabric and NeoForge, Geyser only supports the newest Minecraft versions. If no Geyser build fits your version, SeedHost refuses the switch and changes nothing, rather than installing something that won't start.</p>
+
+<h2 id="turn-it-on">Turning it on in SeedHost</h2>
+<p>You need a server of one of those types first. <a href="/download">Download SeedHost</a> if you haven't, and if this is your first server, start with <a href="/guides/host-minecraft-server-with-friends">hosting a server with friends</a>.</p>
+<ol class="steps">
+<li>Open <strong>Server settings</strong> then <strong>Bedrock players</strong>, or the Public address step in the setup guide. Both are the same switch.</li>
+<li>Turn on <strong>Let Bedrock players join</strong>. SeedHost downloads Geyser and Floodgate from GeyserMC and checks each file against the SHA-256 published for that exact build. A mismatch is refused, and anything added part-way is removed again.</li>
+<li>Note the port. Each world gets its own Bedrock UDP port, derived from its Java port: 19132 for a world on 25565, 19133 for 25566, and so on. That way two worlds on one PC never share a Bedrock port. The console prints "Bedrock players can join on UDP port N".</li>
+<li>On the same network, Bedrock players add a server with this PC's LAN address and that port.</li>
+</ol>
+<p>You can only change the switch while the server is stopped. Turning it off removes Geyser, Floodgate and the config folders they created on first start. The record of what was installed travels with the world, so a <a href="/guides/take-turns-hosting-minecraft-server">group that takes turns hosting</a> keeps the setting when hosting changes hands.</p>
+
+<h2 id="what-bedrock-players-type">What Bedrock players type in</h2>
+<p>Bedrock's Add Server screen has separate fields for address and port. Java players type one address and nothing else, which is why the address gets copied wrong so often when both editions are in the same group.</p>
+<p>If the server has a playit.gg address, SeedHost adds a second tunnel for Bedrock next to the Java one and shows the address and port as separate fields on the server page. The Java address isn't touched, and a Bedrock tunnel failure never stops the server or the Java address.</p>
+
+<h3>Consoles</h3>
+<p>On a console, you can only add a custom server where Minecraft's own server list allows it. Some platforms don't offer that at all, and there's no supported workaround, so check on the platform your friend actually plays on before promising them a slot. Phones, tablets and Windows Bedrock don't have that restriction and add servers by hand.</p>
+
+<h2 id="limits">Honest limits</h2>
+<p>Crossplay in SeedHost is beta. Test it on a spare world before you switch it on for a world people care about, and keep an independent backup.</p>
+<p>SeedHost runs Java servers only. There's no Bedrock-only world to create here. Bedrock players either join your Java server through Geyser or they don't join at all.</p>
+<p>If your group depends on a specific Java mod, check how it looks for a Bedrock player before you build a base around it. Some things translate well, some show as missing blocks, and the answer changes from mod to mod.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Can Java and Bedrock players play on the same Minecraft server?</summary><p>Yes, through Geyser, which translates Bedrock connections into the Java protocol. It works best on a mostly vanilla server, because modded content often has no Bedrock equivalent.</p></details>
+
+<details><summary>Do Bedrock players need a Java account to join?</summary><p>Not with Floodgate. They join with their Xbox Live identity while Java players keep logging in normally. Java <code>online-mode</code> stays on and the whitelist still applies.</p></details>
+
+<details><summary>Is Java and Bedrock crossplay free?</summary><p>Geyser and Floodgate are free and open source, and SeedHost is free too. You supply the PC and the internet connection, and the server runs on hardware you already own.</p></details>
+
+<details><summary>Can my friend on Xbox, Switch or PlayStation join?</summary><p>Only if that platform lets them add a custom server. Some console versions don't offer it at all, and there's no supported way around that. Phones, tablets and Windows Bedrock can add your address and port directly.</p></details>
+
+<details><summary>Does crossplay work with mods?</summary><p>Partly. Geyser translates vanilla blocks, items and entities well. Custom blocks, items and screens from Java mods usually don't appear correctly on Bedrock, so heavily modded servers are a poor fit.</p></details>
+
+<details><summary>What port does Bedrock use?</summary><p>Bedrock uses UDP, with 19132 as the usual default. SeedHost gives each world its own port derived from the Java port, so 19132 for a world on 25565 and 19133 for the next one.</p></details>
