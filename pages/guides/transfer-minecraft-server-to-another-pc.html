@@ -1,0 +1,96 @@
+<!--meta
+title: Transfer a Minecraft Server to Another Computer
+description: Move a Minecraft Java server to a new PC without losing the world: which folders to copy, Paper's split dimensions, Java versions, and sharing worlds.
+h1: How to transfer a Minecraft server to another computer
+lede: Stop the server, copy the whole server folder (not only the world) to the new PC, install the Java version that Minecraft release needs, and start the same server jar there. The world, settings, whitelist and mods all come with it.
+kind: guide
+updated: 2026-12-13
+primary: transfer minecraft server to another computer
+related: /guides/take-turns-hosting-minecraft-server, /guides/minecraft-server-backups, /guides/fabric-server-setup, /download
+-->
+<aside class="quick">
+<p>The short version:</p>
+<ul>
+<li>Stop the server with <code>stop</code> and wait for it to exit. Never copy a running world.</li>
+<li>Copy the entire server folder. The world alone leaves settings, mods and player lists behind.</li>
+<li>On the new PC, use the same server software and Minecraft version, and the Java version that release needs.</li>
+<li>Start it once on the new PC and check the world before you delete anything on the old one.</li>
+<li>If you'll keep moving it back and forth with friends, let an app track which copy is current.</li>
+</ul>
+</aside>
+
+<h2 id="what-to-copy">What's in a server folder, and what matters</h2>
+<p>A Java server keeps everything in one folder. When you move a server, that folder is the unit you move. These are the parts people forget when they copy only the world.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>File or folder</th><th>What it holds</th><th>If you leave it behind</th></tr></thead>
+<tbody>
+<tr><td><code>world/</code> (or whatever <code>level-name</code> says)</td><td>The map, player inventories, advancements</td><td class="no">The server makes a brand new world</td></tr>
+<tr><td><code>server.properties</code></td><td>Port, game mode, difficulty, <code>level-name</code>, <code>online-mode</code>, view distance</td><td class="meh">Defaults come back, and a custom <code>level-name</code> no longer points at your world</td></tr>
+<tr><td><code>whitelist.json</code>, <code>ops.json</code>, <code>banned-players.json</code>, <code>banned-ips.json</code></td><td>Who can join, who is an operator, who is banned</td><td class="meh">Anyone can join, or nobody can, and your admins lose OP</td></tr>
+<tr><td><code>mods/</code> and <code>config/</code></td><td>Mod jars and their settings (Fabric, Forge, NeoForge, Quilt)</td><td class="no">Modded blocks and items can be lost from the world</td></tr>
+<tr><td><code>plugins/</code></td><td>Plugin jars and their data (Paper, Purpur)</td><td class="meh">Claims, homes and economy data are gone</td></tr>
+<tr><td>The server jar and launch script</td><td>The exact server software and version you ran</td><td class="meh">You have to find and download the same build again</td></tr>
+</tbody>
+</table>
+</div>
+<p>Logs, crash reports and cache files don't matter, but copying them does no harm. The simplest rule is the safest one: copy everything.</p>
+
+<h3>Paper's split dimensions</h3>
+<p>Paper used to store the Nether and the End in their own folders. Before Minecraft 26.1, a Paper server keeps the overworld in <code>world</code>, the Nether in <code>world_nether/DIM-1</code> and the End in <code>world_the_end/DIM1</code>, while Vanilla keeps all three inside <code>world</code>.<sup>[1]</sup> If you copy only <code>world</code> from an older Paper server, the Nether and End will look reset on the new PC. PaperMC notes the data isn't lost; the new server just doesn't know where to find it.<sup>[1]</sup></p>
+<p>From 26.1, PaperMC says Paper's world structure is similar to Vanilla's, but going from Paper back to Vanilla still means moving five <code>.dat</code> files, which PaperMC lists in its migration guide.<sup>[1]</sup> Moving Paper to Paper, or Fabric to Fabric, needs none of that if you copy the whole folder.</p>
+
+<h2 id="by-hand">Moving it by hand, safely</h2>
+<ol class="steps">
+<li>Tell players you're moving the server, then type <code>stop</code> in the server console. Wait until the process has exited and the window is closed. A world copied while the server is still writing region files can load with missing chunks.</li>
+<li>Make a backup copy of the folder and keep it on the old PC until the move is done.</li>
+<li>Copy or zip the entire server folder and move it to the new PC with a USB drive, a cloud drive or your network. Unzip it somewhere with a short path you can find again.</li>
+<li>Install the right Java on the new PC (next section), then start the server with the same jar and the same launch command you used before.</li>
+<li>Join it locally, check your base, the Nether and your inventory, and confirm <code>whitelist.json</code> and <code>ops.json</code> came along.</li>
+<li>Give players the new address. A new PC on a different network means a new public address, whether that comes from port forwarding, a VPN or a tunnel such as <a href="/guides/playit-gg-minecraft-server">playit.gg</a>.</li>
+</ol>
+<p>Only delete the old copy once the new server has run a session without problems.</p>
+
+<h2 id="java-and-loader">Match the Java version and the loader</h2>
+<p>The new PC needs the Java version your Minecraft release asks for. Mojang's own version files list it for each release:<sup>[2]</sup></p>
+<ul>
+<li>Minecraft 26.1 to 26.4: Java 25</li>
+<li>Minecraft 1.20.5 to 1.21.11: Java 21</li>
+<li>Minecraft 1.18 to 1.20.4: Java 17</li>
+<li>Minecraft 1.16.5: Java 8</li>
+</ul>
+<p>A server started on the wrong Java usually fails right away with an error about an unsupported class file version. Install the matching version rather than upgrading Minecraft as part of the move. Change one thing at a time.</p>
+<p>The loader has to match as well. Fabric and Forge both use Vanilla's world layout, so the world folder itself moves between them, but Paper can't load Fabric or Forge mods, and a server without the mods that added blocks or items can't load those features.<sup>[1]</sup> Moving a modded server means moving it to the same loader and the same mod versions. If you're starting a Fabric server from scratch instead, <a href="/guides/fabric-server-setup">setting up a Fabric server</a> walks through it.</p>
+
+<h2 id="share-a-world">Copying a world to a friend</h2>
+<p>If a friend wants your single-player world, it lives in the <code>saves</code> folder of your Minecraft install. Zip that world's folder and send it. They unzip it into their own <code>saves</code> folder and it shows up in Singleplayer. The same Minecraft version, and the same mods if the world is modded, avoid surprises.</p>
+<p>To turn a single-player world into a server world, copy its folder into the server folder and set <code>level-name</code> in <code>server.properties</code> to that folder's name, or rename the folder to <code>world</code>.</p>
+<p>The catch with sending copies is that you now have two worlds. If you both keep playing, they drift apart and there is no clean way to merge them. That's fine for a one-time gift. It doesn't work for a world you share week after week, which is the problem <a href="/guides/take-turns-hosting-minecraft-server">taking turns hosting</a> is about.</p>
+
+<h2 id="with-seedhost">Moving a server into SeedHost</h2>
+<p>SeedHost is a free, open source desktop app for running a Minecraft Java server on your own PC. On the new PC it can import the server you already have.</p>
+<ol class="steps">
+<li>Install SeedHost from <a href="/download">the download page</a> (Windows x64 or Linux x64).</li>
+<li>Stop the original server, then press <strong>Import</strong>. Pick the server's <code>.zip</code>, or any file inside the server folder, and the app finds the server's root folder itself. A <code>.mrpack</code> modpack also works.</li>
+<li>SeedHost copies the server into its own managed folder. Your original folder is never modified, so it stays as your fallback.</li>
+<li>Check the detected setup. Paper, Purpur, Fabric, Quilt, Forge and NeoForge layouts are recognized on a best-effort basis. Servers started by a custom script or with several candidate jars need <strong>Advanced launch settings</strong>.</li>
+<li>Press Start and give friends the new address. Signing in with playit.gg once gives the world a public address without port forwarding.</li>
+</ol>
+<figure><img src="@@shot-sending.webp@@" alt="SeedHost showing Sending the world to the group after the host presses Stop" width="1180" height="800"><figcaption>In a hosting group, Stop sends the latest world back to the group so the next friend can start it (sample world).</figcaption></figure>
+<p>If the move is part of an ongoing arrangement, where your friend hosts this week and you host next week, put the world in a <strong>Multi-host group</strong> instead of copying folders. Only one PC can host at a time. When the host presses Stop, the world is sent back to the group, and the next friend presses Start and gets the latest copy, checked against SHA-256 hashes. Players who only play don't need SeedHost at all.</p>
+
+<h2 id="limits">Honest limits</h2>
+<p>SeedHost runs Java Edition servers only and is beta software, so keep an independent backup of any world you care about, and test the import with a copy first. Server type detection is best effort, and it can't prove every modpack runs. Imported mod jars aren't classified for the client pack automatically.</p>
+<p>In a hosting group, the world is stored on the group's home PC between sessions, by default the owner's. That PC has to be reachable for a handoff, unless a PC that stays on runs <strong>Keep this group online</strong>. There's no macOS build yet.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>How do I move my Minecraft server to a new PC?</summary><p>Stop it, copy the whole server folder to the new PC, install the Java version that Minecraft release needs, and start the same jar with the same command. Keep the old copy until the new one has run a session.</p></details>
+<details><summary>Can I just copy the world folder?</summary><p>You can, but you lose <code>server.properties</code>, the whitelist, ops, bans and any mods or plugins. On a Paper server older than 26.1 you also need <code>world_nether</code> and <code>world_the_end</code>, or the Nether and End appear reset.</p></details>
+<details><summary>How do I share a Minecraft world with friends on Java?</summary><p>For a one-time copy, zip the world from your <code>saves</code> folder and send it. To keep playing the same world together, run it as a server that everyone joins, or take turns hosting it so only one copy is ever live.</p></details>
+<details><summary>Will my items and builds transfer to the new server?</summary><p>Yes, if you copy the world after a clean stop and run the same Minecraft version. Player inventories are stored in the world folder. Modded items need the same mods on the new server.</p></details>
+<details><summary>Do I need the same Java version on the new computer?</summary><p>You need the Java version your Minecraft release requires: Java 25 for 26.x, Java 21 for 1.20.5 to 1.21.11, Java 17 for 1.18 to 1.20.4. The exact build doesn't have to match the old PC.</p></details>
+
+<ol class="sources">
+<li><a href="https://docs.papermc.io/paper/migration/">PaperMC docs: Migrating to or from Paper</a>, checked 12 Dec 2026</li>
+<li><a href="https://piston-meta.mojang.com/mc/game/version_manifest_v2.json">Mojang version manifest and per-release version files (javaVersion field)</a>, checked 12 Dec 2026</li>
+</ol>

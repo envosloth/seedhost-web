@@ -1,0 +1,89 @@
+<!--meta
+title: Minecraft LAN Over the Internet (Without Hamachi)
+description: Play a Minecraft Open to LAN world with friends on other networks: Hamachi, ZeroTier, Tailscale and e4mc compared, and when to switch to a real server.
+h1: How to play Minecraft LAN over the internet
+lede: Open to LAN only reaches players on your own home network. To share a LAN world across the internet you need something to carry the connection: a virtual LAN such as Hamachi, ZeroTier or Tailscale, or a mod such as e4mc that gives your LAN world a public address.
+kind: guide
+updated: 2026-12-13
+primary: minecraft lan over internet
+related: /guides/minecraft-server-without-port-forwarding, /compare/e4mc-essential-alternative, /guides/host-minecraft-server-with-friends, /download
+-->
+<aside class="quick">
+<p>The short version:</p>
+<ul>
+<li>Open to LAN turns your game into a temporary server that only your own network can see.</li>
+<li>Virtual LAN apps (Hamachi, ZeroTier, Tailscale) put everyone on one private network. Every player installs the app.</li>
+<li>A LAN tunnel mod such as e4mc gives your world a public address. Only the host installs it.</li>
+<li>Either way, the world is only online while the host is in it.</li>
+<li>If friends want to play when you're not on, you've outgrown LAN and want a real server.</li>
+</ul>
+</aside>
+
+<h2 id="why-lan-stops">Why Open to LAN stops at your router</h2>
+<p>When you press Open to LAN in the pause menu, your own game starts acting as a server on a port it picks or you choose. It announces itself on your local network, which is how players in the same house see it appear in their Multiplayer list.</p>
+<p>That announcement never leaves your network, and your router doesn't let outside connections in to that port. A friend across town has no way to see the world or reach it. The fix is either to make their PC look like it's on your network, or to give your world an address on the internet.</p>
+<p>A LAN world also has limits that no networking trick changes. It's online only while you're in it, it closes when you quit to the title screen, and your game client does the server work on top of rendering your own game. If it crashes, everyone is kicked.</p>
+
+<h2 id="virtual-lan">Option 1: a virtual LAN (Hamachi, ZeroTier, Tailscale)</h2>
+<p>These apps build a private network between PCs over the internet. Once everyone has joined it, your friends' PCs can reach yours as if you were all on one LAN.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>App</th><th>Free plan</th><th>What each friend does</th></tr></thead>
+<tbody>
+<tr><td>Hamachi</td><td class="meh">Free for up to 5 computers in a network<sup>[1]</sup></td><td>Installs Hamachi and joins your network</td></tr>
+<tr><td>ZeroTier</td><td class="yes">Free personal plan: 10 devices, one network<sup>[2]</sup></td><td>Installs ZeroTier and joins your network ID</td></tr>
+<tr><td>Tailscale</td><td class="yes">Free Personal plan: up to 6 users<sup>[3]</sup></td><td>Makes a Tailscale account and accepts a share of your PC<sup>[4]</sup></td></tr>
+</tbody>
+</table>
+</div>
+<p>The steps are similar for all three.</p>
+<ol class="steps">
+<li>The host installs the app, creates a network, and shares the network name, ID or invite with friends.</li>
+<li>Each friend installs the same app and joins. Tailscale's guide for game servers has friends sign up for their own accounts and accept an invite to the shared machine.<sup>[4]</sup></li>
+<li>The host loads the world and presses Open to LAN. Note the port shown in chat.</li>
+<li>If the world doesn't show up in a friend's LAN list, they use Direct Connect with the host's address on the virtual network plus that port, for example <code>100.x.y.z:port</code>.</li>
+</ol>
+<p>The upside is privacy. Nothing is published on the internet, and only people on your network can connect. The downside is the setup on every player's side. Each new friend means another install and another sign-in, and anyone who forgot to connect the app before launching Minecraft sees a world that isn't there.</p>
+<p>Hamachi is the old default for this. It still works, but five computers per free network is a tight cap for a friend group.</p>
+
+<h2 id="lan-mods">Option 2: a mod that gives your LAN world an address</h2>
+<p>e4mc is a mod for the host only. You install it, press Open to LAN as normal, and it shows a public domain next to the local port. Friends paste that domain into Multiplayer with a normal, unmodded client.<sup>[5]</sup> It's open source under the MIT licence and has builds for Fabric, Forge, NeoForge and Quilt.<sup>[6]</sup> Its own description says it exposes a local server to the internet temporarily,<sup>[6]</sup> and that's the right way to think about it.</p>
+<p>playit.gg documents a similar route with a client mod called Playit Companion, which claims a playit agent from inside the game when you open to LAN. playit's own page warns that the mod is no longer maintained by its creator and suggests using a regular agent instead.<sup>[7]</sup></p>
+<p>Essential is a larger client mod with a friends list. Friends can join your world from its Social menu or from a Friends tab in Multiplayer, and since those menus are part of Essential, they need the mod installed too.<sup>[8]</sup> The <a href="/compare/e4mc-essential-alternative">e4mc and Essential comparison</a> goes through both in more detail.</p>
+<p>LAN mods are the fastest way to get a friend into your single-player world tonight. They don't change what a LAN world is: it closes when you leave, and the host's PC carries everything.</p>
+
+<h2 id="which-one">Which one to pick</h2>
+<ul>
+<li>One friend, one evening, you're hosting from your own world: e4mc. Nothing for your friend to install.</li>
+<li>A small, fixed group that wants nothing public: ZeroTier or Tailscale. More setup once, private after that.</li>
+<li>You already use Hamachi and have five or fewer computers: keep using it.</li>
+<li>The group plays a few times a week, or wants to play when you're offline: none of these. Move to a server.</li>
+</ul>
+
+<h2 id="real-server">When to move from LAN to a real server</h2>
+<p>The signs are familiar. Friends message you to ask if you're on so they can play. Your frame rate drops when four people explore at once. Someone loses an evening of building because you closed the game.</p>
+<p>A dedicated server runs separately from your game, stays up when you quit to the menu, and can run on a PC you're not playing on. You still need a way for friends to reach it, and the same choices apply: port forwarding, a VPN, or a tunnel that gives it a public address. <a href="/guides/minecraft-server-without-port-forwarding">Running a server without port forwarding</a> compares those in detail.</p>
+<p>SeedHost is a free, open source desktop app that sets up that server for you on Windows or Linux x64. It creates a Vanilla or Fabric server, downloads the right Java if you don't have it, and can import a server you already run. Signing in once with playit.gg gives the world a public address, so friends need nothing but Minecraft and the address. Nobody installs Hamachi or a VPN app, and your router settings stay as they are.</p>
+<p>It also covers the problem a LAN world can't: the world being tied to one person. In a hosting group, friends take turns hosting the same world on their own PCs, and only one copy runs at a time. <a href="/guides/host-minecraft-server-with-friends">Hosting a server with friends</a> walks through the setup, or you can go straight to <a href="/download">the download page</a>.</p>
+
+<h2 id="limits">Honest limits</h2>
+<p>A server still needs a PC that's on while people play. With SeedHost that's the host's PC, or a PC that stays on with <strong>Keep this group online</strong> turned on. SeedHost runs Java servers only, is beta software, and has no macOS build yet. If you play Bedrock, or nobody has a PC that can stay on, a LAN world with e4mc, Realms or a rented host may suit you better.</p>
+<p>The free plans and limits above are the providers' own and can change, so check their pages before you plan around them.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Can you play Minecraft LAN on different networks?</summary><p>Not with Open to LAN alone. Friends on another network need a virtual LAN app such as ZeroTier, Tailscale or Hamachi, or the host needs a mod like e4mc that gives the world a public address.</p></details>
+<details><summary>How do I play Minecraft LAN without Hamachi?</summary><p>Use ZeroTier or Tailscale for a private network, or install e4mc on the host so friends can join with a public domain and no extra software. For regular play, run a server with a tunnel address instead.</p></details>
+<details><summary>Is there a mod for Open to LAN over the internet?</summary><p>Yes. e4mc gives your LAN world a public domain when you press Open to LAN, and only the host installs it. Essential also lets friends join your world, but everyone needs the mod.</p></details>
+<details><summary>Can I make a Minecraft server without Hamachi?</summary><p>Yes. Run a regular server and give it a public address with port forwarding or a tunnel such as playit.gg. Players then connect with the address and install nothing.</p></details>
+<details><summary>Why can't my friend see my LAN world over ZeroTier or Hamachi?</summary><p>The LAN list depends on a local broadcast that doesn't always cross a virtual network. Have them use Direct Connect with your address on the virtual network and the port Minecraft showed when you opened to LAN.</p></details>
+
+<ol class="sources">
+<li><a href="https://www.vpn.net/">VPN.net: Hamachi by LogMeIn</a>, checked 12 Dec 2026</li>
+<li><a href="https://www.zerotier.com/pricing/">ZeroTier pricing</a>, checked 12 Dec 2026</li>
+<li><a href="https://tailscale.com/pricing">Tailscale pricing</a>, checked 12 Dec 2026</li>
+<li><a href="https://tailscale.com/docs/use-cases/personal-or-at-home-use/share-private-game-server">Tailscale docs: Share a private game server with friends</a>, checked 12 Dec 2026</li>
+<li><a href="https://e4mc.link/">e4mc</a>, checked 12 Dec 2026</li>
+<li><a href="https://modrinth.com/mod/e4mc">e4mc on Modrinth</a>, checked 12 Dec 2026</li>
+<li><a href="https://playit.gg/support/playit-companion-mc-java-plugin-and-mod/">playit.gg: Setting up Minecraft LAN using the mod</a>, checked 12 Dec 2026</li>
+<li><a href="https://essential.gg/wiki/play-together">Essential wiki: Play Together</a>, checked 12 Dec 2026</li>
+</ol>

@@ -33,8 +33,10 @@ ASSET = r'@@([a-z0-9.-]+\.(?:webp|png|woff2|mp4))@@'
 PAGES = [('home.html', 'index.html', '/'), ('get.html', 'download.html', '/download')]
 GUIDE_ORDER = ['host-minecraft-server-with-friends', 'minecraft-server-without-port-forwarding',
                'take-turns-hosting-minecraft-server', 'keep-minecraft-server-online',
-               'modded-minecraft-server-with-friends', 'minecraft-java-bedrock-crossplay', 'minecraft-server-backups']
-COMPARE_ORDER = ['aternos-alternative', 'realms-alternative', 'e4mc-essential-alternative']
+               'modded-minecraft-server-with-friends', 'minecraft-java-bedrock-crossplay', 'minecraft-server-backups',
+               'playit-gg-minecraft-server', 'play-minecraft-lan-over-internet', 'fabric-server-setup',
+               'transfer-minecraft-server-to-another-pc']
+COMPARE_ORDER = ['aternos-alternative', 'realms-alternative', 'e4mc-essential-alternative', 'minecraft-server-managers']
 TODAY = date.today().isoformat()
 
 

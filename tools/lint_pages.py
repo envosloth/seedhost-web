@@ -11,8 +11,9 @@ import re, sys
 ROOT = Path(__file__).resolve().parent.parent
 GUIDES = ['host-minecraft-server-with-friends', 'minecraft-server-without-port-forwarding', 'keep-minecraft-server-online',
           'take-turns-hosting-minecraft-server', 'modded-minecraft-server-with-friends', 'minecraft-java-bedrock-crossplay',
-          'minecraft-server-backups']
-COMPARE = ['aternos-alternative', 'realms-alternative', 'e4mc-essential-alternative']
+          'minecraft-server-backups', 'playit-gg-minecraft-server', 'transfer-minecraft-server-to-another-pc',
+          'play-minecraft-lan-over-internet', 'fabric-server-setup']
+COMPARE = ['aternos-alternative', 'realms-alternative', 'e4mc-essential-alternative', 'minecraft-server-managers']
 PATHS = {'/', '/download', '/features', '/guides/'} | {f'/guides/{s}' for s in GUIDES} | {f'/compare/{s}' for s in COMPARE}
 ASSETS = {'app0.webp', 'app1.webp', 'app2.webp', 'shot-group.webp', 'shot-waiting.webp', 'shot-sending.webp',
           'shot-library.webp', 'shot-console.webp', 'seed.png'}
