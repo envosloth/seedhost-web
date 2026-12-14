@@ -4,7 +4,8 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
 const SITE=process.env.SITE,home=SITE?SITE+'/':pathToFileURL(__dirname+'/index.html').href,get=SITE?SITE+'/download':pathToFileURL(__dirname+'/download.html').href,DL=SITE?'/download':'download.html',REL='https://github.com/seedhost/seedhost/releases/download/v0.9.6-beta/';
 const MINE={win32:'win',linux:'linux',darwin:'mac'}[process.platform];
 const opened=p=>p.evaluate(()=>Array.from(document.querySelectorAll('.tab')).findIndex(t=>t.getAttribute('aria-expanded')==='true'));
-(async()=>{const b=await chromium.launch(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{});const err=[];const page=async o=>{const p=await b.newPage(o);p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400)err.push(r.status()+' '+r.url())});p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText))err.push('failed '+r.url())});p.setDefaultTimeout(4000);return p};try{
+const LOCAL=!SITE||/^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(SITE),EXT_ANALYTICS=/^https:\/\/(static\.cloudflareinsights\.com|cloudflareinsights\.com|gc\.zgo\.at|[a-z0-9-]+\.goatcounter\.com)\//;
+(async()=>{const b=await chromium.launch(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{});const err=[];const page=async o=>{const p=await b.newPage(o);p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push(r.status()+' '+r.url())});p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText)&&!(LOCAL&&EXT_ANALYTICS.test(r.url())))err.push('failed '+r.url())});p.setDefaultTimeout(4000);return p};try{
 // ---------- Download page ----------
 assert.ok(SITE||fs.existsSync(__dirname+'/download.html'),'download.html missing');
 {const p=await page({viewport:{width:1440,height:900}});await p.goto(get);

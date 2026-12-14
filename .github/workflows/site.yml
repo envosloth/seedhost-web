@@ -44,6 +44,11 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chrome
       - name: Build
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
+          GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}
         run: python build.py
       - name: Check the standalone pages
         run: node check.cjs

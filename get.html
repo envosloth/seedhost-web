@@ -50,7 +50,9 @@
 .install ol{list-style:decimal}.install ul{list-style:disc}
 .install li{position:static;counter-increment:none;padding:0 0 0 3px;margin-bottom:8px}.install li:before{content:none}
 .install li::marker{color:#6f807a}
-.install code{font:13.5px var(--mono);color:#e6efeb;background:#ffffff0d;padding:1px 6px;border-radius:5px}
+.install code{font:13.5px var(--mono);color:#e6efeb;background:#ffffff0d;padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.install .pkg{margin-top:12px;font-size:13.5px;color:var(--dim);line-height:1.6}
+.install .pkg a{color:var(--mint)}
 .install .note{margin-top:12px;font-size:13.5px;color:#93a59f;border-left:2px solid #f2b84b80;padding-left:11px}
 @media(max-width:1219px){
  .dl{min-height:0}.dlgrid{display:contents}.pitch{display:contents}
@@ -102,7 +104,7 @@
 </section>
 <section class="wrap zone install" id="install">
 <div><div class="label">After you download</div><h2>Up and running in a minute.</h2></div>
-<div><h3><svg><use href="#os-win"/></svg>Windows</h3><ol><li>Extract the ZIP to a folder you keep.</li><li>Run <code>SeedHost.exe</code>.</li></ol><p class="note">The beta isn’t code-signed yet. If Windows shows a SmartScreen warning, choose More info, then Run anyway.</p></div>
+<div><h3><svg><use href="#os-win"/></svg>Windows</h3><ol><li>Extract the ZIP to a folder you keep.</li><li>Run <code>SeedHost.exe</code>.</li></ol><p class="pkg">Or install via <a href="https://github.com/seedhost/scoop-bucket">Scoop</a>: <code>scoop bucket add seedhost https://github.com/seedhost/scoop-bucket</code> then <code>scoop install seedhost</code>.</p><p class="note">The beta isn’t code-signed yet. If Windows shows a SmartScreen warning, choose More info, then Run anyway.</p></div>
 <div><h3><svg><use href="#os-linux"/></svg>Linux</h3><ol><li>Extract the tar.gz.</li><li>Run <code>./seedhost-launch.sh</code>, or <code>./install-launcher.sh</code> to add it to your app menu.</li></ol><p class="note">Needs a desktop keyring such as GNOME Keyring. SeedHost won’t store keys in plain text.</p></div>
 <div><h3><svg><use href="#friends"/></svg>Hosting with friends</h3><ul><li>Install the same version on every PC that hosts.</li><li>Keep your own backups of worlds you care about.</li><li>For handoffs, keep the device that stores the group world online.</li><li>Update later from Settings → App → Updates.</li></ul></div>
 </section>

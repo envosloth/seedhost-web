@@ -56,3 +56,17 @@ SITE=http://127.0.0.1:8765 node check.cjs   # same checks plus the hosting rules
 
 Actions → **Site** → **Run workflow** → `rollback` puts the previous live version back (each further run
 goes one version further back). Also revert the bad commit on `main`, or the next merge publishes it again.
+
+## Analytics & Search Console
+
+`build.py` supports cookie-free analytics and webmaster verification with zero code changes via GitHub
+Repository Variables (**Settings → Secrets and variables → Actions → Variables**):
+
+| Variable | Format | What it adds to `dist/` |
+| --- | --- | --- |
+| `CF_BEACON_TOKEN` | 32-char hex token | Cloudflare Web Analytics cookie-free beacon (`static.cloudflareinsights.com`) |
+| `GOATCOUNTER_SITE` | subdomain (e.g. `seedhost`) | GoatCounter cookie-free counter (`https://<site>.goatcounter.com`) |
+| `GOOGLE_SITE_VERIFICATION` | Google Search Console HTML tag value | `<meta name="google-site-verification" content="...">` |
+| `BING_SITE_VERIFICATION` | Bing Webmaster `msvalidate.01` hex code | `<meta name="msvalidate.01" content="...">` |
+
+Unset variables emit nothing. After setting a variable, trigger **Actions → Site → Run workflow → publish**.

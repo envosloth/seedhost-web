@@ -15,7 +15,7 @@ python build.py --draft      same, but only warns about links to pages that don'
 from pathlib import Path
 from datetime import date
 from html import escape, unescape
-import base64, hashlib, io, json, re, shutil, sys
+import base64, hashlib, io, json, os, re, shutil, sys
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'tools'))
@@ -313,17 +313,40 @@ def social(path, title):
             f'<meta name="twitter:card" content="summary_large_image">')
 
 
+def analytics_tags():
+    """Optional verification meta tags and cookie-free analytics from build env vars (hosted dist/ only)."""
+    head_extra, body_extra = '', ''
+    g = os.environ.get('GOOGLE_SITE_VERIFICATION', '').strip()
+    if g and re.fullmatch(r'[A-Za-z0-9_-]{10,128}', g):
+        head_extra += f'<meta name="google-site-verification" content="{g}">'
+    b = os.environ.get('BING_SITE_VERIFICATION', '').strip()
+    if b and re.fullmatch(r'[A-Fa-f0-9]{16,64}', b):
+        head_extra += f'<meta name="msvalidate.01" content="{b}">'
+    cf = os.environ.get('CF_BEACON_TOKEN', '').strip()
+    if cf and re.fullmatch(r'[a-f0-9]{32}', cf):
+        body_extra += f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token":"{cf}"}}\'></script>'
+    gc = os.environ.get('GOATCOUNTER_SITE', '').strip()
+    if gc and re.fullmatch(r'[a-z0-9-]{2,63}', gc):
+        body_extra += f'<script data-goatcounter="https://{gc}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+    return head_extra, body_extra
+
+
+HEAD_VERIFY, BODY_ANALYTICS = analytics_tags()
+
+
 def finish(page, path, name):
     """Resolve includes and assets, add head tags, check and write a hosted page."""
     page = re.sub(r'@@([a-z0-9.-]+)@@', include, page)
     page = re.sub(ASSET, link, page).replace('<!-- Manrope license: @@LICENSE@@ -->', notice)
     page = (page.replace('href="download.html"', 'href="/download"')
                 .replace('href="index.html#', 'href="/#').replace('href="index.html"', 'href="/"'))
-    head_tags = FONT_HEAD
+    head_tags = FONT_HEAD + HEAD_VERIFY
     if path:
         title = re.search(r'property="og:title" content="([^"]+)"', page)[1]
         head_tags += social(path, unescape(title))
     page = page.replace('<link rel="icon"', head_tags + '<link rel="icon"', 1)
+    if BODY_ANALYTICS:
+        page = page.replace('</body>', BODY_ANALYTICS + '</body>', 1)
     check(name, page)
     assert 'data:' not in page and 'index.html' not in page and 'download.html' not in page, name
     out = dist / (name if path is None else ('index.html' if path == '/' else path.strip('/') + ('/index.html' if path.endswith('/') else '.html')))
