@@ -1,0 +1,147 @@
+<!--tool
+title: Minecraft JVM Flags Generator (Aikar's G1GC) | SeedHost
+description: Generate tuned Aikar's G1GC JVM flags and ready-to-run Windows start.bat or Linux start.sh scripts for your Minecraft Java server.
+h1: Minecraft JVM flags generator
+lede: Build tuned G1GC flags (Aikar's flags plus Java 25 compact object headers) and download a ready-to-run start script for Windows or Linux.
+updated: 2026-12-13
+related: /tools/minecraft-ram-calculator, /tools/server-properties-generator, /guides/fabric-server-setup
+-->
+<div class="tool-grid">
+  <section class="tool-card" aria-labelledby="jvm-in">
+    <h2 id="jvm-in">Server launch options</h2>
+    <div class="field">
+      <div class="field-row"><label for="jvm-ram">Allocated RAM</label><span class="val" id="jvm-ram-v">4 GB (4096M)</span></div>
+      <input id="jvm-ram" type="range" min="1024" max="24576" step="512" value="4096">
+      <span class="help">At 12 GB or above, G1GC new-gen and region sizes scale up automatically.</span>
+    </div>
+    <div class="field">
+      <label for="jvm-java">Java version</label>
+      <select id="jvm-java">
+        <option value="21" selected>Java 21 (Minecraft 1.20.5 – 1.21.x)</option>
+        <option value="25">Java 25+ (adds Compact Object Headers)</option>
+        <option value="17">Java 17 (Minecraft 1.18 – 1.20.4)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="jvm-jar">Server JAR filename</label>
+      <input id="jvm-jar" type="text" value="server.jar" maxlength="120" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="jvm-fmt">Output format</label>
+      <select id="jvm-fmt">
+        <option value="bat" selected>Windows batch script (start.bat)</option>
+        <option value="sh">Linux / macOS shell script (start.sh)</option>
+        <option value="raw">Flags only</option>
+      </select>
+    </div>
+    <div class="checks">
+      <label class="check"><input id="jvm-nogui" type="checkbox" checked>Include nogui</label>
+      <label class="check"><input id="jvm-pretouch" type="checkbox">AlwaysPreTouch (dedicated boxes only)</label>
+      <label class="check"><input id="jvm-restart" type="checkbox">Auto-restart loop on crash</label>
+    </div>
+  </section>
+
+  <section class="tool-card accent" aria-labelledby="jvm-out">
+    <h2 id="jvm-out">Generated start command</h2>
+    <div class="sub-num" id="jvm-tier">Standard heap profile (&lt; 12 GB): G1HeapRegionSize=8M</div>
+    <div class="codebox"><pre id="jvm-code"></pre></div>
+    <div class="tool-actions">
+      <button type="button" class="btn" id="jvm-copy">Copy</button>
+      <button type="button" class="btn alt" id="jvm-dl">Download start.bat</button>
+    </div>
+    <div class="copy-status" id="jvm-status" role="status" aria-live="polite"></div>
+    <div class="callout">Need help choosing the RAM number? Run the <a href="/tools/minecraft-ram-calculator">Minecraft RAM Calculator</a> first, or let <a href="/download">SeedHost</a> apply these exact flags automatically with one-click Undo.</div>
+  </section>
+</div>
+
+<article class="prose">
+  <h2 id="why-flags">Why these flags reduce Minecraft lag spikes</h2>
+  <p>Minecraft creates and discards huge numbers of short-lived objects every tick (chunks, entities, block updates). Default Java garbage collection waits until memory fills up, which causes multi-second freeze spikes. Aikar's G1GC tuning enlarges the young generation (<code>G1NewSizePercent</code> and <code>G1MaxNewSizePercent</code>) so short-lived objects are cleared quickly without full stop-the-world pauses.</p>
+  <p>Notice that <strong>AlwaysPreTouch</strong> is off by default here: pre-touching reserves all heap pages up front, which helps dedicated servers but takes RAM away from a home PC before the world even needs it. On Java 25 and newer, adding <code>-XX:+UseCompactObjectHeaders</code> trims per-object memory overhead across the whole server.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <details><summary>Should Xms and Xmx be the same value?</summary><p>Yes. Setting <code>-Xms</code> equal to <code>-Xmx</code> stops Java from repeatedly resizing the heap during gameplay, which prevents stutter spikes when players explore new chunks.</p></details>
+  <details><summary>What changes when I allocate 12 GB or more?</summary><p>For heaps of 12 GB or larger, G1GC works better with larger 16 MB regions (<code>-XX:G1HeapRegionSize=16M</code>), 40–50% new-gen sizing, and an IHOP of 20. This generator adjusts those automatically.</p></details>
+  <details><summary>Do these flags work with Fabric, Paper, Purpur, Forge and NeoForge?</summary><p>Yes. Every modern Minecraft Java server loader runs on the same HotSpot JVM and benefits from tuned G1GC flags. For Forge and NeoForge, put the flags into <code>user_jvm_args.txt</code> using the "Flags only" output format.</p></details>
+  <details><summary>How do I make start.sh runnable on Linux?</summary><p>Save the downloaded file next to your server JAR, then run <code>chmod +x start.sh &amp;&amp; ./start.sh</code> in a terminal.</p></details>
+</article>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const initRam = Number(params.get('ram'));
+  if (Number.isFinite(initRam) && initRam >= 1024 && initRam <= 24576) $('jvm-ram').value = String(Math.round(initRam / 512) * 512);
+  const initJar = (params.get('jar') || '').replace(/[^A-Za-z0-9._-]/g, '');
+  if (initJar) $('jvm-jar').value = initJar;
+
+  function flagsFor(mib, javaVer, pretouch) {
+    const big = mib >= 12288;
+    const f = [
+      '-Xms' + mib + 'M', '-Xmx' + mib + 'M',
+      '-XX:+UseG1GC', '-XX:+ParallelRefProcEnabled', '-XX:MaxGCPauseMillis=200',
+      '-XX:+UnlockExperimentalVMOptions', '-XX:+DisableExplicitGC',
+      ...(pretouch ? ['-XX:+AlwaysPreTouch'] : []),
+      '-XX:G1NewSizePercent=' + (big ? 40 : 30),
+      '-XX:G1MaxNewSizePercent=' + (big ? 50 : 40),
+      '-XX:G1HeapRegionSize=' + (big ? '16M' : '8M'),
+      '-XX:G1ReservePercent=' + (big ? 15 : 20),
+      '-XX:G1HeapWastePercent=5',
+      '-XX:G1MixedGCCountTarget=4',
+      '-XX:InitiatingHeapOccupancyPercent=' + (big ? 20 : 15),
+      '-XX:G1MixedGCLiveThresholdPercent=90',
+      '-XX:G1RSetUpdatingPauseTimePercent=5',
+      '-XX:SurvivorRatio=32',
+      '-XX:+PerfDisableSharedMem',
+      '-XX:MaxTenuringThreshold=1'
+    ];
+    if (javaVer >= 25) f.push('-XX:+UseCompactObjectHeaders');
+    return f;
+  }
+
+  function render() {
+    const mib = Number($('jvm-ram').value);
+    const gb = mib % 1024 === 0 ? (mib / 1024) : (mib / 1024).toFixed(1);
+    $('jvm-ram-v').textContent = gb + ' GB (' + mib + 'M)';
+    const javaVer = Number($('jvm-java').value);
+    const jar = ($('jvm-jar').value || 'server.jar').replace(/[^A-Za-z0-9._-]/g, '') || 'server.jar';
+    const fmt = $('jvm-fmt').value;
+    const nogui = $('jvm-nogui').checked;
+    const pretouch = $('jvm-pretouch').checked;
+    const restart = $('jvm-restart').checked;
+    const flags = flagsFor(mib, javaVer, pretouch);
+
+    $('jvm-tier').textContent = (mib >= 12288 ? 'Large heap profile (>= 12 GB): G1HeapRegionSize=16M, NewSize 40-50%' : 'Standard heap profile (< 12 GB): G1HeapRegionSize=8M, NewSize 30-40%') + (javaVer >= 25 ? ' + CompactObjectHeaders' : '');
+    const cmd = 'java ' + flags.join(' ') + ' -jar ' + jar + (nogui ? ' nogui' : '');
+    let out = cmd;
+    if (fmt === 'raw') {
+      out = flags.join('\n');
+      $('jvm-dl').textContent = 'Download user_jvm_args.txt';
+    } else if (fmt === 'bat') {
+      out = restart
+        ? '@echo off\r\n:loop\r\n' + cmd + '\r\necho Server stopped. Restarting in 5 seconds (Ctrl+C to cancel)...\r\ntimeout /t 5 /nobreak >nul\r\ngoto loop\r\n'
+        : '@echo off\r\n' + cmd + '\r\npause\r\n';
+      $('jvm-dl').textContent = 'Download start.bat';
+    } else {
+      out = restart
+        ? '#!/usr/bin/env bash\nwhile true; do\n  ' + cmd + '\n  echo "Server stopped. Restarting in 5 seconds (Ctrl+C to cancel)..."\n  sleep 5\ndone\n'
+        : '#!/usr/bin/env bash\n' + cmd + '\n';
+      $('jvm-dl').textContent = 'Download start.sh';
+    }
+    $('jvm-code').textContent = out;
+  }
+
+  for (const id of ['jvm-ram','jvm-java','jvm-jar','jvm-fmt','jvm-nogui','jvm-pretouch','jvm-restart']) $(id).addEventListener('input', render);
+  $('jvm-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('jvm-code').textContent); $('jvm-status').textContent = 'Copied to clipboard.'; }
+    catch { $('jvm-status').textContent = 'Select and copy the text above.'; }
+  });
+  $('jvm-dl').addEventListener('click', () => {
+    const fmt = $('jvm-fmt').value;
+    const name = fmt === 'bat' ? 'start.bat' : fmt === 'sh' ? 'start.sh' : 'user_jvm_args.txt';
+    const blob = new Blob([$('jvm-code').textContent], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    $('jvm-status').textContent = 'Downloaded ' + name + '.';
+  });
+  render();
+})();
+</script>

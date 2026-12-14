@@ -1,7 +1,7 @@
 # seedhost.org
 
 Source for the SeedHost website, <https://seedhost.org>. The app itself lives in
-[envosloth/seedhost](https://github.com/envosloth/seedhost).
+[seedhost/seedhost](https://github.com/seedhost/seedhost).
 
 ## Making a change
 

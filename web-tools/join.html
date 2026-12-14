@@ -1,0 +1,59 @@
+<!--tool
+title: Join a Minecraft Hosting Group | SeedHost
+description: Invited to a SeedHost Minecraft world? Players join from Minecraft with the address; co-hosts download SeedHost free for Windows or Linux.
+h1: Join your friend's Minecraft world
+lede: Whether you are just joining to play or taking turns hosting the world, here is the fastest way in.
+updated: 2026-12-13
+related: /download, /guides/take-turns-hosting-minecraft-server, /guides/host-minecraft-server-with-friends
+-->
+<div class="join-split">
+  <section class="join-card primary" aria-labelledby="cohost-h">
+    <div class="label">Taking turns hosting</div>
+    <h2 id="cohost-h">Download SeedHost to co-host</h2>
+    <p>Install the same beta version as your friend. Once you join their hosting group, you can press Start whenever they stop and run the latest verified copy on your PC.</p>
+    <div class="join-dl">
+      <a id="join-win" class="btn" href="https://github.com/seedhost/seedhost/releases/download/v0.9.6-beta/SeedHost-0.9.6-beta-win32-x64.zip"><svg><use href="#down"/></svg>Download for Windows</a>
+      <a id="join-linux" class="btn alt" href="https://github.com/seedhost/seedhost/releases/download/v0.9.6-beta/SeedHost-0.9.6-beta-linux-x64.tar.gz"><svg><use href="#down"/></svg>Download for Linux</a>
+    </div>
+    <p class="help" id="join-os-note">Free, open-source (MIT) · v0.9.6-beta · Windows x64 and Linux x64 (macOS coming soon). <a href="/download">All downloads &amp; checksums</a>.</p>
+    <ol>
+      <li>Extract the archive and open <strong>SeedHost</strong> (<code>SeedHost.exe</code> on Windows, <code>./seedhost-launch.sh</code> on Linux).</li>
+      <li>Open <strong>Friends</strong> to accept your friend's hosting invitation, or paste the single-use invite code they shared.</li>
+      <li>When nobody else is hosting, press <strong>Start server</strong> to pull the latest SHA-256 verified world and host from your PC.</li>
+    </ol>
+  </section>
+  <section class="join-card" aria-labelledby="player-h">
+    <div class="label">Just playing</div>
+    <h2 id="player-h">Players do not need SeedHost</h2>
+    <p>If you only want to join the world and never plan to host it on your computer, you do not need to install SeedHost at all.</p>
+    <ol>
+      <li>Open <strong>Minecraft Java Edition</strong> on the matching game version (or Bedrock Edition if your host turned on Bedrock crossplay).</li>
+      <li>If the world uses client mods (like Sodium or Iris), install the client pack ZIP your host exported from SeedHost.</li>
+      <li>Go to <strong>Multiplayer → Add Server</strong>, paste the join address your friend sent (for example a <code>.joinmc.link</code> address), and connect.</li>
+    </ol>
+  </section>
+</div>
+<article class="prose">
+  <h2 id="faq">Common questions</h2>
+  <details><summary>Is SeedHost safe and free?</summary><p>Yes. SeedHost is free, MIT-licensed open-source software on <a href="https://github.com/seedhost/seedhost">GitHub</a>. It runs your Minecraft server directly on your own computers without cloud fees. Because beta builds are not code-signed yet, Windows SmartScreen may show a warning; choose More info, then Run anyway, or verify <code>SHA256SUMS.txt</code> on <a href="/download">the download page</a>.</p></details>
+  <details><summary>Can two friends accidentally start the world at the same time?</summary><p>No. SeedHost keeps an ownership record so only one PC can host at a time. While your friend is hosting, the Start button shows who is currently hosting and waits until they stop and sync the world back.</p></details>
+  <details><summary>Do I need to configure my router or port forward?</summary><p>No. SeedHost integrates with playit.gg so friends join over a public address without touching router settings or installing VPN tools like Hamachi.</p></details>
+  <details><summary>What if I have a Mac?</summary><p>macOS builds are not available yet. You can still play on any SeedHost server from Minecraft on macOS using the server's join address.</p></details>
+</article>
+<script>
+(function(){
+  const p = new URLSearchParams(location.search);
+  const w = (p.get('world') || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 60);
+  if (w) {
+    const h1 = document.querySelector('h1');
+    if (h1) h1.textContent = 'Join "' + w + '" on SeedHost';
+  }
+  const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
+  const isLinux = /linux|x11|cros/i.test(ua) && !/android/i.test(navigator.userAgent);
+  const winBtn = document.getElementById('join-win'), linBtn = document.getElementById('join-linux');
+  if (isLinux && winBtn && linBtn) {
+    linBtn.classList.remove('alt'); winBtn.classList.add('alt');
+    linBtn.parentNode.prepend(linBtn);
+  }
+})();
+</script>

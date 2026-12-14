@@ -23,8 +23,8 @@ from lint_pages import lint, parse_meta  # noqa: E402
 
 root = Path(__file__).resolve().parent
 SITE = 'https://seedhost.org'
-VERSION = '0.9.5-beta'
-REPO = 'https://github.com/envosloth/seedhost'
+VERSION = '0.9.6-beta'
+REPO = 'https://github.com/seedhost/seedhost'
 INDEXNOW_KEY = '4e78e659520d9471f87377fe65610b67'
 DRAFT = '--draft' in sys.argv
 MIME = {'.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4'}
@@ -36,7 +36,8 @@ GUIDE_ORDER = ['host-minecraft-server-with-friends', 'minecraft-server-without-p
                'modded-minecraft-server-with-friends', 'minecraft-java-bedrock-crossplay', 'minecraft-server-backups',
                'playit-gg-minecraft-server', 'play-minecraft-lan-over-internet', 'fabric-server-setup',
                'transfer-minecraft-server-to-another-pc']
-COMPARE_ORDER = ['aternos-alternative', 'realms-alternative', 'e4mc-essential-alternative', 'minecraft-server-managers']
+COMPARE_ORDER = ['aternos-alternative', 'minehut-alternative', 'exaroton-alternative', 'realms-alternative',
+                 'e4mc-essential-alternative', 'feather-client-alternative', 'minecraft-server-managers']
 TODAY = date.today().isoformat()
 
 
@@ -99,21 +100,50 @@ def ordered(section, order):
     return found + extra
 
 
+TOOL_PAGES = [
+    ('web-tools/join.html', '/join', 'join.html'),
+    ('web-tools/ram.html', '/tools/minecraft-ram-calculator', 'tools/minecraft-ram-calculator.html'),
+    ('web-tools/jvm.html', '/tools/jvm-flags-generator', 'tools/jvm-flags-generator.html'),
+    ('web-tools/props.html', '/tools/server-properties-generator', 'tools/server-properties-generator.html'),
+]
+
+
+def parse_tool(text):
+    m = re.match(r'\s*<!--tool\n(.*?)\n-->\n', text, re.S)
+    assert m, 'missing <!--tool ... --> block'
+    meta = {}
+    for line in m[1].splitlines():
+        if line.strip():
+            k, _, v = line.partition(':')
+            meta[k.strip()] = v.strip()
+    return meta, text[m.end():]
+
+
+tools_meta = {}
+for src, url_path, out_file in TOOL_PAGES:
+    tm, tb = parse_tool((root / src).read_text(encoding='utf8'))
+    tools_meta[url_path] = {'path': url_path, 'file': out_file, 'meta': tm, 'body': tb}
+
+
 guides, compares = ordered('guides', GUIDE_ORDER), ordered('compare', COMPARE_ORDER)
 TITLES = {'/': 'SeedHost home', '/download': 'Download SeedHost', '/guides/': 'Minecraft server guides',
-          **{p: c['meta']['h1'] for p, c in content.items()}}
+          '/tools/': 'Free Minecraft server tools',
+          **{p: c['meta']['h1'] for p, c in content.items()},
+          **{p: t['meta']['h1'] for p, t in tools_meta.items()}}
 DESCS = {'/download': 'Free for Windows x64 and Linux x64. Install in a minute and set up your first world.',
          '/guides/': 'Step-by-step guides for hosting Minecraft with friends on your own PCs.',
-         **{p: c['meta']['description'] for p, c in content.items()}}
+         '/tools/': 'Free Minecraft server calculators and config generators: RAM calculator, Aikar JVM flags, and server.properties builder.',
+         **{p: c['meta']['description'] for p, c in content.items()},
+         **{p: t['meta']['description'] for p, t in tools_meta.items()}}
 
 HEADER = ('<div class="top"><header class="wrap"><a class="brand" href="/"><img src="@@seed.png@@" alt="">SeedHost</a>'
-          '<nav id="nav" aria-label="Main"><a href="/guides/">Guides</a><a href="/features">Features</a><a href="/#faq">FAQ</a></nav>'
-          '<div class="row actions"><a href="https://github.com/envosloth/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>GitHub</span></a>'
+          '<nav id="nav" aria-label="Main"><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/features">Features</a><a href="/#faq">FAQ</a></nav>'
+          '<div class="row actions"><a href="https://github.com/seedhost/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>GitHub</span></a>'
           '<a class="btn small" href="/download"><svg><use href="#down"/></svg>Download</a>'
           '<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header></div>')
 FOOTER = ('<footer class="wrap bottom"><a class="brand" href="/"><img src="@@seed.png@@" alt="">SeedHost</a><div class="row">'
-          '<a href="/download">Download</a><a href="/guides/">Guides</a><a href="/features">Features</a>'
-          '<a href="https://github.com/envosloth/seedhost">GitHub</a><a href="https://github.com/envosloth/seedhost/issues">Get help</a></div>'
+          '<a href="/download">Download</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/features">Features</a>'
+          '<a href="https://github.com/seedhost/seedhost">GitHub</a><a href="https://github.com/seedhost/seedhost/issues">Get help</a></div>'
           '<p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></footer>')
 MENU_JS = ("<script>const n=document.getElementById('nav'),b=document.querySelector('.menu');"
            "const set=v=>{n.classList.toggle('open',v);b.setAttribute('aria-expanded',String(v))};"
@@ -125,13 +155,13 @@ GETBOX = ('<section class="getbox" aria-labelledby="get-title"><div><h2 id="get-
           '<a class="plain" href="/features">See all features</a></div></section>')
 
 
-def head(title, desc, path, og_type, extra_ld):
+def head(title, desc, path, og_type, extra_ld, extra_css=''):
     return ('<!doctype html>\n<html lang="en"><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{escape(title)}</title>\n<meta name="description" content="{escape(desc)}">\n'
             '<meta name="theme-color" content="#0b1111"><meta name="robots" content="max-image-preview:large">'
             f'<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}">'
             f'<meta property="og:type" content="{og_type}">\n<link rel="icon" href="@@seed.png@@">\n'
-            '<style>@@site.css@@\n@@article.css@@</style>' + ld(*extra_ld) + '</head><body>\n@@icons.svg@@\n')
+            f'<style>@@site.css@@\n@@article.css@@{extra_css}</style>' + ld(*extra_ld) + '</head><body>\n@@icons.svg@@\n')
 
 
 def human(d):
@@ -169,6 +199,42 @@ def render_content(c):
             f'<article class="prose">{body}</article><nav class="toc" aria-label="Contents">{toc and "<b>On this page</b>" + toc}</nav></div>'
             + GETBOX + f'<section class="related" aria-labelledby="more"><h2 id="more">Keep reading</h2>{cards(related)}</section></main>'
             + FOOTER + MENU_JS + '</body></html>')
+    return html
+
+
+def render_tool(t):
+    m, body, path = t['meta'], t['body'], t['path']
+    is_subtool = path.startswith('/tools/')
+    trail = [('Home', '/')] + ([('Tools', '/tools/')] if is_subtool else []) + [(m['h1'], path)]
+    crumbs = '<i>/</i>'.join([f'<a href="{u}">{escape(n)}</a>' for n, u in trail[:-1]] + [f'<span aria-current="page">{escape(trail[-1][0])}</span>'])
+    app_ld = {'@context': 'https://schema.org', '@type': 'WebApplication' if is_subtool else 'WebPage',
+              'name': m['h1'], 'description': m['description'], 'url': SITE + path,
+              'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Any',
+              'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+              'publisher': ORG, 'inLanguage': 'en'}
+    data = [app_ld, crumbs_ld(trail)] + ([faq_ld(body)] if faq_ld(body) else [])
+    related = [p.strip() for p in m['related'].split(',') if p.strip()]
+    html = (head(m['title'], m['description'], path, 'website', data, '\n@@tools.css@@') + HEADER +
+            f'<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb">{crumbs}</nav>'
+            f'<div class="dochead"><h1>{escape(m["h1"])}</h1><p class="lede">{escape(m["lede"])}</p></div>'
+            f'{body}' + GETBOX +
+            f'<section class="related" aria-labelledby="more"><h2 id="more">Related tools &amp; guides</h2>{cards(related)}</section></main>'
+            + FOOTER + MENU_JS + '</body></html>')
+    return html
+
+
+def render_tools_hub():
+    trail = [('Home', '/'), ('Tools', '/tools/')]
+    tool_list = [p for _, p, _ in TOOL_PAGES if p.startswith('/tools/')]
+    items = [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + p, 'name': TITLES[p]} for i, p in enumerate(tool_list)]
+    data = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Free Minecraft server tools', 'url': SITE + '/tools/',
+             'description': DESCS['/tools/'], 'publisher': ORG, 'mainEntity': {'@type': 'ItemList', 'itemListElement': items}}, crumbs_ld(trail)]
+    html = (head('Free Minecraft Server Tools & Calculators | SeedHost', DESCS['/tools/'], '/tools/', 'website', data) + HEADER +
+            '<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><span aria-current="page">Tools</span></nav>'
+            '<div class="dochead"><h1>Free Minecraft server tools</h1><p class="lede">Browser-based calculators and config builders using the same hardware-aware formulas built into SeedHost. No account, no ads.</p></div>'
+            '<div class="hub"><h2 id="calculators">Calculators &amp; generators</h2>' + cards(tool_list) +
+            '<h2 id="sharing">Hosting with friends</h2>' + cards(['/join', '/guides/host-minecraft-server-with-friends', '/guides/take-turns-hosting-minecraft-server']) +
+            '</div>' + GETBOX + '</main>' + FOOTER + MENU_JS + '</body></html>')
     return html
 
 
@@ -291,6 +357,9 @@ for source, target, path in PAGES:
 finish((root / 'missing.html').read_text(encoding='utf8'), None, '404.html')
 for c in content.values():
     built[c['path']] = finish(render_content(c), c['path'], c['file'])
+for t in tools_meta.values():
+    built[t['path']] = finish(render_tool(t), t['path'], t['file'])
+built['/tools/'] = finish(render_tools_hub(), '/tools/', 'tools/index.html')
 if guides or compares:
     built['/guides/'] = finish(render_hub(), '/guides/', 'guides/index.html')
 
@@ -312,8 +381,8 @@ if broken:
 # Browsers ask for /favicon.ico on their own; answer with the seed instead of the 404 page.
 Image.open(root / 'seed.png').save(dist / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
 (dist / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf8')
-lastmod = {p: (content[p]['meta']['updated'] if p in content else TODAY) for p in built}
-order = ['/', '/download', '/features', '/guides/'] + [c['path'] for c in guides + compares]
+lastmod = {p: (content[p]['meta']['updated'] if p in content else tools_meta[p]['meta']['updated'] if p in tools_meta else TODAY) for p in built}
+order = ['/', '/download', '/join', '/features', '/tools/', '/tools/minecraft-ram-calculator', '/tools/jvm-flags-generator', '/tools/server-properties-generator', '/guides/'] + [c['path'] for c in guides + compares]
 urls = [p for p in order if p in built] + sorted(p for p in built if p not in order)
 (dist / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

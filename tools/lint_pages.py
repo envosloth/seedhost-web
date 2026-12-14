@@ -13,8 +13,10 @@ GUIDES = ['host-minecraft-server-with-friends', 'minecraft-server-without-port-f
           'take-turns-hosting-minecraft-server', 'modded-minecraft-server-with-friends', 'minecraft-java-bedrock-crossplay',
           'minecraft-server-backups', 'playit-gg-minecraft-server', 'transfer-minecraft-server-to-another-pc',
           'play-minecraft-lan-over-internet', 'fabric-server-setup']
-COMPARE = ['aternos-alternative', 'realms-alternative', 'e4mc-essential-alternative', 'minecraft-server-managers']
-PATHS = {'/', '/download', '/features', '/guides/'} | {f'/guides/{s}' for s in GUIDES} | {f'/compare/{s}' for s in COMPARE}
+COMPARE = ['aternos-alternative', 'realms-alternative', 'e4mc-essential-alternative', 'minecraft-server-managers',
+           'minehut-alternative', 'feather-client-alternative', 'exaroton-alternative']
+TOOLS = ['minecraft-ram-calculator', 'jvm-flags-generator', 'server-properties-generator']
+PATHS = {'/', '/download', '/join', '/features', '/guides/', '/tools/'} | {f'/guides/{s}' for s in GUIDES} | {f'/compare/{s}' for s in COMPARE} | {f'/tools/{s}' for s in TOOLS}
 ASSETS = {'app0.webp', 'app1.webp', 'app2.webp', 'shot-group.webp', 'shot-waiting.webp', 'shot-sending.webp',
           'shot-library.webp', 'shot-console.webp', 'seed.png'}
 META_KEYS = ['title', 'description', 'h1', 'lede', 'kind', 'updated', 'primary', 'related']

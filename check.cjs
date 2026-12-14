@@ -1,15 +1,15 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 // SITE=<base url> runs the same checks against the hosted build (local serve.cjs or https://seedhost.org).
 // PW_CHANNEL=chrome runs Google Chrome instead of Playwright's Chromium (needed on Linux, which can't play the H.264 videos).
-const SITE=process.env.SITE,home=SITE?SITE+'/':pathToFileURL(__dirname+'/index.html').href,get=SITE?SITE+'/download':pathToFileURL(__dirname+'/download.html').href,DL=SITE?'/download':'download.html',REL='https://github.com/envosloth/seedhost/releases/download/v0.9.5-beta/';
+const SITE=process.env.SITE,home=SITE?SITE+'/':pathToFileURL(__dirname+'/index.html').href,get=SITE?SITE+'/download':pathToFileURL(__dirname+'/download.html').href,DL=SITE?'/download':'download.html',REL='https://github.com/seedhost/seedhost/releases/download/v0.9.6-beta/';
 const MINE={win32:'win',linux:'linux',darwin:'mac'}[process.platform];
 const opened=p=>p.evaluate(()=>Array.from(document.querySelectorAll('.tab')).findIndex(t=>t.getAttribute('aria-expanded')==='true'));
 (async()=>{const b=await chromium.launch(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{});const err=[];const page=async o=>{const p=await b.newPage(o);p.on('pageerror',e=>err.push(e.message));p.on('response',r=>{if(r.status()>=400)err.push(r.status()+' '+r.url())});p.on('requestfailed',r=>{if(!/ERR_ABORTED/.test(r.failure()?.errorText))err.push('failed '+r.url())});p.setDefaultTimeout(4000);return p};try{
 // ---------- Download page ----------
 assert.ok(SITE||fs.existsSync(__dirname+'/download.html'),'download.html missing');
 {const p=await page({viewport:{width:1440,height:900}});await p.goto(get);
- for(const f of ['SeedHost-0.9.5-beta-win32-x64.zip','SeedHost-0.9.5-beta-linux-x64.tar.gz','SHA256SUMS.txt'])assert.equal(await p.locator(`a[href="${REL+f}"]`).count()>=1,true,'missing '+f);
- const mac=p.locator('#mac');assert.match(await mac.innerText(),/coming soon/i);assert.equal(await mac.locator(`a[href^="${REL}"]`).count(),0,'macOS must not offer a download');assert.equal(await mac.locator('a[href^="https://github.com/envosloth/seedhost"]').count(),1,'macOS needs a GitHub follow link');
+ for(const f of ['SeedHost-0.9.6-beta-win32-x64.zip','SeedHost-0.9.6-beta-linux-x64.tar.gz','SHA256SUMS.txt'])assert.equal(await p.locator(`a[href="${REL+f}"]`).count()>=1,true,'missing '+f);
+ const mac=p.locator('#mac');assert.match(await mac.innerText(),/coming soon/i);assert.equal(await mac.locator(`a[href^="${REL}"]`).count(),0,'macOS must not offer a download');assert.equal(await mac.locator('a[href^="https://github.com/seedhost/seedhost"]').count(),1,'macOS needs a GitHub follow link');
  if(MINE)assert.equal(await p.locator(`#${MINE}.mine`).count(),1,`this computer's system (${MINE}) should be recommended`);
  // Background film: muted, looping, inline, no controls, starts on its own.
  const v=p.locator('.bgfilm video');assert.equal(await v.count(),1);

@@ -1,0 +1,125 @@
+<!--tool
+title: Minecraft server.properties Generator | SeedHost
+description: Create a clean Minecraft Java server.properties file online with presets for Survival SMP, Hardcore, Creative and low-RAM servers.
+h1: Minecraft server.properties generator
+lede: Pick a preset or customize difficulty, view distance, whitelist, seed and world type, then copy or download a valid server.properties file.
+updated: 2026-12-13
+related: /tools/minecraft-ram-calculator, /tools/jvm-flags-generator, /guides/host-minecraft-server-with-friends
+-->
+<div class="tool-grid">
+  <section class="tool-card" aria-labelledby="pr-in">
+    <h2 id="pr-in">World settings</h2>
+    <div class="presets" role="group" aria-label="Quick presets">
+      <button type="button" class="chip-btn" data-preset="smp" aria-pressed="true">Friends SMP</button>
+      <button type="button" class="chip-btn" data-preset="hardcore" aria-pressed="false">Hardcore</button>
+      <button type="button" class="chip-btn" data-preset="creative" aria-pressed="false">Creative</button>
+      <button type="button" class="chip-btn" data-preset="lowram" aria-pressed="false">Low-RAM PC</button>
+    </div>
+    <div class="field"><label for="p-motd">Server MOTD (description)</label><input id="p-motd" type="text" value="A Minecraft Server with Friends" maxlength="100"></div>
+    <div class="field"><label for="p-gamemode">Game mode</label><select id="p-gamemode"><option value="survival" selected>Survival</option><option value="creative">Creative</option><option value="adventure">Adventure</option></select></div>
+    <div class="field"><label for="p-difficulty">Difficulty</label><select id="p-difficulty"><option value="peaceful">Peaceful</option><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div>
+    <div class="field"><label for="p-type">World type</label><select id="p-type"><option value="minecraft\:normal" selected>Normal</option><option value="minecraft\:large_biomes">Large Biomes</option><option value="minecraft\:amplified">Amplified</option><option value="minecraft\:flat">Superflat</option></select></div>
+    <div class="field"><label for="p-seed">World seed (optional)</label><input id="p-seed" type="text" placeholder="Leave blank for random seed" maxlength="80"></div>
+    <div class="field"><div class="field-row"><label for="p-players">Max players</label><span class="val" id="p-players-v">10</span></div><input id="p-players" type="range" min="2" max="100" step="1" value="10"></div>
+    <div class="field"><div class="field-row"><label for="p-view">View distance</label><span class="val" id="p-view-v">10</span></div><input id="p-view" type="range" min="4" max="24" step="1" value="10"></div>
+    <div class="field"><div class="field-row"><label for="p-sim">Simulation distance</label><span class="val" id="p-sim-v">8</span></div><input id="p-sim" type="range" min="4" max="20" step="1" value="8"></div>
+    <div class="field"><label for="p-port">Server port</label><input id="p-port" type="number" min="1024" max="65535" value="25565"></div>
+    <div class="checks">
+      <label class="check"><input id="p-hardcore" type="checkbox">Hardcore mode</label>
+      <label class="check"><input id="p-pvp" type="checkbox" checked>Allow PvP</label>
+      <label class="check"><input id="p-whitelist" type="checkbox" checked>Enable whitelist</label>
+      <label class="check"><input id="p-online" type="checkbox" checked>Online mode (verify accounts)</label>
+      <label class="check"><input id="p-cmd" type="checkbox">Enable command blocks</label>
+      <label class="check"><input id="p-spawn" type="checkbox">Protect spawn area (16 blocks)</label>
+    </div>
+  </section>
+
+  <section class="tool-card accent" aria-labelledby="pr-out">
+    <h2 id="pr-out">server.properties preview</h2>
+    <div class="callout warn" id="p-warn" hidden>Turning off <strong>online-mode</strong> disables Mojang account verification. Anyone can impersonate an OP username unless you run a dedicated authentication setup.</div>
+    <div class="codebox"><pre id="p-code"></pre></div>
+    <div class="tool-actions">
+      <button type="button" class="btn" id="p-copy">Copy file</button>
+      <button type="button" class="btn alt" id="p-dl">Download server.properties</button>
+    </div>
+    <div class="copy-status" id="p-status" role="status" aria-live="polite"></div>
+    <div class="callout">In <a href="/download">SeedHost</a>, server settings autosave in plain English without hand-editing property files, and restarting applies changes cleanly.</div>
+  </section>
+</div>
+
+<article class="prose">
+  <h2 id="where-to-put">Where to place server.properties</h2>
+  <p>Drop the downloaded <code>server.properties</code> into the root folder of your Minecraft server (right next to <code>server.jar</code> and <code>eula.txt</code>). Always stop the server before replacing <code>server.properties</code>, otherwise Minecraft overwrites your edits when it shuts down.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <details><summary>What is the difference between view-distance and simulation-distance?</summary><p><code>view-distance</code> controls how far players can see chunks, while <code>simulation-distance</code> controls how far away mobs, crops and redstone tick. Keeping <code>simulation-distance</code> at 6–8 while raising <code>view-distance</code> to 10–12 keeps visuals wide with much lower CPU load.</p></details>
+  <details><summary>Why does Hardcore lock difficulty to Hard?</summary><p>In Minecraft Java Edition, enabling <code>hardcore=true</code> always enforces Hard difficulty and switches players to Spectator mode on death.</p></details>
+  <details><summary>Should I enable white-list for a private friend server?</summary><p>Yes, especially if you share a public address via playit.gg or port forwarding. With <code>white-list=true</code> and <code>enforce-whitelist=true</code>, only usernames you add with <code>/whitelist add &lt;name&gt;</code> can join.</p></details>
+  <details><summary>Can I change the seed of an existing world?</summary><p>Editing <code>level-seed</code> only affects newly generated worlds. To start fresh with a new or custom seed safely, back up your old world first (SeedHost creates a pinned safety backup automatically before resetting a world).</p></details>
+</article>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const PRESETS = {
+    smp:      { motd:'A Minecraft Server with Friends', gamemode:'survival', difficulty:'normal', hardcore:false, pvp:true, whitelist:true, online:true, cmd:false, spawn:false, players:10, view:10, sim:8 },
+    hardcore: { motd:'Hardcore Survival SMP', gamemode:'survival', difficulty:'hard', hardcore:true, pvp:true, whitelist:true, online:true, cmd:false, spawn:false, players:10, view:10, sim:8 },
+    creative: { motd:'Creative Building World', gamemode:'creative', difficulty:'peaceful', hardcore:false, pvp:false, whitelist:true, online:true, cmd:true, spawn:false, players:12, view:12, sim:8 },
+    lowram:   { motd:'Optimized Friends Server', gamemode:'survival', difficulty:'normal', hardcore:false, pvp:true, whitelist:true, online:true, cmd:false, spawn:false, players:8, view:8, sim:6 }
+  };
+  function clean(s) { return String(s || '').replace(/[\r\n]/g, ' ').trim(); }
+  function render() {
+    if ($('p-hardcore').checked) { $('p-difficulty').value = 'hard'; $('p-difficulty').disabled = true; }
+    else { $('p-difficulty').disabled = false; }
+    $('p-players-v').textContent = $('p-players').value;
+    $('p-view-v').textContent = $('p-view').value;
+    $('p-sim-v').textContent = $('p-sim').value;
+    const online = $('p-online').checked;
+    $('p-warn').hidden = online;
+    const port = Math.min(65535, Math.max(1024, Number($('p-port').value) || 25565));
+    const wl = $('p-whitelist').checked;
+    const lines = [
+      '# Minecraft server properties (generated via seedhost.org/tools/server-properties-generator)',
+      'motd=' + clean($('p-motd').value),
+      'gamemode=' + $('p-gamemode').value,
+      'difficulty=' + $('p-difficulty').value,
+      'hardcore=' + $('p-hardcore').checked,
+      'pvp=' + $('p-pvp').checked,
+      'max-players=' + $('p-players').value,
+      'view-distance=' + $('p-view').value,
+      'simulation-distance=' + $('p-sim').value,
+      'level-name=world',
+      'level-seed=' + clean($('p-seed').value),
+      'level-type=' + $('p-type').value,
+      'server-port=' + port,
+      'online-mode=' + online,
+      'white-list=' + wl,
+      'enforce-whitelist=' + wl,
+      'enable-command-block=' + $('p-cmd').checked,
+      'spawn-protection=' + ($('p-spawn').checked ? 16 : 0),
+      'allow-flight=true',
+      'max-tick-time=60000'
+    ];
+    $('p-code').textContent = lines.join('\n') + '\n';
+  }
+  document.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('click', () => {
+    const p = PRESETS[btn.dataset.preset]; if (!p) return;
+    document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    $('p-motd').value = p.motd; $('p-gamemode').value = p.gamemode; $('p-difficulty').value = p.difficulty;
+    $('p-hardcore').checked = p.hardcore; $('p-pvp').checked = p.pvp; $('p-whitelist').checked = p.whitelist;
+    $('p-online').checked = p.online; $('p-cmd').checked = p.cmd; $('p-spawn').checked = p.spawn;
+    $('p-players').value = p.players; $('p-view').value = p.view; $('p-sim').value = p.sim;
+    render();
+  }));
+  for (const id of ['p-motd','p-gamemode','p-difficulty','p-type','p-seed','p-players','p-view','p-sim','p-port','p-hardcore','p-pvp','p-whitelist','p-online','p-cmd','p-spawn']) $(id).addEventListener('input', render);
+  $('p-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('p-code').textContent); $('p-status').textContent = 'Copied server.properties to clipboard.'; }
+    catch { $('p-status').textContent = 'Select and copy the text above.'; }
+  });
+  $('p-dl').addEventListener('click', () => {
+    const blob = new Blob([$('p-code').textContent], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'server.properties'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    $('p-status').textContent = 'Downloaded server.properties.';
+  });
+  render();
+})();
+</script>
