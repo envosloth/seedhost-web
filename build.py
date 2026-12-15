@@ -169,7 +169,7 @@ def head(title, desc, path, og_type, extra_ld, extra_css=''):
             f'<title>{escape(title)}</title>\n<meta name="description" content="{escape(desc)}">\n'
             '<meta name="theme-color" content="#07100c"><meta name="robots" content="max-image-preview:large">'
             f'<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}">'
-            f'<meta property="og:type" content="{og_type}">\n<link rel="icon" href="@@seed.png@@">\n'
+            f'<meta property="og:type" content="{og_type}">\n<link rel="icon" href="@@seed.png@@"><link rel="apple-touch-icon" href="@@seed.png@@">\n'
             f'<style>@@site.css@@\n@@article.css@@{extra_css}</style>' + ld(*extra_ld) + '</head><body>\n@@icons.svg@@\n')
 
 
@@ -404,8 +404,11 @@ if broken:
     else:
         raise SystemExit(msg)
 
-# Browsers ask for /favicon.ico on their own; answer with the seed instead of the 404 page.
-Image.open(root / 'seed.png').save(dist / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+# Browsers ask for /favicon.ico on their own; answer with the crisp pixel-art sprout icon.
+if (root / 'seed.ico').exists():
+    shutil.copy(root / 'seed.ico', dist / 'favicon.ico')
+else:
+    Image.open(root / 'seed.png').save(dist / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
 (dist / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf8')
 lastmod = {p: (content[p]['meta']['updated'] if p in content else tools_meta[p]['meta']['updated'] if p in tools_meta else TODAY) for p in built}
 order = ['/', '/download', '/join', '/features', '/tools/', '/tools/minecraft-ram-calculator', '/tools/jvm-flags-generator', '/tools/server-properties-generator', '/guides/'] + [c['path'] for c in guides + compares]
