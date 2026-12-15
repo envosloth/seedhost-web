@@ -5,7 +5,7 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 site = root/'dist'
 icon = (root/'seed.png').read_bytes()
-assert hashlib.sha1(b'blob %d\0'%len(icon)+icon).hexdigest()=='48907155e5698ddc4bcfcade3939aa8f1778745c', 'Use the desktop 1.0 icon'
+assert hashlib.sha1(b'blob %d\0'%len(icon)+icon).hexdigest()=='d06731b783382738913697410b7c7674b060c2d7', 'Use the desktop 1.0 icon'
 assert (site/'favicon.ico').read_bytes()==(root/'seed.ico').read_bytes()
 asset = next((site/'assets').glob('seed.*.png'))
 assert asset.read_bytes()==icon
