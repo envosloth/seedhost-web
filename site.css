@@ -68,7 +68,7 @@ h2{font-size:clamp(34px,3.35vw,52px);line-height:1.04}
 /* ---------- Home hero ---------- */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--rule)}
 .art,.veil{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.art{background:url('@@hero-scene.webp@@') center 46%/cover no-repeat}
+.art{background:url('@@hero-scene.webp@@') center 46%/cover no-repeat;image-rendering:pixelated}
 .veil{background:
   linear-gradient(0deg,var(--bg) 0%,#07100c99 9%,transparent 24%),
   linear-gradient(180deg,#050c09c9 0%,#050c0945 14%,transparent 28%),
@@ -190,14 +190,14 @@ h2{font-size:clamp(34px,3.35vw,52px);line-height:1.04}
 }
 @media(max-width:1020px){
   .hero-inner{padding-top:30px;padding-bottom:66px;min-height:520px}
-  .art{background-position:62% 46%}
+  .art{background-position:55% 46%}
   .veil{background:
     linear-gradient(0deg,var(--bg) 0%,#07100c99 9%,transparent 24%),
     linear-gradient(180deg,#050c09c9 0%,#050c0945 14%,transparent 28%),
     linear-gradient(90deg,#050c09f2 0%,#06100cd9 36%,#07100c90 54%,transparent 78%)}
   .hero-copy{max-width:520px}
   .hero h1{font-size:clamp(46px,7vw,70px)}
-  .hero-lede{max-width:30em}
+  .hero-lede{max-width:min(30em,48vw)}
   .hero-stage{width:100%;margin-right:0;max-width:760px}
   .hero-window{transform:rotateY(-10deg) rotateX(2.4deg) rotateZ(-.7deg)}
   .split,.more-head{grid-template-columns:minmax(0,1fr);gap:30px}
@@ -230,8 +230,9 @@ h2{font-size:clamp(34px,3.35vw,52px);line-height:1.04}
   .menu{width:40px;height:40px}
   .hero-inner{display:block;min-height:0;padding:28px 0 clamp(275px,66vw,430px)}
   .hero-copy{max-width:none}
-  .art{top:auto;height:clamp(305px,74vw,470px);background-position:84% center}
+  .art{top:auto;height:clamp(305px,74vw,470px);background-position:100% center}
   .veil{top:auto;height:clamp(305px,74vw,470px);background:linear-gradient(180deg,var(--bg) 0%,#07100cc9 14%,transparent 35%,transparent 76%,var(--bg) 100%)}
+  .hero-lede{max-width:30em}
   .hero h1{font-size:clamp(40px,11vw,64px);margin:18px 0}
   .hero h1 small{font-size:10.5px;letter-spacing:.13em}
   .hero-lede{font-size:16px}
