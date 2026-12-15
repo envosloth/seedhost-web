@@ -71,6 +71,9 @@ if(SITE){// Hosting rules: clean URL, redirects, 404 page, cacheable assets, not
  for(const [u,to] of [['/download.html','/download'],['/index.html','/']]){const r=await head(u);assert.equal(r.status,301,u);assert.ok(new URL(r.headers.get('location'),SITE).pathname===to,u+' -> '+r.headers.get('location'))}
  const miss=await head('/no-such-page');assert.equal(miss.status,404);assert.match(await miss.text(),/Page not found/);
  for(const u of ['/robots.txt','/sitemap.xml','/favicon.ico'])assert.equal((await head(u)).status,200,u);
+ const fav=await head('/favicon.png');assert.equal(fav.status,200);assert.match(fav.headers.get('content-type'),/^image\/png/);
+ assert.deepEqual(Buffer.from(await fav.arrayBuffer()),fs.readFileSync(__dirname+'/seed.png'),'search favicon differs from app icon');
+ for(const hash of ['f02749246c','5951c5b932']){const old=await head(`/assets/seed.${hash}.png`);assert.equal(old.status,301);assert.equal(new URL(old.headers.get('location'),SITE).pathname,'/favicon.png')}
  for(const u of ['/','/download']){const r=await head(u),html=await r.text();assert.equal(r.status,200,u);assert.ok(!/data:/.test(html),'embedded asset in '+u);assert.ok(html.length<48000,u+' is '+html.length+' bytes');
   assert.match(html,new RegExp(`<link rel="canonical" href="https://seedhost.org${u==='/'?'/':'/download'}">`));assert.match(r.headers.get('cache-control')||'',/no-cache/,u+' cache');
   const assets=[...new Set(html.match(/\/assets\/[a-z0-9.-]+/g))];assert.ok(assets.length>=4,u);
@@ -80,6 +83,7 @@ if(SITE){// Hosting rules: clean URL, redirects, 404 page, cacheable assets, not
  assert.ok(urls.length>=4,'sitemap lists only '+urls.length+' pages');const links=new Set();
  for(const u of urls){const r=await head(u),html=await r.text();assert.equal(r.status,200,u);
   assert.ok(html.includes(`<link rel="canonical" href="https://seedhost.org${u}">`),u+' canonical');
+  assert.ok(html.includes('<link rel="icon" href="/favicon.png"'),u+' favicon');
   const title=(html.match(/<title>([^<]*)<\/title>/)||[])[1]||'';assert.ok(title.length>=20&&title.length<=65,u+' title is '+title.length+' chars');
   const desc=(html.match(/<meta name="description" content="([^"]*)"/)||[])[1]||'';assert.ok(desc.length>=100&&desc.length<=170,u+' description is '+desc.length+' chars');
   assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,u+' needs exactly one h1');

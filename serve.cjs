@@ -11,6 +11,7 @@ const server=http.createServer((req,res)=>{
  if((m=/^\/(.*\/)?index\.html$/.exec(p)))return go('/'+(m[1]||''));
  if((m=/^\/(.+)\.html$/.exec(p))&&m[1]!=='404')return go('/'+m[1]);
  const disk=path.join(dist,p);
+ if(/^\/assets\/seed\.[0-9a-f]{10}\.png$/.test(p)&&!isFile(disk))return go('/favicon.png');
  if(p.length>1&&p.endsWith('/')&&!isDir(disk))return go(p.slice(0,-1));
  if(!p.endsWith('/')&&isDir(disk))return go(p+'/');
  let file=isFile(disk)?disk:isDir(disk)?path.join(disk,'index.html'):disk+'.html',status=200;

@@ -302,6 +302,13 @@ def link(m):
     return publish(m[1])
 
 
+# Search crawlers need stable icon URLs, not rotating content hashes.
+FAVICON = '/favicon.png'
+TOUCH_ICON = '/apple-touch-icon.png'
+shutil.copy(root / 'seed.png', dist / FAVICON[1:])
+with Image.open(root / 'seed.png') as icon:
+    icon.resize((180, 180), Image.Resampling.NEAREST).save(dist / TOUCH_ICON[1:])
+
 og = publish('og.png')
 font = publish('manrope.woff2')
 notice = f'<!-- Manrope font: SIL Open Font License 1.1, {publish("OFL.txt")} -->'
@@ -340,6 +347,10 @@ HEAD_VERIFY, BODY_ANALYTICS = analytics_tags()
 def finish(page, path, name):
     """Resolve includes and assets, add head tags, check and write a hosted page."""
     page = re.sub(r'@@([a-z0-9.-]+)@@', include, page)
+    page = page.replace('<link rel="icon" href="@@seed.png@@">',
+                        f'<link rel="icon" href="{FAVICON}" type="image/png" sizes="256x256">')
+    page = page.replace('<link rel="apple-touch-icon" href="@@seed.png@@">',
+                        f'<link rel="apple-touch-icon" href="{TOUCH_ICON}" sizes="180x180">')
     page = re.sub(ASSET, link, page).replace('<!-- Manrope license: @@LICENSE@@ -->', notice)
     page = (page.replace('href="download.html"', 'href="/download"')
                 .replace('href="index.html#', 'href="/#').replace('href="index.html"', 'href="/"'))
@@ -366,10 +377,10 @@ APP = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': 
        'applicationCategory': 'GameApplication', 'applicationSubCategory': 'Minecraft server manager',
        'operatingSystem': 'Windows 10, Windows 11, Linux (x64)', 'softwareVersion': VERSION, 'isAccessibleForFree': True,
        'license': 'https://opensource.org/licenses/MIT', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
-       'image': SITE + og, 'screenshot': SHOTS, 'author': ORG, 'publisher': ORG, 'codeRepository': REPO,
+       'image': SITE + og, 'thumbnailUrl': SITE + FAVICON, 'screenshot': SHOTS, 'author': ORG, 'publisher': ORG, 'codeRepository': REPO,
        'releaseNotes': f'{REPO}/releases/tag/v{VERSION}'}
 SITE_LD = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Seed Hosting', 'alternateName': 'SeedHost', 'url': SITE + '/', 'publisher': ORG}
-ORG_LD = {'@context': 'https://schema.org', **ORG, 'logo': SITE + publish('seed.png')}
+ORG_LD = {'@context': 'https://schema.org', **ORG, 'logo': SITE + FAVICON}
 
 built = {}
 for source, target, path in PAGES:
@@ -390,7 +401,7 @@ if guides or compares:
     built['/guides/'] = finish(render_hub(), '/guides/', 'guides/index.html')
 
 # Every internal link must point at a page that exists.
-known = set(built) | {'/download', '/'}
+known = set(built) | {'/download', '/', FAVICON, TOUCH_ICON}
 broken = []
 for path, page in built.items():
     for href in re.findall(r'href="(/[^"#?]*)', page):
