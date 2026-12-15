@@ -8,7 +8,7 @@ const dir=process.env.OUT||path.join(os.tmpdir(),'sh-view');
   for(const i of [1,2,0]){await p.locator('.tab').nth(i).click();await p.waitForFunction(()=>document.querySelector('#capture').naturalWidth>0);await p.click('.shot');assert.ok(await p.isVisible('#zoom img'));await p.click('#zoom .close')}
   await p.locator('#features').screenshot({path:dir+'feat'+width+'.png'});
   await p.click('#get');await p.waitForURL(/\/download(\.html)?$/);await p.evaluate(()=>document.fonts.ready);
-  const v=p.locator('.bgfilm video');for(const t of [11.5,22.8]){await v.evaluate((v,t)=>{v.pause();v.currentTime=t},t);await p.waitForFunction(()=>!document.querySelector('.bgfilm video').seeking);await p.waitForTimeout(150);await p.screenshot({path:`${dir}dl${width}-${Math.round(t)}.png`})}
+  await p.waitForFunction(()=>document.querySelector('.dl-art img').naturalWidth>0);await p.waitForTimeout(250);await p.screenshot({path:dir+'dl'+width+'.png'});
   await p.screenshot({path:dir+'dlfull'+width+'.png',fullPage:true});
   console.log(width,await p.evaluate(()=>[document.fonts.check('800 24px Manrope'),document.documentElement.scrollWidth-innerWidth,[...document.querySelectorAll('.osc')].map(c=>c.id+(c.classList.contains('mine')?'*':'')).join(' ')]));await p.close()}
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -23,7 +23,7 @@ from lint_pages import lint, parse_meta  # noqa: E402
 
 root = Path(__file__).resolve().parent
 SITE = 'https://seedhost.org'
-VERSION = '0.9.6-beta'
+VERSION = '1.0.0'
 REPO = 'https://github.com/seedhost/seedhost'
 INDEXNOW_KEY = '4e78e659520d9471f87377fe65610b67'
 DRAFT = '--draft' in sys.argv
@@ -41,9 +41,18 @@ COMPARE_ORDER = ['aternos-alternative', 'minehut-alternative', 'exaroton-alterna
 TODAY = date.today().isoformat()
 
 
+def compact_css(text):
+    text = re.sub(r'/\*.*?\*/', '', text, flags=re.S)
+    text = re.sub(r'\s+', ' ', text)
+    return text.replace('{ ', '{').replace(' }', '}').replace('; ', ';').replace(': ', ':')
+
+
 def include(match):
     p = root / match[1]
-    return p.read_text(encoding='utf8') if p.suffix in TEXT else match[0]
+    if p.suffix not in TEXT:
+        return match[0]
+    text = p.read_text(encoding='utf8')
+    return compact_css(text) if p.suffix == '.css' else text
 
 
 def check(name, page):
@@ -60,7 +69,7 @@ def text_of(html):
     return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', html))).strip()
 
 
-ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'SeedHost', 'url': SITE + '/', 'sameAs': [REPO]}
+ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Seed Hosting', 'alternateName': 'SeedHost', 'url': SITE + '/', 'sameAs': [REPO]}
 
 
 def faq_ld(html):
@@ -126,7 +135,7 @@ for src, url_path, out_file in TOOL_PAGES:
 
 
 guides, compares = ordered('guides', GUIDE_ORDER), ordered('compare', COMPARE_ORDER)
-TITLES = {'/': 'SeedHost home', '/download': 'Download SeedHost', '/guides/': 'Minecraft server guides',
+TITLES = {'/': 'Seed Hosting home', '/download': 'Download Seed Hosting', '/guides/': 'Minecraft server guides',
           '/tools/': 'Free Minecraft server tools',
           **{p: c['meta']['h1'] for p, c in content.items()},
           **{p: t['meta']['h1'] for p, t in tools_meta.items()}}
@@ -136,12 +145,12 @@ DESCS = {'/download': 'Free for Windows x64 and Linux x64. Install in a minute a
          **{p: c['meta']['description'] for p, c in content.items()},
          **{p: t['meta']['description'] for p, t in tools_meta.items()}}
 
-HEADER = ('<div class="top"><header class="wrap"><a class="brand" href="/"><img src="@@seed.png@@" alt="">SeedHost</a>'
+HEADER = ('<div class="top"><header class="wrap"><a class="brand" href="/" aria-label="Seed Hosting home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 244 36" aria-hidden="true"><use href="#seed-wordmark"/></svg></a>'
           '<nav id="nav" aria-label="Main"><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/features">Features</a><a href="/#faq">FAQ</a></nav>'
-          '<div class="row actions"><a href="https://github.com/seedhost/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>GitHub</span></a>'
+          '<div class="row actions"><a class="ghlink" href="https://github.com/seedhost/seedhost" aria-label="GitHub"><svg><use href="#gh"/></svg><span>GitHub</span></a>'
           '<a class="btn small" href="/download"><svg><use href="#down"/></svg>Download</a>'
           '<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header></div>')
-FOOTER = ('<footer class="wrap bottom"><a class="brand" href="/"><img src="@@seed.png@@" alt="">SeedHost</a><div class="row">'
+FOOTER = ('<footer class="wrap bottom"><a class="brand" href="/" aria-label="Seed Hosting home"><img src="@@seed.png@@" alt="" width="36" height="36"><svg class="brand-word" viewBox="0 0 244 36" aria-hidden="true"><use href="#seed-wordmark"/></svg></a><div class="row">'
           '<a href="/download">Download</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/features">Features</a>'
           '<a href="https://github.com/seedhost/seedhost">GitHub</a><a href="https://github.com/seedhost/seedhost/issues">Get help</a></div>'
           '<p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></footer>')
@@ -149,8 +158,8 @@ MENU_JS = ("<script>const n=document.getElementById('nav'),b=document.querySelec
            "const set=v=>{n.classList.toggle('open',v);b.setAttribute('aria-expanded',String(v))};"
            "b.onclick=()=>set(!n.classList.contains('open'));document.addEventListener('click',e=>{if(!e.target.closest('.menu'))set(false)});"
            "document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});</script>")
-GETBOX = ('<section class="getbox" aria-labelledby="get-title"><div><h2 id="get-title">Try SeedHost free</h2>'
-          '<p>Run your server on your own PC, add a public address in one click and let friends take over hosting. '
+GETBOX = ('<section class="getbox" aria-labelledby="get-title"><div><h2 id="get-title">Try Seed Hosting free</h2>'
+          '<p>Run your server on your own PC, add a public address without port forwarding and let friends take over hosting. '
           'Windows and Linux x64, open source.</p></div><div class="row"><a class="btn" href="/download"><svg><use href="#down"/></svg>Download free</a>'
           '<a class="plain" href="/features">See all features</a></div></section>')
 
@@ -158,7 +167,7 @@ GETBOX = ('<section class="getbox" aria-labelledby="get-title"><div><h2 id="get-
 def head(title, desc, path, og_type, extra_ld, extra_css=''):
     return ('<!doctype html>\n<html lang="en"><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{escape(title)}</title>\n<meta name="description" content="{escape(desc)}">\n'
-            '<meta name="theme-color" content="#0b1111"><meta name="robots" content="max-image-preview:large">'
+            '<meta name="theme-color" content="#07100c"><meta name="robots" content="max-image-preview:large">'
             f'<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}">'
             f'<meta property="og:type" content="{og_type}">\n<link rel="icon" href="@@seed.png@@">\n'
             f'<style>@@site.css@@\n@@article.css@@{extra_css}</style>' + ld(*extra_ld) + '</head><body>\n@@icons.svg@@\n')
@@ -187,7 +196,7 @@ def render_content(c):
                'headline': m['h1'], 'description': m['description'], 'url': SITE + path, 'mainEntityOfPage': SITE + path,
                'dateModified': m['updated'], 'datePublished': m.get('published', m['updated']),
                'author': ORG, 'publisher': ORG, 'image': SITE + '@@og.png@@', 'inLanguage': 'en',
-               'about': {'@type': 'SoftwareApplication', 'name': 'SeedHost', 'url': SITE + '/'}}
+               'about': {'@type': 'SoftwareApplication', 'name': 'Seed Hosting', 'url': SITE + '/'}}
     data = [article, crumbs_ld(trail)] + ([faq_ld(body)] if faq_ld(body) else [])
     related = [p.strip() for p in m['related'].split(',') if p.strip()]
     minutes = max(1, round(c['words'] / 220))
@@ -229,9 +238,9 @@ def render_tools_hub():
     items = [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + p, 'name': TITLES[p]} for i, p in enumerate(tool_list)]
     data = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Free Minecraft server tools', 'url': SITE + '/tools/',
              'description': DESCS['/tools/'], 'publisher': ORG, 'mainEntity': {'@type': 'ItemList', 'itemListElement': items}}, crumbs_ld(trail)]
-    html = (head('Free Minecraft Server Tools & Calculators | SeedHost', DESCS['/tools/'], '/tools/', 'website', data) + HEADER +
+    html = (head('Free Minecraft Server Tools & Calculators | Seed Hosting', DESCS['/tools/'], '/tools/', 'website', data) + HEADER +
             '<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><span aria-current="page">Tools</span></nav>'
-            '<div class="dochead"><h1>Free Minecraft server tools</h1><p class="lede">Browser-based calculators and config builders using the same hardware-aware formulas built into SeedHost. No account, no ads.</p></div>'
+            '<div class="dochead"><h1>Free Minecraft server tools</h1><p class="lede">Browser-based calculators and config builders using the same hardware-aware formulas built into Seed Hosting. No account, no ads.</p></div>'
             '<div class="hub"><h2 id="calculators">Calculators &amp; generators</h2>' + cards(tool_list) +
             '<h2 id="sharing">Hosting with friends</h2>' + cards(['/join', '/guides/host-minecraft-server-with-friends', '/guides/take-turns-hosting-minecraft-server']) +
             '</div>' + GETBOX + '</main>' + FOOTER + MENU_JS + '</body></html>')
@@ -244,7 +253,7 @@ def render_hub():
     data = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Minecraft server guides', 'url': SITE + '/guides/',
              'description': DESCS['/guides/'], 'publisher': ORG, 'mainEntity': {'@type': 'ItemList', 'itemListElement': items}}, crumbs_ld(trail)]
     desc = 'Guides for hosting Minecraft with friends on your own PC: no port forwarding, taking turns hosting, mods, Bedrock crossplay, backups and keeping a server online.'
-    html = (head('Minecraft Server Guides: Host with Friends | SeedHost', desc, '/guides/', 'website', data) + HEADER +
+    html = (head('Minecraft Server Guides: Host with Friends | Seed Hosting', desc, '/guides/', 'website', data) + HEADER +
             '<main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i>/</i><span aria-current="page">Guides</span></nav>'
             '<div class="dochead"><h1>Minecraft server guides</h1><p class="lede">How to host Minecraft with your friends on your own computers: '
             'getting a server online, letting people join without port forwarding, sharing hosting, mods, Bedrock players and backups.</p></div>'
@@ -289,14 +298,8 @@ def smaller_webp(name):
     return buf.getvalue() if buf.tell() < (root / name).stat().st_size else None
 
 
-hollow = smaller_webp('hollow.png')
-
-
 def link(m):
-    name = m[1]
-    if name == 'hollow.png' and hollow:
-        return publish('hollow.webp', hollow)
-    return publish(name)
+    return publish(m[1])
 
 
 og = publish('og.png')
@@ -307,7 +310,7 @@ FONT_HEAD = f'<link rel="preload" href="{font}" as="font" type="font/woff2" cros
 
 def social(path, title):
     return (f'<link rel="canonical" href="{SITE}{path}">'
-            f'<meta property="og:url" content="{SITE}{path}"><meta property="og:site_name" content="SeedHost">'
+            f'<meta property="og:url" content="{SITE}{path}"><meta property="og:site_name" content="Seed Hosting">'
             f'<meta property="og:image" content="{SITE}{og}"><meta property="og:image:width" content="1200">'
             f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="{escape(title)}">'
             f'<meta name="twitter:card" content="summary_large_image">')
@@ -356,16 +359,16 @@ def finish(page, path, name):
 
 
 # Structured data for the home and download pages.
-SHOTS = [SITE + publish(n) for n in ('app2.webp', 'app1.webp', 'app0.webp')]
-APP = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'SeedHost',
-       'alternateName': 'Seed Hosting', 'url': SITE + '/', 'downloadUrl': SITE + '/download',
+SHOTS = [SITE + publish(n) for n in ('home.webp', 'appearance.webp', 'storage.webp')]
+APP = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': SITE + '/#app', 'name': 'Seed Hosting',
+       'alternateName': 'SeedHost', 'url': SITE + '/', 'downloadUrl': SITE + '/download',
        'description': 'Free, open-source desktop app for running a Minecraft Java server on your own PC and taking turns hosting the same world with friends.',
        'applicationCategory': 'GameApplication', 'applicationSubCategory': 'Minecraft server manager',
        'operatingSystem': 'Windows 10, Windows 11, Linux (x64)', 'softwareVersion': VERSION, 'isAccessibleForFree': True,
        'license': 'https://opensource.org/licenses/MIT', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
        'image': SITE + og, 'screenshot': SHOTS, 'author': ORG, 'publisher': ORG, 'codeRepository': REPO,
        'releaseNotes': f'{REPO}/releases/tag/v{VERSION}'}
-SITE_LD = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', 'name': 'SeedHost', 'url': SITE + '/', 'publisher': ORG}
+SITE_LD = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Seed Hosting', 'alternateName': 'SeedHost', 'url': SITE + '/', 'publisher': ORG}
 ORG_LD = {'@context': 'https://schema.org', **ORG, 'logo': SITE + publish('seed.png')}
 
 built = {}
@@ -414,13 +417,13 @@ urls = [p for p in order if p in built] + sorted(p for p in built if p not in or
 # IndexNow (Bing, Yandex, Seznam, Naver): the key file proves we own the site; the deploy pings the sitemap's URLs.
 (dist / f'{INDEXNOW_KEY}.txt').write_text(INDEXNOW_KEY, encoding='utf8')
 # llms.txt: a plain summary for AI search tools (ChatGPT search, Perplexity, Claude...).
-lines = ['# SeedHost', '',
-         '> SeedHost is a free, open-source (MIT) desktop app for Windows x64 and Linux x64 that runs a Minecraft Java '
+lines = ['# Seed Hosting', '',
+         '> Seed Hosting is a free, open-source (MIT) desktop app for Windows x64 and Linux x64 that runs a Minecraft Java '
          'Edition server on your own PC and lets friends take turns hosting the same world. When the host stops, the next '
          'friend presses Start and gets the latest verified copy. It adds a public join address through playit.gg without '
          'port forwarding, installs Modrinth mods, keeps backups and can let Bedrock players join through Geyser. It does not '
          'sell cloud hosting: your own computers run the server.', '',
-         f'- Current version: {VERSION} (beta). macOS is not supported yet.',
+         f'- Current version: {VERSION}. macOS is not supported yet.',
          '- Price: free. Source code: ' + REPO, '- Download: ' + SITE + '/download', '',
          '## Pages', '']
 for p in urls:

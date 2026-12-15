@@ -2,7 +2,7 @@
 
 Only state things about SeedHost that are on this sheet or in the docs folder next to it
 (`C:/Users/angel/Documents/SeedHost-Launch/content-kit/app-docs/`, copies of the app repo docs at v0.9.5-beta). If a claim is not here, leave it out.
-App version described: **0.9.6-beta** (released 13 Dec 2026). Website: https://seedhost.org.
+App version described: **1.0.0** (released 15 Dec 2026). Website: https://seedhost.org.
 
 ## What it is
 - SeedHost is a free, open-source (MIT) desktop app for running a Minecraft **Java Edition** server on your own PC and
@@ -10,7 +10,7 @@ App version described: **0.9.6-beta** (released 13 Dec 2026). Website: https://s
 - Platforms: **Windows x64** (portable ZIP, run `SeedHost.exe`) and **Linux x64** (`.tar.gz`, run `./seedhost-launch.sh`
   or `./install-launcher.sh` to add it to the app menu; needs a desktop Secret Service such as gnome-keyring/libsecret).
   **No macOS build yet** ("coming soon"). Builds are unsigned (Windows SmartScreen may warn).
-- It is **beta** software. Tell people to keep independent backups of worlds they care about and to test with a spare world first.
+- Builds are **unsigned**. Tell people to keep independent backups of worlds they care about and to test with a spare world first.
 - Price: free. SeedHost does **not** sell or provide cloud hosting. Your own computers supply CPU, RAM, storage and internet.
 - Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.
 - Downloads: https://seedhost.org/download (also GitHub Releases: https://github.com/seedhost/seedhost/releases).
@@ -86,7 +86,7 @@ App version described: **0.9.6-beta** (released 13 Dec 2026). Website: https://s
     reachable even when every friend is offline.
 - If it's another member's PC, the owner approves the move ("Waiting for <owner> to allow this").
 - Without Keep online, the address players use is the hosting PC's own playit address (so it can change when the host changes).
-- Docs: https://github.com/seedhost/seedhost/blob/v0.9.6-beta/docs/always-on.md
+- Docs: https://github.com/seedhost/seedhost/blob/main/docs/always-on.md
 
 ## Bedrock players (crossplay)
 - Optional switch **Let Bedrock players join** (Server settings -> Bedrock players, or setup guide). Installs
