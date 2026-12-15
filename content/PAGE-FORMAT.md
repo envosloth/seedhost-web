@@ -41,8 +41,8 @@ steps), `table-wrap` (on a `div` around a wide table), `yes` / `no` / `meh` (on 
 
 - Every `<h2>` needs a unique lower-case-dash `id`. Use `<h3>` for sub-steps. Headings in sentence case.
 - Images: `<figure><img src="@@shot-group.webp@@" alt="..." width="1180" height="800"><figcaption>... (sample world)</figcaption></figure>`.
-  Only these assets exist: `app0.webp app1.webp app2.webp shot-group.webp shot-waiting.webp shot-sending.webp
-  shot-library.webp shot-console.webp` (descriptions in FACTS.md). Max 2-3 images per page.
+  Only these assets exist: `home.webp appearance.webp storage.webp app0.webp app1.webp app2.webp shot-group.webp
+  shot-waiting.webp shot-sending.webp shot-library.webp shot-console.webp` (descriptions in FACTS.md). Max 2-3 images per page.
 - Links: site pages as root-relative paths (`/download`, `/guides/keep-minecraft-server-online`), everything else
   full `https://` URLs. Link to `/download` at least once in the body, plus 2+ other site pages where it genuinely helps.
 
@@ -65,7 +65,7 @@ Site pages that exist (only link to these):
    content system demotes pages that are only an ad.
 3. **Specific beats generic.** Real menu names from FACTS.md ("Sharing -> Group -> Keep this group online"), real
    file names (`server.properties`, `mods/`), real port numbers (Java 25565 TCP, Bedrock 19132 UDP). No filler.
-4. **Honest limits.** Say clearly when SeedHost is not the right tool (needs a PC that's on; Java servers; beta;
+4. **Honest limits.** Say clearly when SeedHost is not the right tool (needs a PC that's on; Java servers; unsigned builds;
    Windows/Linux only). Honesty builds trust and links.
 5. **FAQ with 4-6 real questions** phrased the way people type them (use the search suggestions given in your task).
 6. **Length:** guides ~1,000-1,600 words; comparisons ~1,000-1,500. No padding to hit a number.

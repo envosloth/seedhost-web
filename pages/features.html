@@ -4,7 +4,7 @@ description: SeedHost is a free, open-source Minecraft server manager for Window
 h1: A free Minecraft server manager for Windows and Linux
 lede: SeedHost is a desktop app that sets up and runs a Minecraft Java server on your own PC, gives it a public address without port forwarding, and lets friends take over hosting when you log off.
 kind: page
-updated: 2026-12-13
+updated: 2026-12-15
 primary: minecraft server manager
 related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-minecraft-server, /guides/minecraft-server-without-port-forwarding, /download
 -->
@@ -13,10 +13,10 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 <li>One-click public address through playit.gg, so friends can join without port forwarding.</li>
 <li>Friends can take turns hosting the same world. Only one PC runs it at a time.</li>
 <li>Modrinth mods, backups, a live console, player management and Bedrock crossplay.</li>
-<li>Free and open source (MIT). Windows x64 and Linux x64. Currently in beta.</li>
+<li>Free and open source (MIT). Windows x64 and Linux x64.</li>
 </ul></aside>
 
-<p>Most server managers fall into two camps: web panels built for rented machines, and scripts that assume you like the command line. SeedHost is a regular desktop app for people who want to run a server on the computer they already own and play with a group of friends. Everything below is in the current release, version 0.9.6-beta. You can <a href="/download">download it here</a>.</p>
+<p>Most server managers fall into two camps: web panels built for rented machines, and scripts that assume you like the command line. SeedHost (Seed Hosting) is a regular desktop app for people who want to run a server on the computer they already own and play with a group of friends. Everything below is in the current release, version 1.0.0. You can <a href="/download">download it here</a>.</p>
 
 <h2 id="create-or-import">Create a server or bring your own</h2>
 <p>The setup guide creates an official Vanilla or Fabric server for you. If you don't have a compatible Java installed, SeedHost downloads Mojang's own Java runtime into its folder and checks it before use, so you don't have to install Java first.</p>
@@ -62,6 +62,13 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 <h2 id="bedrock">Let Bedrock players join</h2>
 <p>Turn on <strong>Let Bedrock players join</strong> and SeedHost installs Geyser and Floodgate, so friends on phones, consoles and Windows Bedrock can join your Java server. It works on Paper, Purpur, Fabric and NeoForge servers. Paper, Purpur and NeoForge servers come from importing one you already have. Read <a href="/guides/minecraft-java-bedrock-crossplay">Java and Bedrock crossplay</a> for the limits.</p>
 
+<h2 id="desktop-and-storage">Custom look, storage and updates</h2>
+<ul>
+<li><strong>Themes and backgrounds:</strong> light, dark or system themes, six accent colours, four backgrounds (Moss, Slate, Ink or Sand), illustrated world cards, optional UI hints and interface sounds.</li>
+<li><strong>Storage tools:</strong> review disk space across worlds, clear safe caches without touching saves, and move your entire data folder to another drive with every file verified before switching over.</li>
+<li><strong>One-step updates:</strong> Update &amp; restart downloads, verifies <code>SHA256SUMS.txt</code> and reopens the app for you, or switches to Download only while a server is running.</li>
+</ul>
+
 <h2 id="safety">Built to fail safe</h2>
 <ul>
 <li>Imports work on a copy. Deleting a server in SeedHost doesn't touch your original folder.</li>
@@ -72,7 +79,7 @@ related: /guides/host-minecraft-server-with-friends, /guides/take-turns-hosting-
 </ul>
 
 <h2 id="limits">What it doesn't do</h2>
-<p>SeedHost runs Minecraft <strong>Java Edition</strong> servers on your own computers. It isn't a cloud host, so a server is only online while one of your PCs runs it. There's no macOS version yet, the Windows and Linux builds are x64 only, and the app is still in beta, so keep your own backup of any world you care about and try it on a spare world first. If you want a server that stays up without any of your PCs, a rented host is the better fit. Our <a href="/compare/aternos-alternative">Aternos comparison</a> and <a href="/compare/realms-alternative">Realms comparison</a> are honest about when to pick those instead.</p>
+<p>SeedHost runs Minecraft <strong>Java Edition</strong> servers on your own computers. It isn't a cloud host, so a server is only online while one of your PCs runs it. There's no macOS version yet, the Windows and Linux builds are x64 only, and builds are unsigned, so keep your own backup of any world you care about and try it on a spare world first. If you want a server that stays up without any of your PCs, a rented host is the better fit. Our <a href="/compare/aternos-alternative">Aternos comparison</a> and <a href="/compare/realms-alternative">Realms comparison</a> are honest about when to pick those instead.</p>
 
 <h2 id="faq">FAQ</h2>
 <details><summary>Is SeedHost a free Minecraft server manager?</summary><p>Yes. SeedHost is free and open source under the MIT license. Your own PC provides the hardware and internet connection. You still need Minecraft to play.</p></details>

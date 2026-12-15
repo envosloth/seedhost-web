@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 // SITE=<base url> runs the same checks against the hosted build (local serve.cjs or https://seedhost.org).
 // PW_CHANNEL=chrome runs Google Chrome instead of Playwright's Chromium (needed on Linux, which can't play the H.264 videos).
-const SITE=process.env.SITE,home=SITE?SITE+'/':pathToFileURL(__dirname+'/index.html').href,get=SITE?SITE+'/download':pathToFileURL(__dirname+'/download.html').href,DL=SITE?'/download':'download.html',REL='https://github.com/seedhost/seedhost/releases/download/v0.9.6-beta/';
+const SITE=process.env.SITE,home=SITE?SITE+'/':pathToFileURL(__dirname+'/index.html').href,get=SITE?SITE+'/download':pathToFileURL(__dirname+'/download.html').href,DL=SITE?'/download':'download.html',REL='https://github.com/seedhost/seedhost/releases/download/v1.0.0/';
 const MINE={win32:'win',linux:'linux',darwin:'mac'}[process.platform];
 const opened=p=>p.evaluate(()=>Array.from(document.querySelectorAll('.tab')).findIndex(t=>t.getAttribute('aria-expanded')==='true'));
 const LOCAL=!SITE||/^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(SITE),EXT_ANALYTICS=/^https:\/\/(static\.cloudflareinsights\.com|cloudflareinsights\.com|gc\.zgo\.at|[a-z0-9-]+\.goatcounter\.com)\//;
@@ -9,33 +9,24 @@ const LOCAL=!SITE||/^http:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(SITE),EXT_A
 // ---------- Download page ----------
 assert.ok(SITE||fs.existsSync(__dirname+'/download.html'),'download.html missing');
 {const p=await page({viewport:{width:1440,height:900}});await p.goto(get);
- for(const f of ['SeedHost-0.9.6-beta-win32-x64.zip','SeedHost-0.9.6-beta-linux-x64.tar.gz','SHA256SUMS.txt'])assert.equal(await p.locator(`a[href="${REL+f}"]`).count()>=1,true,'missing '+f);
+ for(const f of ['SeedHost-1.0.0-win32-x64.zip','SeedHost-1.0.0-linux-x64.tar.gz','SHA256SUMS.txt'])assert.equal(await p.locator(`a[href="${REL+f}"]`).count()>=1,true,'missing '+f);
  const mac=p.locator('#mac');assert.match(await mac.innerText(),/coming soon/i);assert.equal(await mac.locator(`a[href^="${REL}"]`).count(),0,'macOS must not offer a download');assert.equal(await mac.locator('a[href^="https://github.com/seedhost/seedhost"]').count(),1,'macOS needs a GitHub follow link');
  if(MINE)assert.equal(await p.locator(`#${MINE}.mine`).count(),1,`this computer's system (${MINE}) should be recommended`);
- // Background film: muted, looping, inline, no controls, starts on its own.
- const v=p.locator('.bgfilm video');assert.equal(await v.count(),1);
- assert.ok(await v.evaluate(v=>v.muted&&v.loop&&v.autoplay&&v.playsInline&&!v.controls&&v.getAttribute('aria-hidden')==='true'),'background video attributes');
- await p.waitForFunction(()=>{const v=document.querySelector('.bgfilm video');return v.currentTime>0.2&&!v.paused});
+ assert.equal(await p.locator('video').count(),0,'download page uses a still showcase, not the old video');
  assert.equal(await p.locator('#demo, #walk, [data-demo]').count(),0);
- // Captions live inside the video now; no overlay bubble.
- assert.equal(await p.locator('#beat').count(),0,'caption bubble should be gone');
- await p.waitForFunction(()=>document.querySelector('.bgfilm video').readyState>=1);
- assert.match(await v.evaluate(v=>v.currentSrc),/video\/mp4|\.mp4$/);assert.equal(await v.evaluate(v=>v.dataset.cut),'wide');
- // Pause control.
- const pause=p.locator('#film-toggle');await pause.click();assert.equal(await pause.getAttribute('aria-pressed'),'true');assert.ok(await v.evaluate(v=>v.paused));await pause.click();await p.waitForFunction(()=>!document.querySelector('.bgfilm video').paused);
- assert.ok(await p.locator('#transcript').count(),'film needs a text alternative');
+ assert.ok(await p.locator('.dl-art img').isVisible(),'download showcase missing');
+ await p.waitForFunction(()=>document.querySelector('.dl-art img').naturalWidth>0);
+ assert.ok(await p.locator('.dl-chip').isVisible(),'showcase caption missing');
  await p.close();console.log('Download page OK')}
-{const p=await page({viewport:{width:1280,height:900},reducedMotion:'reduce'});await p.goto(get);await p.waitForTimeout(700);
- assert.ok(await p.locator('.bgfilm video').evaluate(v=>v.paused&&v.currentTime===0),'reduced motion must not autoplay');assert.equal(await p.locator('#film-toggle').getAttribute('aria-pressed'),'true');await p.close()}
+{const p=await page({viewport:{width:1280,height:900},reducedMotion:'reduce'});await p.goto(get);await p.waitForTimeout(400);
+ assert.equal(await p.locator('video').count(),0);assert.ok(await p.locator('.dl-art img').isVisible());await p.close()}
 for(const width of [1440,1024,780,560,390,320]){const p=await page({viewport:{width,height:900}});await p.goto(get);await p.evaluate(()=>document.fonts.ready);
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width,'download overflow '+width);
  assert.ok(await p.locator('h1').isVisible());for(const id of ['#win','#linux','#mac'])assert.ok(await p.locator(id).isVisible(),id+' hidden at '+width);
- assert.ok(await p.locator('.bgfilm').isVisible(),'film hidden at '+width);
- // Never cropped: the box matches the video's own shape and stays inside the page horizontally.
- await p.waitForFunction(()=>document.querySelector('.bgfilm video').readyState>=1);
- const fit=await p.evaluate(()=>{const v=document.querySelector('.bgfilm video'),r=v.getBoundingClientRect();return {ratio:r.width/r.height,own:v.videoWidth/v.videoHeight,left:r.left,right:r.right,cut:v.dataset.cut}});
- assert.ok(Math.abs(fit.ratio-fit.own)<.01,`video box ${fit.ratio} vs ${fit.own} at ${width}`);assert.ok(fit.left>=-1&&fit.right<=width+1,'video spills sideways at '+width);
- assert.equal(fit.cut,width>=1220?'wide':'narrow');
+ assert.ok(await p.locator('.dl-art').isVisible(),'showcase hidden at '+width);
+ await p.waitForFunction(()=>document.querySelector('.dl-art img').naturalWidth>0);
+ const fit=await p.evaluate(()=>{const r=document.querySelector('.dl-art').getBoundingClientRect();return {left:r.left,right:r.right}});
+ assert.ok(fit.left>=-1&&fit.right<=width+1,`showcase spills sideways at ${width}: ${JSON.stringify(fit)}`);
  assert.ok(await p.evaluate(()=>Array.from(document.images).every(i=>i.naturalWidth>0)));
  await p.close()}
 console.log('Download widths OK');
@@ -58,7 +49,7 @@ console.log('Download widths OK');
  await m.locator('.tabs').evaluate(l=>l.style.setProperty('--cycle','1200ms'));await m.locator('#features').scrollIntoViewIfNeeded();
  const first=await m.locator('#capture').getAttribute('src');assert.equal(await opened(m),0);
  await m.waitForFunction(()=>document.querySelectorAll('.tab')[1].getAttribute('aria-expanded')==='true');
- await m.waitForFunction(s=>document.querySelector('#capture').getAttribute('src')!==s&&document.querySelector('#capture').alt.startsWith('Lithium'),first,{timeout:1500});
+ await m.waitForFunction(s=>document.querySelector('#capture').getAttribute('src')!==s&&document.querySelector('#capture').alt.startsWith('Appearance settings'),first,{timeout:1500});
  assert.ok(await m.locator('.shot .ghost').count(),'crossfade layer missing');
  await m.waitForFunction(()=>document.querySelectorAll('.tab')[2].getAttribute('aria-expanded')==='true');
  await m.waitForFunction(()=>document.querySelectorAll('.tab')[0].getAttribute('aria-expanded')==='true');
@@ -67,12 +58,12 @@ console.log('Download widths OK');
  const held=await opened(m);await m.waitForTimeout(2600);assert.equal(await opened(m),held,'must pause while the screenshot is inspected');
  await m.mouse.move(5,5);await m.waitForFunction(h=>Array.from(document.querySelectorAll('.tab')).findIndex(t=>t.getAttribute('aria-expanded')==='true')!==h,held);
  await m.locator('.tab').nth(2).click();assert.equal(await opened(m),2);await m.waitForTimeout(2600);assert.equal(await opened(m),2,'a visitor click stops the cycle');
- await m.waitForFunction(()=>document.querySelector('#capture').alt.startsWith('World backups'));
+ await m.waitForFunction(()=>document.querySelector('#capture').alt.startsWith('Storage and cleanup'));
  await m.close();console.log('Feature cycle OK')}
 {// On phones the screenshot sits under the list; cycling must not push it around.
  const m=await page({viewport:{width:390,height:844}});await m.goto(home);await m.evaluate(()=>document.fonts.ready);
  await m.locator('.tabs').evaluate(l=>l.style.setProperty('--cycle','900ms'));await m.locator('#features').scrollIntoViewIfNeeded();
- const tops=new Set(),seen=new Set();const t0=Date.now();while(Date.now()-t0<4200){tops.add(Math.round(await m.locator('figure').evaluate(f=>f.getBoundingClientRect().top+scrollY)));seen.add(await opened(m));await m.waitForTimeout(60)}
+ const tops=new Set(),seen=new Set();const t0=Date.now();while(Date.now()-t0<4200){tops.add(Math.round(await m.locator('#features figure').evaluate(f=>f.getBoundingClientRect().top+scrollY)));seen.add(await opened(m));await m.waitForTimeout(60)}
  assert.equal(seen.size,3,'mobile cycle should reach every feature');assert.equal(tops.size,1,'screenshot moved while cycling: '+[...tops]);
  await m.close();console.log('Mobile cycle steady')}
 if(SITE){// Hosting rules: clean URL, redirects, 404 page, cacheable assets, nothing embedded.
@@ -80,11 +71,10 @@ if(SITE){// Hosting rules: clean URL, redirects, 404 page, cacheable assets, not
  for(const [u,to] of [['/download.html','/download'],['/index.html','/']]){const r=await head(u);assert.equal(r.status,301,u);assert.ok(new URL(r.headers.get('location'),SITE).pathname===to,u+' -> '+r.headers.get('location'))}
  const miss=await head('/no-such-page');assert.equal(miss.status,404);assert.match(await miss.text(),/Page not found/);
  for(const u of ['/robots.txt','/sitemap.xml','/favicon.ico'])assert.equal((await head(u)).status,200,u);
- for(const u of ['/','/download']){const r=await head(u),html=await r.text();assert.equal(r.status,200,u);assert.ok(!/data:/.test(html),'embedded asset in '+u);assert.ok(html.length<40000,u+' is '+html.length+' bytes');
+ for(const u of ['/','/download']){const r=await head(u),html=await r.text();assert.equal(r.status,200,u);assert.ok(!/data:/.test(html),'embedded asset in '+u);assert.ok(html.length<48000,u+' is '+html.length+' bytes');
   assert.match(html,new RegExp(`<link rel="canonical" href="https://seedhost.org${u==='/'?'/':'/download'}">`));assert.match(r.headers.get('cache-control')||'',/no-cache/,u+' cache');
   const assets=[...new Set(html.match(/\/assets\/[a-z0-9.-]+/g))];assert.ok(assets.length>=4,u);
   for(const a of assets){const r=await head(a,{method:'HEAD'});assert.equal(r.status,200,a);assert.match(r.headers.get('cache-control')||'',/max-age=31536000/,a+' cache')}}
- const v=await head((await (await head('/download')).text()).match(/data-wide="([^"]+)"/)[1],{headers:{Range:'bytes=0-99'}});assert.equal(v.status,206,'video needs byte ranges');assert.equal(v.headers.get('content-type'),'video/mp4');
  // Every page in the sitemap: canonical, title, description, one h1, valid structured data, working internal links.
  const sm=await (await head('/sitemap.xml')).text(),urls=[...sm.matchAll(/<loc>https:\/\/seedhost\.org([^<]*)<\/loc>/g)].map(m=>m[1]);
  assert.ok(urls.length>=4,'sitemap lists only '+urls.length+' pages');const links=new Set();

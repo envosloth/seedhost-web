@@ -1,8 +1,8 @@
 # SeedHost facts sheet (source of truth for website copy)
 
-Only state things about SeedHost that are on this sheet or in the docs folder next to it
-(`C:/Users/angel/Documents/SeedHost-Launch/content-kit/app-docs/`, copies of the app repo docs at v0.9.5-beta). If a claim is not here, leave it out.
-App version described: **0.9.6-beta** (released 13 Dec 2026). Website: https://seedhost.org.
+Only state things about SeedHost (Seed Hosting) that are on this sheet or in the app repo docs at v1.0.0.
+If a claim is not here, leave it out.
+App version described: **1.0.0** (released 15 Dec 2026). Website: https://seedhost.org.
 
 ## What it is
 - SeedHost is a free, open-source (MIT) desktop app for running a Minecraft **Java Edition** server on your own PC and
@@ -10,7 +10,7 @@ App version described: **0.9.6-beta** (released 13 Dec 2026). Website: https://s
 - Platforms: **Windows x64** (portable ZIP, run `SeedHost.exe`) and **Linux x64** (`.tar.gz`, run `./seedhost-launch.sh`
   or `./install-launcher.sh` to add it to the app menu; needs a desktop Secret Service such as gnome-keyring/libsecret).
   **No macOS build yet** ("coming soon"). Builds are unsigned (Windows SmartScreen may warn).
-- It is **beta** software. Tell people to keep independent backups of worlds they care about and to test with a spare world first.
+- Builds are **unsigned**. Tell people to keep independent backups of worlds they care about and to test with a spare world first.
 - Price: free. SeedHost does **not** sell or provide cloud hosting. Your own computers supply CPU, RAM, storage and internet.
 - Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.
 - Downloads: https://seedhost.org/download (also GitHub Releases: https://github.com/seedhost/seedhost/releases).
@@ -86,7 +86,7 @@ App version described: **0.9.6-beta** (released 13 Dec 2026). Website: https://s
     reachable even when every friend is offline.
 - If it's another member's PC, the owner approves the move ("Waiting for <owner> to allow this").
 - Without Keep online, the address players use is the hosting PC's own playit address (so it can change when the host changes).
-- Docs: https://github.com/seedhost/seedhost/blob/v0.9.6-beta/docs/always-on.md
+- Docs: https://github.com/seedhost/seedhost/blob/main/docs/always-on.md
 
 ## Bedrock players (crossplay)
 - Optional switch **Let Bedrock players join** (Server settings -> Bedrock players, or setup guide). Installs
@@ -100,19 +100,22 @@ App version described: **0.9.6-beta** (released 13 Dec 2026). Website: https://s
 ## Safety / honesty points worth using
 - Original folders stay untouched on import. Deleting a server in SeedHost doesn't touch your original folder or tunnels.
 - Nothing silently changes your OS (router, firewall, startup). Peer listeners default to localhost.
-- Beta verification covers core logic, transfers, Modrinth installs and real Vanilla/Fabric servers; it does NOT prove
+- Automated verification covers core logic, transfers, Modrinth installs and real Vanilla/Fabric servers; it does NOT prove
   every modpack works or cross-household networking in every setup. Keep backups; only run server jars/mods you trust.
 
-## Screenshots available for pages (sample world "Mossy Hollow", sample players Maya and Theo, 1180x800 WebP)
+## Screenshots available for pages (Seed Hosting 1.0.0, sample world "Mossy Hollow", sample players Maya and Theo)
 Use as `<img src="@@NAME@@" ...>`; always say in the caption it's a sample world.
-- `app2.webp`  - Overview of a running Fabric 1.21.1 server: CPU/memory graphs, tick health, "Optimized" badge.
-- `app1.webp`  - Mods tab: server mods (Lithium, Fabric API) and client pack (Sodium, Iris Shaders).
-- `app0.webp`  - Backups tab: backup list with a pinned backup, retention, Copy to another drive.
-- `shot-group.webp`   - Sharing -> Group: group members and the "Keep this group online" card (Address + hand-offs, Online).
-- `shot-waiting.webp` - Banner "Maya is hosting this server" on another member's PC (you can't start while she hosts).
-- `shot-sending.webp` - Stopping: "Sending the world to the group..." handoff progress.
-- `shot-library.webp` - Home: "Your worlds" with Mossy Hollow running and its join address.
-- `shot-console.webp` - Console tab with live server log and command box.
+- `home.webp`       - Home screen (1440x900): Mossy Hollow, Sky Islands and Copper Canyon with pixel-art landscapes and join addresses.
+- `appearance.webp` - App settings -> Appearance (1440x900): dark/light/system themes, six accent colours, four backgrounds, sounds.
+- `storage.webp`    - App settings -> Storage (1440x900): Review space, Clear cache and movable Data location.
+- `app2.webp`       - Overview of a running Fabric 1.21.1 server (1180x800): CPU/memory graphs, tick health, "Optimized" badge.
+- `app1.webp`       - Mods tab (1180x800): server mods (Lithium, Fabric API) and client pack (Sodium, Iris Shaders).
+- `app0.webp`       - Backups tab (1180x800): backup list with a pinned backup, retention, Copy to another drive.
+- `shot-group.webp`   - Sharing -> Group (1180x800): group members and the "Keep this group online" card (Address + hand-offs, Online).
+- `shot-waiting.webp` - Banner "Maya is hosting this server" on another member's PC (1180x800).
+- `shot-sending.webp` - Stopping: "Sending the world to the group..." handoff progress (1180x800).
+- `shot-library.webp` - Home: "Your worlds" with Mossy Hollow running and its join address (1180x800).
+- `shot-console.webp` - Console tab with live server log and command box (1180x800).
 
 ## Words to avoid on the site
 - "mini PC" as the requirement (say always-on device / PC that stays on). "any device". "24/7 free cloud hosting".

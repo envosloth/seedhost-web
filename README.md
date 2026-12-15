@@ -1,6 +1,6 @@
 # seedhost.org
 
-Source for the SeedHost website, <https://seedhost.org>. The app itself lives in
+Source for the Seed Hosting (SeedHost) website, <https://seedhost.org>. The app itself lives in
 [seedhost/seedhost](https://github.com/seedhost/seedhost).
 
 ## Making a change
@@ -21,13 +21,13 @@ Pull requests can't reach the web host: the upload key sits in the `production` 
 | `get.html` | download page, built to `/download` |
 | `missing.html` | "Page not found", built to `/404.html` |
 | `site.css`, `icons.svg` | shared styles and icons, pulled into pages with `@@site.css@@` |
-| `*.webp`, `*.png`, `*.mp4`, `manrope.woff2` | images, videos and the font, referenced as `@@name.ext@@` |
+| `*.webp`, `*.png`, `seed.ico`, `manrope.woff2` | images, icons and the font, referenced as `@@name.ext@@` |
 | `htaccess.txt` | the host's `.htaccess`: HTTPS and clean-URL redirects, cache and security headers |
 | `build.py` | builds `dist/` (what goes live) and standalone `index.html` / `download.html` previews |
-| `check.cjs` | page checks (Playwright): layout at six widths, links, video, feature cycle, hosting rules |
+| `check.cjs` | page checks (Playwright): layout at six widths, links, feature cycle, hosting rules |
 | `serve.cjs` | local web server that copies the host's rules |
 | `review.cjs` | screenshots both pages at five widths for a visual review |
-| `studio/` | scripts that render the download-page video, screenshots and the social card |
+| `studio/` | screenshot capture helper and Modrinth fixture icons for 1.0 app screenshots |
 | `server/seedhost-web-deploy.sh` | the script on the web host that publishes an upload or rolls back |
 | `deploy.sh` | owner-only manual publish from their PC |
 
