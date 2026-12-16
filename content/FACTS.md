@@ -1,8 +1,8 @@
 # SeedHost facts sheet (source of truth for website copy)
 
-Only state things about SeedHost (Seed Hosting) that are on this sheet or in the app repo docs at v1.0.0.
+Only state things about SeedHost (Seed Hosting) that are on this sheet or in the app repo docs at v1.0.1.
 If a claim is not here, leave it out.
-App version described: **1.0.0** (released 15 Dec 2026). Website: https://seedhost.org.
+App version described: **1.0.1** (released 15 Dec 2026). Latest patch restores the account directory at accounts.seedhost.org:443, requires 12-character new passwords, rate-limits sign-in, and fixes moved data paths and backup cleanup. Website: https://seedhost.org.
 
 ## What it is
 - SeedHost is a free, open-source (MIT) desktop app for running a Minecraft **Java Edition** server on your own PC and
@@ -103,7 +103,7 @@ App version described: **1.0.0** (released 15 Dec 2026). Website: https://seedho
 - Automated verification covers core logic, transfers, Modrinth installs and real Vanilla/Fabric servers; it does NOT prove
   every modpack works or cross-household networking in every setup. Keep backups; only run server jars/mods you trust.
 
-## Screenshots available for pages (Seed Hosting 1.0.0, sample world "Mossy Hollow", sample players Maya and Theo)
+## Screenshots available for pages (Seed Hosting 1.0, sample world "Mossy Hollow", sample players Maya and Theo)
 Use as `<img src="@@NAME@@" ...>`; always say in the caption it's a sample world.
 - `home.webp`       - Home screen (1440x900): Mossy Hollow, Sky Islands and Copper Canyon with pixel-art landscapes and join addresses.
 - `appearance.webp` - App settings -> Appearance (1440x900): dark/light/system themes, six accent colours, four backgrounds, sounds.
