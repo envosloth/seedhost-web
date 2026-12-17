@@ -1,8 +1,8 @@
 # SeedHost facts sheet (source of truth for website copy)
 
-Only state things about SeedHost (Seed Hosting) that are on this sheet or in the app repo docs at v1.0.1.
+Only state things about SeedHost (Seed Hosting) that are on this sheet or in the app repo docs at v1.0.2.
 If a claim is not here, leave it out.
-App version described: **1.0.1** (released 15 Dec 2026). Latest patch restores the account directory at accounts.seedhost.org:443, requires 12-character new passwords, rate-limits sign-in, and fixes moved data paths and backup cleanup. Website: https://seedhost.org.
+App version described: **1.0.2** (released 16 Dec 2026). Latest release refines the heart-shaped seed-block icon, adds Settings → Help → Report an issue with a prefilled GitHub issue, and fixes a batch of hosting, update and accessibility bugs. Website: https://seedhost.org.
 
 ## What it is
 - SeedHost is a free, open-source (MIT) desktop app for running a Minecraft **Java Edition** server on your own PC and

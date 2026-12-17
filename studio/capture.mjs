@@ -50,7 +50,7 @@ function scene(who, phase) {
     const away = phase === 'away';
     const other = who === 'Maya' ? 'Theo' : 'Maya';
     keepOnline('member', keepStatus({ mode: 'address', keptBy: 'Always-on device', youOwn: false, address: addr, addressState: 'reachable' }), { hosting: away ? 'bob' : null })(f);
-    f.state.version = '1.0.1';
+    f.state.version = '1.0.2';
     f.accountStatus.username = who;
     f.accountFriends = [{ username: other, since: 1720000000000 }];
     f.accountProfiles = { [who]: { username: who, color: who === 'Maya' ? 'sprout' : 'ocean' }, [other]: { username: other, color: who === 'Theo' ? 'sprout' : 'ocean' } };
