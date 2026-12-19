@@ -28,6 +28,7 @@
 .tool-actions .btn.alt{background:#ffffff12;color:#f2f8f5;border:1px solid #ffffff24}
 .tool-actions .btn.alt:hover{background:#ffffff22;color:#fff}
 .copy-status{font:600 13px var(--mono);color:var(--mint);min-height:20px;margin-top:8px}
+.join-group-banner{margin:24px 0 0}
 .join-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:28px 0 40px}
 .join-card{border:1px solid var(--rule);border-radius:16px;background:#0e1614;padding:26px}
 .join-card.primary{border-color:#67e8ac55;background:radial-gradient(120% 140% at 100% 0%,#143024 0%,#0d1614 60%)}

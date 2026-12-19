@@ -1,24 +1,36 @@
 <!--tool
 title: Join a Minecraft Hosting Group | Seed Hosting
-description: Invited to a Seed Hosting Minecraft world? Players join from Minecraft with the address; co-hosts download Seed Hosting free for Windows or Linux.
+description: Invited to a Seed Hosting Minecraft world? Open Seed Hosting to join the hosting group directly, or download Seed Hosting free for Windows or Linux.
 h1: Join your friend's Minecraft world
-lede: Whether you are just joining to play or taking turns hosting the world, here is the fastest way in.
-updated: 2026-12-15
+lede: Whether you are taking turns hosting the world or just joining to play, here is the fastest way in.
+updated: 2026-12-19
 related: /download, /guides/take-turns-hosting-minecraft-server, /guides/host-minecraft-server-with-friends
 -->
+<section id="join-group-banner" class="join-card primary join-group-banner" aria-labelledby="join-banner-h" hidden>
+  <div class="label" id="join-banner-eyebrow">Group hosting invite</div>
+  <h2 id="join-banner-h">Open this hosting group in SeedHost</h2>
+  <p id="join-launch-status">Ready to open SeedHost and join your friend's hosting group.</p>
+  <div class="tool-actions">
+    <a id="join-open-app" class="btn" href="#">Open in SeedHost</a>
+    <button id="join-copy-code" type="button" class="btn alt">Copy invite link</button>
+    <button id="join-clear-saved" type="button" class="chip-btn" hidden>Dismiss saved invite</button>
+  </div>
+  <div id="join-copy-status" class="copy-status" role="status" aria-live="polite"></div>
+</section>
 <div class="join-split">
   <section class="join-card primary" aria-labelledby="cohost-h">
     <div class="label">Taking turns hosting</div>
-    <h2 id="cohost-h">Download Seed Hosting to co-host</h2>
-    <p>Install the same Seed Hosting version as your friend. Once you join their hosting group, you can press Start whenever they stop and run the latest verified copy on your PC.</p>
+    <h2 id="cohost-h">Don't have Seed Hosting yet? Download it</h2>
+    <p id="cohost-lead">Install Seed Hosting free on Windows or Linux. Once you open it, Seed Hosting will ask if you want to join your friend's hosting group so you can press Start whenever they stop.</p>
     <div class="join-dl">
-      <a id="join-win" class="btn" href="https://github.com/seedhost/seedhost/releases/download/v1.0.2/SeedHost-1.0.2-win32-x64.zip"><svg><use href="#down"/></svg>Download for Windows</a>
-      <a id="join-linux" class="btn alt" href="https://github.com/seedhost/seedhost/releases/download/v1.0.2/SeedHost-1.0.2-linux-x64.tar.gz"><svg><use href="#down"/></svg>Download for Linux</a>
+      <a id="join-win" class="btn" download href="https://github.com/seedhost/seedhost/releases/download/v1.0.2/SeedHost-1.0.2-win32-x64.zip"><svg><use href="#down"/></svg>Download for Windows</a>
+      <a id="join-linux" class="btn alt" download href="https://github.com/seedhost/seedhost/releases/download/v1.0.2/SeedHost-1.0.2-linux-x64.tar.gz"><svg><use href="#down"/></svg>Download for Linux</a>
     </div>
+    <div id="join-post-dl-note" class="callout" role="status" aria-live="polite" hidden></div>
     <p class="help" id="join-os-note">Free, open-source (MIT) · v1.0.2 · Windows x64 and Linux x64 (macOS coming soon). <a href="/download">All downloads &amp; checksums</a>.</p>
     <ol>
       <li>Extract the archive and open <strong>Seed Hosting</strong> (<code>SeedHost.exe</code> on Windows, <code>./seedhost-launch.sh</code> on Linux).</li>
-      <li>Open <strong>Friends</strong> to accept your friend's hosting invitation, or paste the single-use invite code they shared.</li>
+      <li id="join-step-2">Open <strong>Friends</strong> to accept your friend's hosting invitation, or click <strong>Join with link…</strong> and paste the invite link.</li>
       <li>When nobody else is hosting, press <strong>Start server</strong> to pull the latest SHA-256 verified world and host from your PC.</li>
     </ol>
   </section>
@@ -42,18 +54,170 @@ related: /download, /guides/take-turns-hosting-minecraft-server, /guides/host-mi
 </article>
 <script>
 (function(){
-  const p = new URLSearchParams(location.search);
-  const w = (p.get('world') || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 60);
-  if (w) {
-    const h1 = document.querySelector('h1');
-    if (h1) h1.textContent = 'Join "' + w + '" on Seed Hosting';
+  const STORAGE_KEY = 'seedhost.pendingJoin.v1';
+  const MAX_AGE_MS = 24 * 60 * 60 * 1000;
+  const CODE_RE = /^SEEDHOST-[A-Za-z0-9_-]{40,900}$/;
+  const USER_RE = /^[A-Za-z0-9_]{3,24}$/;
+  const cleanWorld = v => (v || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 60);
+  const cleanFrom = v => { const s = (v || '').trim().replace(/^@+/, ''); return USER_RE.test(s) ? s : ''; };
+  const cleanCode = v => { const s = (v || '').trim(); return CODE_RE.test(s) ? s : ''; };
+
+  const query = new URLSearchParams(location.search);
+  const hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  let code = cleanCode(hashParams.get('code')) || cleanCode(query.get('code'));
+  let world = cleanWorld(hashParams.get('world') || query.get('world'));
+  let from = cleanFrom(hashParams.get('from') || query.get('from'));
+  let fromUrl = Boolean(code);
+
+  // If a bearer code ever arrived in the query string, move it immediately into the fragment.
+  if (query.has('code') && code && history.replaceState) {
+    query.delete('code');
+    const q = query.toString();
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + '#code=' + encodeURIComponent(code));
   }
+
+  // Persist or restore a recent invite so returning to /join after installing still offers one-click join.
+  if (code) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ code, world, from, savedAt: Date.now() })); } catch {}
+  } else {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && cleanCode(saved.code) && typeof saved.savedAt === 'number' && Date.now() - saved.savedAt < MAX_AGE_MS) {
+        code = cleanCode(saved.code);
+        if (!world) world = cleanWorld(saved.world);
+        if (!from) from = cleanFrom(saved.from);
+      } else if (saved) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    } catch {}
+  }
+
+  if (world) {
+    const h1 = document.querySelector('h1');
+    if (h1) h1.textContent = 'Join "' + world + '" on SeedHost';
+  }
+  const lede = document.querySelector('.lede');
+  if (lede && (world || from)) {
+    const target = world ? '"' + world + '"' : 'their Minecraft world';
+    lede.textContent = from
+      ? '@' + from + ' invited you to take turns hosting ' + target + ' on SeedHost.'
+      : 'You were invited to take turns hosting ' + target + ' on SeedHost.';
+  }
+
   const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
   const isLinux = /linux|x11|cros/i.test(ua) && !/android/i.test(navigator.userAgent);
   const winBtn = document.getElementById('join-win'), linBtn = document.getElementById('join-linux');
   if (isLinux && winBtn && linBtn) {
     linBtn.classList.remove('alt'); winBtn.classList.add('alt');
     linBtn.parentNode.prepend(linBtn);
+  }
+
+  function buildDeepLink(c, w, f) {
+    const p = new URLSearchParams();
+    p.set('code', c);
+    if (w) p.set('world', w);
+    if (f) p.set('from', f);
+    return 'seedhost://join?' + p.toString().replace(/\+/g, '%20');
+  }
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {}
+    try {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed'; area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return Boolean(ok);
+    } catch { return false; }
+  }
+
+  if (!code) return;
+
+  const deepLink = buildDeepLink(code, world, from);
+  const banner = document.getElementById('join-group-banner');
+  const bannerTitle = document.getElementById('join-banner-h');
+  const status = document.getElementById('join-launch-status');
+  const openBtn = document.getElementById('join-open-app');
+  const copyBtn = document.getElementById('join-copy-code');
+  const copyStatus = document.getElementById('join-copy-status');
+  const clearBtn = document.getElementById('join-clear-saved');
+  const postDlNote = document.getElementById('join-post-dl-note');
+  const step2 = document.getElementById('join-step-2');
+  const targetLabel = world ? '"' + world + '"' : 'this hosting group';
+
+  if (banner) banner.hidden = false;
+  if (bannerTitle) bannerTitle.textContent = world ? 'Open "' + world + '" in SeedHost' : 'Open this hosting group in SeedHost';
+  if (openBtn) openBtn.setAttribute('href', deepLink);
+  if (clearBtn) clearBtn.hidden = fromUrl;
+  if (step2) {
+    step2.innerHTML = 'Open <strong>SeedHost</strong> — it detects your copied invite and asks if you want to join, or click <strong>Open in SeedHost</strong> above.';
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const ok = await copyText(deepLink);
+      if (copyStatus) copyStatus.textContent = ok
+        ? 'Invite link copied. Open SeedHost and it will ask if you want to join ' + targetLabel + '.'
+        : 'Could not access clipboard. Press Open in SeedHost after installing.';
+    });
+  }
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      if (banner) banner.hidden = true;
+    });
+  }
+
+  const prepareAfterDownload = () => {
+    if (postDlNote) {
+      postDlNote.hidden = false;
+      postDlNote.textContent = 'Invite ready for after download: we copied your group invite link. Open SeedHost once it finishes installing and it will ask if you want to join ' + targetLabel + ' (or come back here and press Open in SeedHost).';
+    }
+    void copyText(deepLink).then(ok => {
+      if (!postDlNote || ok) return;
+      postDlNote.textContent = 'After installing SeedHost, return to this tab and press Open in SeedHost to join ' + targetLabel + '.';
+    });
+  };
+  if (winBtn) winBtn.addEventListener('click', prepareAfterDownload);
+  if (linBtn) linBtn.addEventListener('click', prepareAfterDownload);
+
+  // When arriving directly via a group invite link, try opening SeedHost once after load and fall back smoothly to Download.
+  if (fromUrl) {
+    if (status) status.textContent = 'Opening SeedHost to join ' + targetLabel + (from ? ' (from @' + from + ')' : '') + '…';
+    let leftPage = false;
+    const onHide = () => { leftPage = true; };
+    window.addEventListener('blur', onHide, { once: true });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) leftPage = true; }, { once: true });
+    const tryOpen = () => {
+      setTimeout(() => {
+        try {
+          const a = document.createElement('a');
+          a.href = deepLink;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } catch {}
+        setTimeout(() => {
+          if (!status) return;
+          status.textContent = leftPage
+            ? 'SeedHost was launched. If you did not see the join prompt, press Open in SeedHost again.'
+            : 'Don\'t have SeedHost installed yet? Download it below — we\'ll copy your invite so SeedHost asks if you want to join ' + targetLabel + ' as soon as you open it.';
+        }, 1600);
+      }, 120);
+    };
+    if (document.readyState === 'complete') tryOpen();
+    else window.addEventListener('load', tryOpen, { once: true });
+  } else if (status) {
+    status.textContent = 'Your invite to ' + targetLabel + (from ? ' (from @' + from + ')' : '') + ' is still ready. Press Open in SeedHost now that it is installed.';
   }
 })();
 </script>
